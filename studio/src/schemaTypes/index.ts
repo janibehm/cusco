@@ -8,6 +8,22 @@ import {blockContentTextOnly} from './objects/blockContentTextOnly'
 import button from './objects/button'
 import {hero} from './objects/hero'
 import {callToAction} from './objects/callToAction'
+import {homeHero} from './objects/homeHero'
+import {pageHero} from './objects/pageHero'
+import {manifesto} from './objects/manifesto'
+import {projectGrid} from './objects/projectGrid'
+import {servicesOverview} from './objects/servicesOverview'
+import {ctaBand} from './objects/ctaBand'
+import {infoBand} from './objects/infoBand'
+import {teamGrid} from './objects/teamGrid'
+import {featureColumns} from './objects/featureColumns'
+import {serviceDetail} from './objects/serviceDetail'
+import {processGrid} from './objects/processGrid'
+import {techStack} from './objects/techStack'
+import {principlesList} from './objects/principlesList'
+import {faqSection} from './objects/faqSection'
+import {locationMap} from './objects/locationMap'
+import {contactSection} from './objects/contactSection'
 
 // Export an array of all the schema types
 // https://www.sanity.io/docs/studio/schema-types
@@ -26,5 +42,20 @@ export const schemaTypes = [
   link,
   hero,
   callToAction,
-  // Add your custom block schemas here
+  homeHero,
+  pageHero,
+  manifesto,
+  projectGrid,
+  servicesOverview,
+  ctaBand,
+  infoBand,
+  teamGrid,
+  featureColumns,
+  serviceDetail,
+  processGrid,
+  techStack,
+  principlesList,
+  faqSection,
+  locationMap,
+  contactSection,
 ]

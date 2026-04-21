@@ -3,6 +3,23 @@ import React from 'react'
 import {dataAttr} from '@/sanity/lib/utils'
 import {PageBuilderSection} from '@/sanity/lib/types'
 
+import HomeHeroBlock from '@/app/blocks/home-hero/HomeHeroBlock'
+import PageHeroBlock from '@/app/blocks/page-hero/PageHeroBlock'
+import ManifestoBlock from '@/app/blocks/manifesto/ManifestoBlock'
+import ProjectGridBlock from '@/app/blocks/project-grid/ProjectGridBlock'
+import ServicesOverviewBlock from '@/app/blocks/services-overview/ServicesOverviewBlock'
+import CtaBandBlock from '@/app/blocks/cta-band/CtaBandBlock'
+import InfoBandBlock from '@/app/blocks/info-band/InfoBandBlock'
+import TeamGridBlock from '@/app/blocks/team-grid/TeamGridBlock'
+import FeatureColumnsBlock from '@/app/blocks/feature-columns/FeatureColumnsBlock'
+import ServiceDetailBlock from '@/app/blocks/service-detail/ServiceDetailBlock'
+import ProcessGridBlock from '@/app/blocks/process-grid/ProcessGridBlock'
+import TechStackBlock from '@/app/blocks/tech-stack/TechStackBlock'
+import PrinciplesListBlock from '@/app/blocks/principles-list/PrinciplesListBlock'
+import FaqSectionBlock from '@/app/blocks/faq-section/FaqSectionBlock'
+import LocationMapBlock from '@/app/blocks/location-map/LocationMapBlock'
+import ContactSectionBlock from '@/app/blocks/contact-section/ContactSectionBlock'
+
 type BlockProps = {
   index: number
   block: PageBuilderSection
@@ -14,15 +31,23 @@ type BlocksType = {
   [key: string]: React.FC<BlockProps>
 }
 
-/**
- * Register your block components here.
- * The key should match the _type in your Sanity schema.
- * Example:
- *   import HeroBlock from '@/app/blocks/hero/HeroBlock'
- *   hero: HeroBlock,
- */
 const Blocks = {
-  // Add your block components here
+  homeHero: HomeHeroBlock,
+  pageHero: PageHeroBlock,
+  manifesto: ManifestoBlock,
+  projectGrid: ProjectGridBlock,
+  servicesOverview: ServicesOverviewBlock,
+  ctaBand: CtaBandBlock,
+  infoBand: InfoBandBlock,
+  teamGrid: TeamGridBlock,
+  featureColumns: FeatureColumnsBlock,
+  serviceDetail: ServiceDetailBlock,
+  processGrid: ProcessGridBlock,
+  techStack: TechStackBlock,
+  principlesList: PrinciplesListBlock,
+  faqSection: FaqSectionBlock,
+  locationMap: LocationMapBlock,
+  contactSection: ContactSectionBlock,
 } as BlocksType
 
 /**

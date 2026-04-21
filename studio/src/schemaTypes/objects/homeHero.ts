@@ -1,0 +1,68 @@
+import {defineField, defineType} from 'sanity'
+import {StarIcon} from '@sanity/icons'
+
+export const homeHero = defineType({
+  name: 'homeHero',
+  title: 'Home Hero',
+  type: 'object',
+  icon: StarIcon,
+  fields: [
+    defineField({
+      name: 'eyebrow',
+      title: 'Eyebrow',
+      type: 'string',
+    }),
+    defineField({
+      name: 'heading',
+      title: 'Heading',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'headingEmphasis',
+      title: 'Heading Emphasis',
+      type: 'string',
+      description: 'Italic/light part of the heading',
+    }),
+    defineField({
+      name: 'body',
+      title: 'Body',
+      type: 'text',
+      rows: 4,
+    }),
+    defineField({
+      name: 'primaryButton',
+      title: 'Primary Button',
+      type: 'button',
+    }),
+    defineField({
+      name: 'secondaryButton',
+      title: 'Secondary Button',
+      type: 'button',
+    }),
+    defineField({
+      name: 'stats',
+      title: 'Stats',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            defineField({name: 'code', type: 'string', title: 'Code'}),
+            defineField({name: 'label', type: 'string', title: 'Label'}),
+            defineField({name: 'value', type: 'string', title: 'Value'}),
+          ],
+          preview: {
+            select: {title: 'label', subtitle: 'value'},
+          },
+        },
+      ],
+    }),
+  ],
+  preview: {
+    select: {title: 'heading'},
+    prepare({title}) {
+      return {title: title || 'Home Hero'}
+    },
+  },
+})

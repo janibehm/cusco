@@ -51,8 +51,50 @@ export const getPageQuery = defineQuery(`
           ...,
           ${linkFields}
         }
+      },
+      _type == "homeHero" => {
+        ...,
+        primaryButton {
+          ...,
+          ${linkFields}
+        },
+        secondaryButton {
+          ...,
+          ${linkFields}
+        }
+      },
+      _type == "ctaBand" => {
+        ...,
+        button {
+          ...,
+          ${linkFields}
+        }
+      },
+      _type == "featureColumns" => {
+        ...,
+        button {
+          ...,
+          ${linkFields}
+        }
+      },
+      _type == "projectGrid" => {
+        ...,
+        allProjectsLink {
+          ...,
+          ${linkReference}
+        },
+        projects[] {
+          ...,
+          ${linkFields}
+        }
+      },
+      _type == "servicesOverview" => {
+        ...,
+        services[] {
+          ...,
+          ${linkFields}
+        }
       }
-      // Add GROQ expansions for your custom block types here
     }
   }
 `)

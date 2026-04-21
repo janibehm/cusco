@@ -1,0 +1,40 @@
+import {defineField, defineType} from 'sanity'
+import {BlockElementIcon} from '@sanity/icons'
+
+export const pageHero = defineType({
+  name: 'pageHero',
+  title: 'Page Hero',
+  type: 'object',
+  icon: BlockElementIcon,
+  fields: [
+    defineField({
+      name: 'eyebrow',
+      title: 'Eyebrow',
+      type: 'string',
+    }),
+    defineField({
+      name: 'heading',
+      title: 'Heading',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'headingEmphasis',
+      title: 'Heading Emphasis',
+      type: 'string',
+      description: 'Italic/light part of the heading',
+    }),
+    defineField({
+      name: 'body',
+      title: 'Body',
+      type: 'text',
+      rows: 4,
+    }),
+  ],
+  preview: {
+    select: {title: 'heading'},
+    prepare({title}) {
+      return {title: title || 'Page Hero'}
+    },
+  },
+})
