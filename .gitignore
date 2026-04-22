@@ -46,3 +46,6 @@ yarn-error.log*
 Thumbs.db
 
 .cssmap-continents
+
+# Webstudio mockup reference
+Webstudio_myyntisivu/
