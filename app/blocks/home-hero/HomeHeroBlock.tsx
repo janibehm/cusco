@@ -36,7 +36,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
             <div className="flex flex-wrap gap-3.5 mt-8">
               {block.primaryButton?.buttonText && (
                 <ResolvedLink
-                  link={block.primaryButton.link}
+                  link={block.primaryButton.link ?? undefined}
                   className="group inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-ink rounded-full font-medium text-[17px] tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
                 >
                   {block.primaryButton.buttonText}
@@ -45,7 +45,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
               )}
               {block.secondaryButton?.buttonText && (
                 <ResolvedLink
-                  link={block.secondaryButton.link}
+                  link={block.secondaryButton.link ?? undefined}
                   className="inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-hair rounded-full font-medium text-[17px] tracking-[-0.01em] text-muted transition-colors hover:bg-ink hover:text-white hover:border-ink"
                 >
                   {block.secondaryButton.buttonText}

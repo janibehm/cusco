@@ -27,7 +27,7 @@ export default function ProjectGridBlock({block}: ProjectGridProps) {
           )}
           {block.allProjectsLabel && (
             <ResolvedLink
-              link={block.allProjectsLink}
+              link={block.allProjectsLink ?? undefined}
               className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted"
             >
               {block.allProjectsLabel}
@@ -53,7 +53,7 @@ function ProjectCard({project, index}: {project: ProjectItem; index: number}) {
   const featured = project.featured || index === 0
 
   return (
-    <ResolvedLink link={project.link}>
+    <ResolvedLink link={project.link ?? undefined}>
       <div
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
