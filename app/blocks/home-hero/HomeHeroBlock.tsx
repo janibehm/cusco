@@ -37,16 +37,16 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
               {block.primaryButton?.buttonText && (
                 <ResolvedLink
                   link={block.primaryButton.link}
-                  className="inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-ink rounded-full font-medium text-[17px] tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
+                  className="group inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-ink rounded-full font-medium text-[17px] tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
                 >
                   {block.primaryButton.buttonText}
-                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </ResolvedLink>
               )}
               {block.secondaryButton?.buttonText && (
                 <ResolvedLink
                   link={block.secondaryButton.link}
-                  className="inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-hair rounded-full font-medium text-[17px] tracking-[-0.01em] text-muted transition-colors hover:border-ink hover:text-ink"
+                  className="inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-hair rounded-full font-medium text-[17px] tracking-[-0.01em] text-muted transition-colors hover:bg-ink hover:text-white hover:border-ink"
                 >
                   {block.secondaryButton.buttonText}
                 </ResolvedLink>

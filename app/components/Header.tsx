@@ -5,9 +5,10 @@ import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 
 const navLinks = [
-  {label: 'About', href: '/about'},
-  {label: 'Services', href: '/services'},
-  {label: 'Blog', href: '/blog'},
+  {label: 'Etusivu', href: '/'},
+  {label: 'Meistä', href: '/about'},
+  {label: 'Palvelut', href: '/services'},
+  {label: 'Ota yhteyttä', href: '/contact'},
 ]
 
 export default function Header() {
@@ -20,117 +21,83 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-[12px] bg-white/85 border-b border-gray-200/20">
-      <div className="max-w-[1280px] mx-auto px-8 py-4 flex items-center justify-between">
-        {/* Logo + Nav */}
-        <div className="flex items-center gap-12">
-          <Link href="/" className="font-black text-neutral text-xl tracking-tight">
-            Acme Co
-          </Link>
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = isActiveLink(link.href)
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/[0.86] backdrop-blur-[14px] backdrop-saturate-[180%] border-b border-hair">
+      <div className="section-container flex items-center justify-between h-16">
+        <Link href="/" className="flex items-center gap-3">
+          <span className="w-[18px] h-[18px] bg-ink inline-block" aria-hidden="true" />
+          <span className="font-semibold tracking-[-0.02em] text-base text-ink">OMA SIVU</span>
+          <span className="hidden sm:inline font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted ml-1.5">
+            HEL · EST. 2024
+          </span>
+        </Link>
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={[
-                    'relative text-sm font-medium transition-colors',
-                    isActive ? 'text-primary' : 'text-neutral/70 hover:text-primary',
-                  ].join(' ')}
-                >
-                  {link.label}
-                  <span
-                    className={[
-                      'absolute left-0 top-full mt-2 h-[2px] rounded-full bg-primary transition-all duration-300',
-                      isActive ? 'w-full opacity-100' : 'w-0 opacity-0',
-                    ].join(' ')}
-                    aria-hidden="true"
-                  />
-                </Link>
-              )
-            })}
-          </nav>
-        </div>
-
-        {/* CTA */}
-        <div className="hidden md:flex items-center">
-          <Link
-            href="/contact"
-            aria-current={isActiveLink('/contact') ? 'page' : undefined}
-            className={[
-              'text-sm font-bold px-5 py-2.5 rounded-xl shadow-[0_20px_40px_0_rgba(84,56,255,0.08)] transition-colors',
-              isActiveLink('/contact')
-                ? 'bg-neutral text-white'
-                : 'bg-primary text-white hover:bg-primary/90',
-            ].join(' ')}
-          >
-            Contact sales
-          </Link>
-        </div>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          className="md:hidden p-2 text-neutral"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-        >
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-            {mobileOpen ? (
-              <path
-                d="M6 18L18 6M6 6l12 12"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            ) : (
-              <path
-                d="M4 6h16M4 12h16M4 18h16"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <nav className="md:hidden bg-white/98 px-8 pb-6 flex flex-col gap-4">
+        <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => {
             const isActive = isActiveLink(link.href)
-
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={[
-                  'text-sm font-medium py-2 border-b border-gray-200/30 transition-colors',
-                  isActive ? 'text-primary' : 'text-neutral/70',
+                  'relative px-3.5 py-2.5 text-sm font-medium tracking-[-0.01em] transition-colors',
+                  isActive ? 'text-ink' : 'text-muted hover:text-ink',
                 ].join(' ')}
-                onClick={() => setMobileOpen(false)}
               >
                 {link.label}
+                {isActive && (
+                  <span
+                    className="absolute left-3.5 right-3.5 bottom-1 h-0.5 bg-klein"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             )
           })}
-          <Link
-            href="/contact"
-            aria-current={isActiveLink('/contact') ? 'page' : undefined}
-            className={[
-              'text-sm font-bold px-5 py-3 rounded-xl mt-2 text-center transition-colors',
-              isActiveLink('/contact') ? 'bg-neutral text-white' : 'bg-primary text-white',
-            ].join(' ')}
-            onClick={() => setMobileOpen(false)}
-          >
-            Contact us
-          </Link>
+          <span className="w-px h-[18px] bg-hair mx-2.5" aria-hidden="true" />
+          <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
+            FI / EN
+          </span>
+        </nav>
+
+        <button
+          type="button"
+          className="md:hidden p-2 text-ink"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? 'Sulje valikko' : 'Avaa valikko'}
+        >
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            {mobileOpen ? (
+              <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            ) : (
+              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            )}
+          </svg>
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <nav className="md:hidden bg-white/95 flex flex-col border-t border-hair">
+          <div className="section-container py-4 flex flex-col gap-1">
+            {navLinks.map((link) => {
+              const isActive = isActiveLink(link.href)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={[
+                    'text-base font-medium py-3 border-b border-hair transition-colors',
+                    isActive ? 'text-ink' : 'text-muted',
+                  ].join(' ')}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
+          </div>
         </nav>
       )}
     </header>

@@ -6,6 +6,17 @@
   html, body {
     overflow-x: hidden;
   }
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: var(--color-klein);
+    color: #fff;
+  }
   h1,
   h2,
   h3,
@@ -62,10 +73,10 @@
 }
 
 @utility section-container {
-  @apply px-6 sm:px-8 lg:px-12 xl:px-16;
   max-width: var(--width-page);
   margin-inline: auto;
   width: 100%;
+  padding-inline: clamp(20px, 4vw, 56px);
 }
 
 /* Arrow button hover animation */
@@ -124,16 +135,20 @@
 
   --default-transition-duration: 250ms;
 
-  --width-page: 80rem;
+  --width-page: 90rem;
   --width-prose: 42rem;
 
   /* OMA SIVU design tokens */
   --color-klein: #002FA7;
   --color-klein-text: #FFFFFF;
-  --color-ink: #0A0A0A;
+  --color-ink: #000000;
+  --color-fg: #0A0A0A;
   --color-paper: #FAFAFA;
   --color-hair: #E5E5E5;
   --color-muted: #6B6B6B;
   --color-soft: #8A8A8A;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 

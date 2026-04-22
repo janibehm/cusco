@@ -68,8 +68,8 @@ function RenderEmptyState({page}: {page: GetPageQueryResult}) {
       }).toString()}
     >
       <div className="prose">
-        <h2 className="">This page has no content!</h2>
-        <p className="">Open the page in Sanity Studio to add content.</p>
+        <h2 className="">Tällä sivulla ei ole sisältöä!</h2>
+        <p className="">Avaa sivu Sanity Studiossa lisätäksesi sisältöä.</p>
       </div>
     </div>
   )

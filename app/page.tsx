@@ -15,9 +15,9 @@ export default async function Page() {
         <PageBuilderPage page={page as GetPageQueryResult} />
       ) : (
         <div className="container py-20 text-center">
-          <h2 className="text-2xl">No home page found</h2>
+          <h2 className="text-2xl">Etusivua ei löytynyt</h2>
           <p className="mt-2 text-gray-600">
-            Create a page with slug &ldquo;home&rdquo; in Sanity Studio to get started.
+            Luo Sanity Studiossa sivu slugilla &ldquo;home&rdquo; aloittaaksesi.
           </p>
         </div>
       )}

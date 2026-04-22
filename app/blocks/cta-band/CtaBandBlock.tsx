@@ -8,7 +8,7 @@ type CtaBandProps = {
 
 export default function CtaBandBlock({block}: CtaBandProps) {
   return (
-    <section className="bg-black text-white py-[120px] md:py-[160px]">
+    <section className="bg-ink text-white py-[120px] md:py-[160px]">
       <BlockContainer className="text-center">
         {block.eyebrow && (
           <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/50 mb-9">
@@ -29,10 +29,10 @@ export default function CtaBandBlock({block}: CtaBandProps) {
           <div className="mt-14">
             <ResolvedLink
               link={block.button.link}
-              className="inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-white rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein hover:border-klein"
+              className="group inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-white rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein hover:border-klein"
             >
               {block.button.buttonText}
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
             </ResolvedLink>
           </div>
         )}
