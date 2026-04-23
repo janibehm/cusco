@@ -17,7 +17,7 @@ const socialLinks = [
 export default function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-ink text-white">
       <div className="section-container pt-20 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12 pb-20">
           <div>

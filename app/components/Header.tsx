@@ -24,7 +24,10 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/[0.86] backdrop-blur-[14px] backdrop-saturate-[180%] border-b border-hair">
       <div className="section-container flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-3">
-          <span className="w-[18px] h-[18px] bg-ink inline-block" aria-hidden="true" />
+          <span className="relative -top-px flex items-center gap-[5px]" aria-hidden="true">
+            <span className="w-[18px] h-[18px] rounded-full bg-klein inline-block" />
+            <span className="w-[18px] h-[18px] bg-ink inline-block" />
+          </span>
           <span className="font-semibold tracking-[-0.02em] text-base text-ink">OMA SIVU</span>
           <span className="hidden sm:inline font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted ml-1.5">
             HEL · EST. 2024
