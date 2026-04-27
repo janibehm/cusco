@@ -15,5 +15,5 @@ export function resolveBlockPreviewTitle(
   title: string | undefined,
   fallback: string,
 ) {
-  return previewTitle || title || fallback
+  return previewTitle || fallback
 }
