@@ -73,7 +73,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
       </section>
 
       <section className="border-y border-hair">
-        <BlockContainer className="!px-0">
+        <BlockContainer>
           <div
             className="grid grid-cols-1 md:grid-cols-none"
             style={{gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))'}}
