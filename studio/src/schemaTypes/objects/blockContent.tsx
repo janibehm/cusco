@@ -1,5 +1,5 @@
 import {defineArrayMember, defineType, defineField} from 'sanity'
-import type {Link} from '../../../sanity.types'
+import type {Link} from '../../../../sanity.types'
 
 /**
  * Block content schema for rich text fields.

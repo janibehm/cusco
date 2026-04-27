@@ -59,6 +59,7 @@ export type Icon = {
 
 export type ContactSection = {
   _type: "contactSection";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   headingEmphasis?: string;
@@ -83,6 +84,7 @@ export type ContactSection = {
 
 export type LocationMap = {
   _type: "locationMap";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   address?: string;
@@ -92,6 +94,7 @@ export type LocationMap = {
 
 export type FaqSection = {
   _type: "faqSection";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   body?: string;
@@ -104,6 +107,7 @@ export type FaqSection = {
 
 export type PrinciplesList = {
   _type: "principlesList";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   headingEmphasis?: string;
@@ -117,6 +121,7 @@ export type PrinciplesList = {
 
 export type TechStack = {
   _type: "techStack";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   body?: string;
@@ -131,6 +136,7 @@ export type TechStack = {
 
 export type ProcessGrid = {
   _type: "processGrid";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   headingEmphasis?: string;
@@ -146,6 +152,7 @@ export type ProcessGrid = {
 
 export type ServiceDetail = {
   _type: "serviceDetail";
+  previewTitle?: string;
   eyebrow?: string;
   services?: Array<{
     number?: string;
@@ -160,6 +167,7 @@ export type ServiceDetail = {
 
 export type FeatureColumns = {
   _type: "featureColumns";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   headingAccent?: string;
@@ -175,6 +183,7 @@ export type FeatureColumns = {
 
 export type TeamGrid = {
   _type: "teamGrid";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   headingEmphasis?: string;
@@ -190,6 +199,7 @@ export type TeamGrid = {
 
 export type InfoBand = {
   _type: "infoBand";
+  previewTitle?: string;
   leftText?: string;
   rightText?: string;
   image?: {
@@ -204,6 +214,7 @@ export type InfoBand = {
 
 export type CtaBand = {
   _type: "ctaBand";
+  previewTitle?: string;
   eyebrow?: string;
   heading: string;
   headingEmphasis?: string;
@@ -212,6 +223,7 @@ export type CtaBand = {
 
 export type ServicesOverview = {
   _type: "servicesOverview";
+  previewTitle?: string;
   heading?: string;
   body?: string;
   services?: Array<{
@@ -224,8 +236,31 @@ export type ServicesOverview = {
   }>;
 };
 
+export type ProjectReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "project";
+};
+
+export type ProjectsShowcase = {
+  _type: "projectsShowcase";
+  previewTitle?: string;
+  eyebrow?: string;
+  heading: string;
+  headingEmphasis?: string;
+  body?: string;
+  button?: Button;
+  projects: Array<
+    {
+      _key: string;
+    } & ProjectReference
+  >;
+};
+
 export type ProjectGrid = {
   _type: "projectGrid";
+  previewTitle?: string;
   heading?: string;
   yearRange?: string;
   allProjectsLabel?: string;
@@ -245,6 +280,7 @@ export type ProjectGrid = {
 
 export type Manifesto = {
   _type: "manifesto";
+  previewTitle?: string;
   eyebrow?: string;
   note?: string;
   quote: string;
@@ -257,6 +293,7 @@ export type Manifesto = {
 
 export type PageHero = {
   _type: "pageHero";
+  previewTitle?: string;
   eyebrow?: string;
   heading: string;
   headingEmphasis?: string;
@@ -265,6 +302,7 @@ export type PageHero = {
 
 export type HomeHero = {
   _type: "homeHero";
+  previewTitle?: string;
   eyebrow?: string;
   heading: string;
   headingEmphasis?: string;
@@ -281,6 +319,7 @@ export type HomeHero = {
 
 export type CallToAction = {
   _type: "callToAction";
+  previewTitle?: string;
   eyebrow?: string;
   heading?: string;
   body?: BlockContentTextOnly;
@@ -336,6 +375,7 @@ export type BlockContentTextOnly = Array<{
 
 export type Hero = {
   _type: "hero";
+  previewTitle?: string;
   eyebrow?: string;
   heading: string;
   subheading?: string;
@@ -408,6 +448,43 @@ export type BlockContent = Array<
       _key: string;
     }
 >;
+
+export type Project = {
+  _id: string;
+  _type: "project";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  slug: Slug;
+  number?: string;
+  category?: string;
+  year?: string;
+  description: string;
+  websiteUrl?: string;
+  tags?: Array<string>;
+  technologies?: Array<string>;
+  kleinAccent?: boolean;
+  coverImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  brief?: string;
+  process?: string;
+  design?: string;
+  technology?: string;
+  result?: string;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
+};
 
 export type Settings = {
   _id: string;
@@ -500,12 +577,6 @@ export type Person = {
   bio?: string;
 };
 
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type Page = {
   _id: string;
   _type: "page";
@@ -529,6 +600,9 @@ export type Page = {
     | ({
         _key: string;
       } & ProjectGrid)
+    | ({
+        _key: string;
+      } & ProjectsShowcase)
     | ({
         _key: string;
       } & ServicesOverview)
@@ -820,6 +894,8 @@ export type AllSanitySchemaTypes =
   | InfoBand
   | CtaBand
   | ServicesOverview
+  | ProjectReference
+  | ProjectsShowcase
   | ProjectGrid
   | Manifesto
   | PageHero
@@ -834,11 +910,12 @@ export type AllSanitySchemaTypes =
   | PostReference
   | Link
   | BlockContent
+  | Project
+  | Slug
   | Settings
   | PersonReference
   | Post
   | Person
-  | Slug
   | Page
   | SanityAssistInstructionTask
   | SanityAssistTaskStatus
@@ -920,7 +997,7 @@ export type SettingsQueryResult = {
 
 // Source: sanity/lib/queries.ts
 // Variable: getPageQuery
-// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "hero" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "homeHero" => {        ...,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "ctaBand" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "featureColumns" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectGrid" => {        ...,        allProjectsLink {          ...,            _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }        },        projects[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "servicesOverview" => {        ...,        services[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      }    }  }
+// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "hero" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "homeHero" => {        ...,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "ctaBand" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "featureColumns" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectGrid" => {        ...,        allProjectsLink {          ...,            _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }        },        projects[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectsShowcase" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        projects[]-> {            _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result        }      },      _type == "servicesOverview" => {        ...,        services[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      }    }  }
 export type GetPageQueryResult = {
   _id: string;
   _type: "page";
@@ -932,6 +1009,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "contactSection";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         headingEmphasis?: string;
@@ -956,6 +1034,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "ctaBand";
+        previewTitle?: string;
         eyebrow?: string;
         heading: string;
         headingEmphasis?: string;
@@ -975,6 +1054,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "faqSection";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         body?: string;
@@ -987,6 +1067,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "featureColumns";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         headingAccent?: string;
@@ -1013,6 +1094,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "homeHero";
+        previewTitle?: string;
         eyebrow?: string;
         heading: string;
         headingEmphasis?: string;
@@ -1051,6 +1133,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "infoBand";
+        previewTitle?: string;
         leftText?: string;
         rightText?: string;
         image?: {
@@ -1065,6 +1148,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "locationMap";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         address?: string;
@@ -1074,6 +1158,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "manifesto";
+        previewTitle?: string;
         eyebrow?: string;
         note?: string;
         quote: string;
@@ -1086,6 +1171,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "pageHero";
+        previewTitle?: string;
         eyebrow?: string;
         heading: string;
         headingEmphasis?: string;
@@ -1094,6 +1180,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "principlesList";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         headingEmphasis?: string;
@@ -1107,6 +1194,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "processGrid";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         headingEmphasis?: string;
@@ -1122,6 +1210,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "projectGrid";
+        previewTitle?: string;
         heading?: string;
         yearRange?: string;
         allProjectsLabel?: string;
@@ -1154,7 +1243,56 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string;
+        _type: "projectsShowcase";
+        previewTitle?: string;
+        eyebrow?: string;
+        heading: string;
+        headingEmphasis?: string;
+        body?: string;
+        button: {
+          _type: "button";
+          buttonText?: string;
+          link: {
+            _type: "link";
+            linkType?: "contact" | "href" | "page" | "post";
+            href?: string;
+            page: string | null;
+            post: string | null;
+            openInNewTab?: boolean;
+          } | null;
+        } | null;
+        projects: Array<{
+          _id: string;
+          _type: "project";
+          title: string;
+          slug: string;
+          number: string | null;
+          category: string | null;
+          year: string | null;
+          description: string;
+          websiteUrl: string | null;
+          tags: Array<string> | null;
+          technologies: Array<string> | null;
+          coverImage: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: "image";
+          } | null;
+          kleinAccent: boolean | null;
+          brief: string | null;
+          process: string | null;
+          design: string | null;
+          technology: string | null;
+          result: string | null;
+        }>;
+      }
+    | {
+        _key: string;
         _type: "serviceDetail";
+        previewTitle?: string;
         eyebrow?: string;
         services?: Array<{
           number?: string;
@@ -1169,6 +1307,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "servicesOverview";
+        previewTitle?: string;
         heading?: string;
         body?: string;
         services: Array<{
@@ -1190,6 +1329,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "teamGrid";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         headingEmphasis?: string;
@@ -1205,6 +1345,7 @@ export type GetPageQueryResult = {
     | {
         _key: string;
         _type: "techStack";
+        previewTitle?: string;
         eyebrow?: string;
         heading?: string;
         body?: string;
@@ -1226,12 +1367,52 @@ export type AllPagesQueryResult = Array<{
   slug: string;
 }>;
 
+// Source: sanity/lib/queries.ts
+// Variable: getProjectQuery
+// Query: *[_type == 'project' && slug.current == $slug][0]{      _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result  }
+export type GetProjectQueryResult = {
+  _id: string;
+  _type: "project";
+  title: string;
+  slug: string;
+  number: string | null;
+  category: string | null;
+  year: string | null;
+  description: string;
+  websiteUrl: string | null;
+  tags: Array<string> | null;
+  technologies: Array<string> | null;
+  coverImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+  kleinAccent: boolean | null;
+  brief: string | null;
+  process: string | null;
+  design: string | null;
+  technology: string | null;
+  result: string | null;
+} | null;
+
+// Source: sanity/lib/queries.ts
+// Variable: allProjectsQuery
+// Query: *[_type == 'project' && defined(slug.current)]{    "slug": slug.current  }
+export type AllProjectsQueryResult = Array<{
+  slug: string;
+}>;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "settings"][0]{\n    ...,\n    footerButton {\n      ...,\n      link {\n        ...,\n        "page": page->slug.current,\n        "post": post->slug.current\n      }\n    }\n  }\n': SettingsQueryResult;
-    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "homeHero" => {\n        ...,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "ctaBand" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "featureColumns" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectGrid" => {\n        ...,\n        allProjectsLink {\n          ...,\n          \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n        },\n        projects[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "servicesOverview" => {\n        ...,\n        services[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      }\n    }\n  }\n': GetPageQueryResult;
+    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "homeHero" => {\n        ...,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "ctaBand" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "featureColumns" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectGrid" => {\n        ...,\n        allProjectsLink {\n          ...,\n          \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n        },\n        projects[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectsShowcase" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        projects[]-> {\n          \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n        }\n      },\n      _type == "servicesOverview" => {\n        ...,\n        services[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      }\n    }\n  }\n': GetPageQueryResult;
     "\n  *[_type == 'page' && defined(slug.current)]{\n    \"slug\": slug.current\n  }\n": AllPagesQueryResult;
+    "\n  *[_type == 'project' && slug.current == $slug][0]{\n    \n  _id,\n  _type,\n  title,\n  \"slug\": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n  }\n": GetProjectQueryResult;
+    "\n  *[_type == 'project' && defined(slug.current)]{\n    \"slug\": slug.current\n  }\n": AllProjectsQueryResult;
   }
 }

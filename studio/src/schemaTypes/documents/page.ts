@@ -47,6 +47,7 @@ export const page = defineType({
         {type: 'pageHero'},
         {type: 'manifesto'},
         {type: 'projectGrid'},
+        {type: 'projectsShowcase'},
         {type: 'servicesOverview'},
         {type: 'ctaBand'},
         {type: 'infoBand'},

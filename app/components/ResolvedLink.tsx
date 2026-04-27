@@ -6,7 +6,7 @@ import {linkResolver} from '@/sanity/lib/utils'
 import {DereferencedLink} from '@/sanity/lib/types'
 
 type ResolvedLinkProps = {
-  link: SanityLink | DereferencedLink | undefined
+  link: SanityLink | DereferencedLink | null | undefined
   children: React.ReactNode
   className?: string
   style?: React.CSSProperties

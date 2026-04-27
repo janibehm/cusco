@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await client.fetch(settingsQuery)
   const title = settings?.title || demo.title
   const description = settings?.description || demo.description
+  const plainDescription = Array.isArray(description) ? toPlainText(description) : description
 
   const ogImage = resolveOpenGraphImage(settings?.ogImage)
   let metadataBase: URL | undefined = undefined
@@ -42,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${title}`,
       default: title,
     },
-    description: toPlainText(description),
+    description: plainDescription,
     openGraph: {
       images: ogImage ? [ogImage] : [],
     },

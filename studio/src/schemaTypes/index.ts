@@ -1,4 +1,5 @@
 import {page} from './documents/page'
+import {project} from './documents/project'
 import {post} from './documents/post'
 import {person} from './documents/person'
 import {settings} from './singletons/settings'
@@ -12,6 +13,7 @@ import {homeHero} from './objects/homeHero'
 import {pageHero} from './objects/pageHero'
 import {manifesto} from './objects/manifesto'
 import {projectGrid} from './objects/projectGrid'
+import {projectsShowcase} from './objects/projectsShowcase'
 import {servicesOverview} from './objects/servicesOverview'
 import {ctaBand} from './objects/ctaBand'
 import {infoBand} from './objects/infoBand'
@@ -33,6 +35,7 @@ export const schemaTypes = [
   settings,
   // Documents
   page,
+  project,
   post,
   person,
   // Objects
@@ -46,6 +49,7 @@ export const schemaTypes = [
   pageHero,
   manifesto,
   projectGrid,
+  projectsShowcase,
   servicesOverview,
   ctaBand,
   infoBand,

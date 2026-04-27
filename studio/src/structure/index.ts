@@ -11,6 +11,7 @@ export const structure: StructureResolver = (S: StructureBuilder) =>
     .title('Content')
     .items([
       S.documentTypeListItem('page').title('Pages'),
+      S.documentTypeListItem('project').title('Projects'),
       S.documentTypeListItem('post').title('Posts'),
       S.documentTypeListItem('person').title('People'),
       S.divider(),

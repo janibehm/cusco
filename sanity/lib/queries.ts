@@ -28,6 +28,27 @@ const linkFields = /* groq */ `
       }
 `
 
+const projectFields = /* groq */ `
+  _id,
+  _type,
+  title,
+  "slug": slug.current,
+  number,
+  category,
+  year,
+  description,
+  websiteUrl,
+  tags,
+  technologies,
+  coverImage,
+  kleinAccent,
+  brief,
+  process,
+  design,
+  technology,
+  result
+`
+
 export const getPageQuery = defineQuery(`
   *[_type == 'page' && slug.current == $slug][0]{
     _id,
@@ -88,6 +109,16 @@ export const getPageQuery = defineQuery(`
           ${linkFields}
         }
       },
+      _type == "projectsShowcase" => {
+        ...,
+        button {
+          ...,
+          ${linkFields}
+        },
+        projects[]-> {
+          ${projectFields}
+        }
+      },
       _type == "servicesOverview" => {
         ...,
         services[] {
@@ -101,6 +132,18 @@ export const getPageQuery = defineQuery(`
 
 export const allPagesQuery = defineQuery(`
   *[_type == 'page' && defined(slug.current)]{
+    "slug": slug.current
+  }
+`)
+
+export const getProjectQuery = defineQuery(`
+  *[_type == 'project' && slug.current == $slug][0]{
+    ${projectFields}
+  }
+`)
+
+export const allProjectsQuery = defineQuery(`
+  *[_type == 'project' && defined(slug.current)]{
     "slug": slug.current
   }
 `)

@@ -7,6 +7,7 @@ import HomeHeroBlock from '@/app/blocks/home-hero/HomeHeroBlock'
 import PageHeroBlock from '@/app/blocks/page-hero/PageHeroBlock'
 import ManifestoBlock from '@/app/blocks/manifesto/ManifestoBlock'
 import ProjectGridBlock from '@/app/blocks/project-grid/ProjectGridBlock'
+import ProjectsShowcaseBlock from '@/app/blocks/projects-showcase/ProjectsShowcaseBlock'
 import ServicesOverviewBlock from '@/app/blocks/services-overview/ServicesOverviewBlock'
 import CtaBandBlock from '@/app/blocks/cta-band/CtaBandBlock'
 import InfoBandBlock from '@/app/blocks/info-band/InfoBandBlock'
@@ -36,6 +37,7 @@ const Blocks = {
   pageHero: PageHeroBlock,
   manifesto: ManifestoBlock,
   projectGrid: ProjectGridBlock,
+  projectsShowcase: ProjectsShowcaseBlock,
   servicesOverview: ServicesOverviewBlock,
   ctaBand: CtaBandBlock,
   infoBand: InfoBandBlock,
