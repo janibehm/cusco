@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {InlineIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 /**
  * Call to Action schema object.
@@ -12,6 +13,7 @@ export const callToAction = defineType({
   type: 'object',
   icon: InlineIcon,
   fields: [
+    createBlockPreviewTitleField(),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -79,13 +81,14 @@ export const callToAction = defineType({
   ],
   preview: {
     select: {
+      previewTitle: 'previewTitle',
       title: 'heading',
       subtitle: 'eyebrow',
       media: 'image',
     },
-    prepare({title, subtitle, media}) {
+    prepare({previewTitle, title, subtitle, media}) {
       return {
-        title: title || 'Call to Action',
+        title: resolveBlockPreviewTitle(previewTitle, title, 'Call to Action'),
         subtitle,
         media,
       }

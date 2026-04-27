@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {StackCompactIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 export const techStack = defineType({
   name: 'techStack',
@@ -7,6 +8,7 @@ export const techStack = defineType({
   type: 'object',
   icon: StackCompactIcon,
   fields: [
+    createBlockPreviewTitleField(),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -49,9 +51,9 @@ export const techStack = defineType({
     }),
   ],
   preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'Tech Stack'}
+    select: {previewTitle: 'previewTitle', title: 'heading'},
+    prepare({previewTitle, title}) {
+      return {title: resolveBlockPreviewTitle(previewTitle, title, 'Tech Stack')}
     },
   },
 })

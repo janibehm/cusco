@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {StarIcon, ComposeSparklesIcon, ImageIcon, LinkIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 /**
  * Hero schema object for full-width hero sections.
@@ -27,6 +28,7 @@ export const hero = defineType({
     },
   ],
   fields: [
+    createBlockPreviewTitleField({group: 'contents'}),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -80,9 +82,17 @@ export const hero = defineType({
   ],
   preview: {
     select: {
+      previewTitle: 'previewTitle',
       title: 'heading',
       subtitle: 'subheading',
       media: 'image',
+    },
+    prepare({previewTitle, title, subtitle, media}) {
+      return {
+        title: resolveBlockPreviewTitle(previewTitle, title, 'Hero'),
+        subtitle,
+        media,
+      }
     },
   },
 })

@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {BoltIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 export const featureColumns = defineType({
   name: 'featureColumns',
@@ -7,6 +8,7 @@ export const featureColumns = defineType({
   type: 'object',
   icon: BoltIcon,
   fields: [
+    createBlockPreviewTitleField(),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -57,9 +59,9 @@ export const featureColumns = defineType({
     }),
   ],
   preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'Feature Columns'}
+    select: {previewTitle: 'previewTitle', title: 'heading'},
+    prepare({previewTitle, title}) {
+      return {title: resolveBlockPreviewTitle(previewTitle, title, 'Feature Columns')}
     },
   },
 })

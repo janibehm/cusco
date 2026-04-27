@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {PinIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 export const infoBand = defineType({
   name: 'infoBand',
@@ -7,6 +8,7 @@ export const infoBand = defineType({
   type: 'object',
   icon: PinIcon,
   fields: [
+    createBlockPreviewTitleField(),
     defineField({
       name: 'leftText',
       title: 'Left Text',
@@ -26,9 +28,12 @@ export const infoBand = defineType({
     }),
   ],
   preview: {
-    select: {title: 'leftText', subtitle: 'rightText'},
-    prepare({title, subtitle}) {
-      return {title: title || 'Info Band', subtitle}
+    select: {previewTitle: 'previewTitle', title: 'leftText', subtitle: 'rightText'},
+    prepare({previewTitle, title, subtitle}) {
+      return {
+        title: resolveBlockPreviewTitle(previewTitle, title, 'Info Band'),
+        subtitle,
+      }
     },
   },
 })

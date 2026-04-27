@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {ImageIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 export const projectGrid = defineType({
   name: 'projectGrid',
@@ -7,6 +8,7 @@ export const projectGrid = defineType({
   type: 'object',
   icon: ImageIcon,
   fields: [
+    createBlockPreviewTitleField(),
     defineField({
       name: 'heading',
       title: 'Heading',
@@ -59,9 +61,9 @@ export const projectGrid = defineType({
     }),
   ],
   preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'Project Grid'}
+    select: {previewTitle: 'previewTitle', title: 'heading'},
+    prepare({previewTitle, title}) {
+      return {title: resolveBlockPreviewTitle(previewTitle, title, 'Project Grid')}
     },
   },
 })

@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {EarthGlobeIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 export const locationMap = defineType({
   name: 'locationMap',
@@ -7,6 +8,7 @@ export const locationMap = defineType({
   type: 'object',
   icon: EarthGlobeIcon,
   fields: [
+    createBlockPreviewTitleField(),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -37,9 +39,9 @@ export const locationMap = defineType({
     }),
   ],
   preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'Location Map'}
+    select: {previewTitle: 'previewTitle', title: 'heading'},
+    prepare({previewTitle, title}) {
+      return {title: resolveBlockPreviewTitle(previewTitle, title, 'Location Map')}
     },
   },
 })

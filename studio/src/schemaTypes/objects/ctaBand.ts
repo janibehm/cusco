@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {InlineIcon} from '@sanity/icons'
+import {createBlockPreviewTitleField, resolveBlockPreviewTitle} from './blockPreview'
 
 export const ctaBand = defineType({
   name: 'ctaBand',
@@ -7,6 +8,7 @@ export const ctaBand = defineType({
   type: 'object',
   icon: InlineIcon,
   fields: [
+    createBlockPreviewTitleField(),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -30,9 +32,9 @@ export const ctaBand = defineType({
     }),
   ],
   preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'CTA Band'}
+    select: {previewTitle: 'previewTitle', title: 'heading'},
+    prepare({previewTitle, title}) {
+      return {title: resolveBlockPreviewTitle(previewTitle, title, 'CTA Band')}
     },
   },
 })
