@@ -67,20 +67,15 @@
 }
 
 @keyframes serviceHeroMorph {
-  0%, 18% {
-    background: var(--color-klein);
+  0% {
+    background: var(--color-ink);
     border-radius: 0;
     transform: scale(1);
   }
-  50% {
+  100% {
     background: var(--color-klein);
-    border-radius: 24%;
-    transform: scale(1.08);
-  }
-  82%, 100% {
-    background: var(--color-ink);
-    border-radius: 999px;
-    transform: scale(0.96);
+    border-radius: 50%;
+    transform: scale(1);
   }
 }
 
