@@ -11,7 +11,7 @@ function MorphShape() {
       <div
         className="absolute inset-0"
         style={{
-          animation: 'serviceHeroMorph 6s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate',
+          animation: 'serviceHeroMorph 12s linear infinite',
           transformOrigin: 'center',
         }}
       />

@@ -67,15 +67,41 @@
 }
 
 @keyframes serviceHeroMorph {
-  0% {
+  0%, 12% {
     background: var(--color-ink);
     border-radius: 0;
-    transform: scale(1);
   }
-  100% {
+  22% {
+    background: var(--color-ink);
+    border-radius: 4%;
+  }
+  32% {
+    background: var(--color-ink);
+    border-radius: 12%;
+  }
+  42% {
+    background: var(--color-klein);
+    border-radius: 28%;
+  }
+  50%, 62% {
     background: var(--color-klein);
     border-radius: 50%;
-    transform: scale(1);
+  }
+  72% {
+    background: var(--color-klein);
+    border-radius: 28%;
+  }
+  82% {
+    background: var(--color-ink);
+    border-radius: 12%;
+  }
+  92% {
+    background: var(--color-ink);
+    border-radius: 4%;
+  }
+  100% {
+    background: var(--color-ink);
+    border-radius: 0;
   }
 }
 
