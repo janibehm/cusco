@@ -11,12 +11,14 @@ import {hero} from './objects/hero'
 import {callToAction} from './objects/callToAction'
 import {homeHero} from './objects/homeHero'
 import {pageHero} from './objects/pageHero'
+import {serviceHero} from './objects/serviceHero'
 import {manifesto} from './objects/manifesto'
 import {projectGrid} from './objects/projectGrid'
 import {projectsShowcase} from './objects/projectsShowcase'
 import {servicesOverview} from './objects/servicesOverview'
 import {ctaBand} from './objects/ctaBand'
 import {infoBand} from './objects/infoBand'
+import {rectangleCarouselBand} from './objects/rectangleCarouselBand'
 import {teamGrid} from './objects/teamGrid'
 import {featureColumns} from './objects/featureColumns'
 import {serviceDetail} from './objects/serviceDetail'
@@ -47,12 +49,14 @@ export const schemaTypes = [
   callToAction,
   homeHero,
   pageHero,
+  serviceHero,
   manifesto,
   projectGrid,
   projectsShowcase,
   servicesOverview,
   ctaBand,
   infoBand,
+  rectangleCarouselBand,
   teamGrid,
   featureColumns,
   serviceDetail,

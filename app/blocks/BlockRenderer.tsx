@@ -5,12 +5,14 @@ import {PageBuilderSection} from '@/sanity/lib/types'
 
 import HomeHeroBlock from '@/app/blocks/home-hero/HomeHeroBlock'
 import PageHeroBlock from '@/app/blocks/page-hero/PageHeroBlock'
+import ServiceHeroBlock from '@/app/blocks/service-hero/ServiceHeroBlock'
 import ManifestoBlock from '@/app/blocks/manifesto/ManifestoBlock'
 import ProjectGridBlock from '@/app/blocks/project-grid/ProjectGridBlock'
 import ProjectsShowcaseBlock from '@/app/blocks/projects-showcase/ProjectsShowcaseBlock'
 import ServicesOverviewBlock from '@/app/blocks/services-overview/ServicesOverviewBlock'
 import CtaBandBlock from '@/app/blocks/cta-band/CtaBandBlock'
 import InfoBandBlock from '@/app/blocks/info-band/InfoBandBlock'
+import RectangleCarouselBandBlock from '@/app/blocks/rectangle-carousel-band/RectangleCarouselBandBlock'
 import TeamGridBlock from '@/app/blocks/team-grid/TeamGridBlock'
 import FeatureColumnsBlock from '@/app/blocks/feature-columns/FeatureColumnsBlock'
 import ServiceDetailBlock from '@/app/blocks/service-detail/ServiceDetailBlock'
@@ -35,12 +37,14 @@ type BlocksType = {
 const Blocks = {
   homeHero: HomeHeroBlock,
   pageHero: PageHeroBlock,
+  serviceHero: ServiceHeroBlock,
   manifesto: ManifestoBlock,
   projectGrid: ProjectGridBlock,
   projectsShowcase: ProjectsShowcaseBlock,
   servicesOverview: ServicesOverviewBlock,
   ctaBand: CtaBandBlock,
   infoBand: InfoBandBlock,
+  rectangleCarouselBand: RectangleCarouselBandBlock,
   teamGrid: TeamGridBlock,
   featureColumns: FeatureColumnsBlock,
   serviceDetail: ServiceDetailBlock,

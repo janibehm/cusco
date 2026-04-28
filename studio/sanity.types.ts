@@ -205,6 +205,13 @@ export type TeamGrid = {
   }>;
 };
 
+export type RectangleCarouselBand = {
+  _type: "rectangleCarouselBand";
+  previewTitle?: string;
+  leftText?: string;
+  rightText?: string;
+};
+
 export type InfoBand = {
   _type: "infoBand";
   previewTitle?: string;
@@ -297,6 +304,15 @@ export type Manifesto = {
     description?: string;
     _key: string;
   }>;
+};
+
+export type ServiceHero = {
+  _type: "serviceHero";
+  previewTitle?: string;
+  eyebrow?: string;
+  heading: string;
+  headingEmphasis?: string;
+  body?: string;
 };
 
 export type PageHero = {
@@ -605,6 +621,9 @@ export type Page = {
       } & PageHero)
     | ({
         _key: string;
+      } & ServiceHero)
+    | ({
+        _key: string;
       } & Manifesto)
     | ({
         _key: string;
@@ -621,6 +640,9 @@ export type Page = {
     | ({
         _key: string;
       } & InfoBand)
+    | ({
+        _key: string;
+      } & RectangleCarouselBand)
     | ({
         _key: string;
       } & TeamGrid)
@@ -900,6 +922,7 @@ export type AllSanitySchemaTypes =
   | ServiceDetail
   | FeatureColumns
   | TeamGrid
+  | RectangleCarouselBand
   | InfoBand
   | CtaBand
   | ServicesOverview
@@ -907,6 +930,7 @@ export type AllSanitySchemaTypes =
   | ProjectsShowcase
   | ProjectGrid
   | Manifesto
+  | ServiceHero
   | PageHero
   | HomeHero
   | CallToAction

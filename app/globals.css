@@ -57,6 +57,24 @@
     50%      { transform: translate(-50%, -50%) scale(1.18); opacity: 0.9; }
   }
 
+  @keyframes serviceHeroMorph {
+    0%, 18% {
+      background: var(--color-klein);
+      border-radius: 0;
+      transform: translateX(0) scale(1) rotate(0deg);
+    }
+    50% {
+      background: var(--color-klein);
+      border-radius: 24%;
+      transform: translateX(12px) scale(1.08) rotate(8deg);
+    }
+    82%, 100% {
+      background: var(--color-ink);
+      border-radius: 999px;
+      transform: translateX(24px) scale(0.96) rotate(0deg);
+    }
+  }
+
   .animate-carousel {
     animation: carouselScroll 25s linear infinite;
   }
