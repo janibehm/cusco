@@ -298,6 +298,7 @@ export type PageHero = {
   heading: string;
   headingEmphasis?: string;
   body?: string;
+  enableAnimation?: boolean;
 };
 
 export type HomeHero = {
@@ -1176,6 +1177,7 @@ export type GetPageQueryResult = {
         heading: string;
         headingEmphasis?: string;
         body?: string;
+        enableAnimation?: boolean;
       }
     | {
         _key: string;
