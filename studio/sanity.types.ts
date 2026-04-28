@@ -306,6 +306,7 @@ export type PageHero = {
   heading: string;
   headingEmphasis?: string;
   body?: string;
+  enableAnimation?: boolean;
 };
 
 export type HomeHero = {

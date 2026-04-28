@@ -1,5 +1,5 @@
 import {BlockContainer} from '@/app/blocks/BlockLayout'
-import SanityImage from '@/app/components/SanityImage'
+import InfoBandScrollCarousel from '@/app/blocks/info-band/InfoBandScrollCarousel'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type InfoBandProps = {
@@ -21,26 +21,7 @@ export default function InfoBandBlock({block}: InfoBandProps) {
           </div>
         )}
       </BlockContainer>
-      {block.image?.asset ? (
-        <div className="relative w-full h-[320px]">
-          <SanityImage
-            id={block.image.asset._ref}
-            alt={block.image.alt || ''}
-            mode="cover"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      ) : (
-        <div
-          className="h-[320px] w-full bg-paper border-t border-hair flex items-center justify-center text-muted font-mono text-[11px] tracking-[0.12em] uppercase"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 14px)',
-          }}
-        >
-          [ IMAGE ]
-        </div>
-      )}
+      <InfoBandScrollCarousel />
     </section>
   )
 }

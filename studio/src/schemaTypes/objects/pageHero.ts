@@ -32,6 +32,13 @@ export const pageHero = defineType({
       type: 'text',
       rows: 4,
     }),
+    defineField({
+      name: 'enableAnimation',
+      title: 'Enable animation',
+      type: 'boolean',
+      initialValue: true,
+      description: 'Disable this for static heroes such as the contact page.',
+    }),
   ],
   preview: {
     select: {previewTitle: 'previewTitle', title: 'heading'},

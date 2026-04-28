@@ -1756,6 +1756,13 @@
             "type": "string"
           },
           "optional": true
+        },
+        "enableAnimation": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
         }
       }
     }
