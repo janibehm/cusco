@@ -119,14 +119,6 @@ export default function LocationMapVisual({mapImageUrl, mapAlt, coordinates}: Lo
               animation: 'radarHaloBeat 2.4s ease-in-out 2.4s infinite',
             }}
           />
-          <div
-            className="absolute top-0 left-0 w-4 h-4 rounded-full border-2 border-klein"
-            style={{animation: 'radarPulse 2.4s ease-out 2.4s infinite'}}
-          />
-          <div
-            className="absolute top-0 left-0 w-4 h-4 rounded-full border-2 border-klein"
-            style={{animation: 'radarPulse 2.4s ease-out 3.6s infinite'}}
-          />
         </div>
       )}
 
