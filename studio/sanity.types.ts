@@ -90,6 +90,14 @@ export type LocationMap = {
   address?: string;
   details?: string;
   coordinates?: string;
+  mapImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
 };
 
 export type FaqSection = {

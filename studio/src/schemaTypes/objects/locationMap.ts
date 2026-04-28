@@ -37,6 +37,20 @@ export const locationMap = defineType({
       type: 'string',
       description: 'e.g. "60.16°N · 24.94°E"',
     }),
+    defineField({
+      name: 'mapImage',
+      title: 'Map Image',
+      type: 'image',
+      description: 'Upload an SVG (or other image) to display inside the grid',
+      options: {accept: 'image/svg+xml,image/*'},
+      fields: [
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alt text',
+        }),
+      ],
+    }),
   ],
   preview: {
     select: {previewTitle: 'previewTitle', title: 'heading'},
