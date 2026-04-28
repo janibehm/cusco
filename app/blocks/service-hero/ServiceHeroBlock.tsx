@@ -7,7 +7,7 @@ type ServiceHeroProps = {
 
 function MorphShape() {
   return (
-    <div className="relative h-[64px] w-[64px]" aria-hidden="true">
+    <div className="relative h-[112px] w-[112px] lg:h-[136px] lg:w-[136px]" aria-hidden="true">
       <div
         className="absolute inset-0"
         style={{
@@ -38,8 +38,8 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
               </>
             )}
           </h1>
-          <div className="relative min-h-[180px] lg:min-h-[220px]">
-            <div className="absolute left-1/2 top-0 flex w-full max-w-[460px] -translate-x-1/2 justify-center">
+          <div className="relative min-h-[280px] lg:min-h-[360px]">
+            <div className="absolute left-1/2 -top-6 flex w-full max-w-[460px] -translate-x-1/2 justify-center lg:-top-12">
               <MorphShape />
             </div>
             {block.body && (
