@@ -6,9 +6,9 @@ import {usePathname} from 'next/navigation'
 
 const navLinks = [
   {label: 'Etusivu', href: '/'},
-  {label: 'Meistä', href: '/about'},
   {label: 'Projektit', href: '/projects'},
   {label: 'Palvelut', href: '/services'},
+  {label: 'Meistä', href: '/about'},
   {label: 'Ota yhteyttä', href: '/contact'},
 ]
 
