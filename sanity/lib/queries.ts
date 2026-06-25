@@ -75,6 +75,12 @@ export const getPageQuery = defineQuery(`
       },
       _type == "homeHero" => {
         ...,
+        video {
+          asset->{
+            url,
+            mimeType
+          }
+        },
         primaryButton {
           ...,
           ${linkFields}

@@ -43,6 +43,15 @@ export const homeHero = defineType({
       type: 'button',
     }),
     defineField({
+      name: 'video',
+      title: 'Video',
+      type: 'file',
+      description: 'Optional video shown in the hero',
+      options: {
+        accept: 'video/*',
+      },
+    }),
+    defineField({
       name: 'stats',
       title: 'Stats',
       type: 'array',

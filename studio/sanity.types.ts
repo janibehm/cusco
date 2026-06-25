@@ -325,6 +325,13 @@ export type PageHero = {
   enableAnimation?: boolean;
 };
 
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
 export type HomeHero = {
   _type: "homeHero";
   previewTitle?: string;
@@ -334,6 +341,11 @@ export type HomeHero = {
   body?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
   stats?: Array<{
     code?: string;
     label?: string;
@@ -932,6 +944,7 @@ export type AllSanitySchemaTypes =
   | Manifesto
   | ServiceHero
   | PageHero
+  | SanityFileAssetReference
   | HomeHero
   | CallToAction
   | SanityImageCrop
