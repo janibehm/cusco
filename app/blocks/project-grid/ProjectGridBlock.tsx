@@ -48,7 +48,7 @@ export default function ProjectGridBlock({block}: ProjectGridProps) {
 function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolean}) {
   // `url`, `previewVideoUrl` and `tagline` are optional fields on the project object;
   // access them defensively so the block keeps compiling before Sanity typegen runs.
-  const {url, tagline, previewVideoUrl} = project as {
+  const {url, tagline, previewVideoUrl} = project as unknown as {
     url?: string
     tagline?: string
     previewVideoUrl?: string

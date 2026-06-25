@@ -14,88 +14,97 @@ export default function ServiceDetailBlock({block}: ServiceDetailProps) {
   const services = block.services ?? []
   const count = services.length
   const [activeIndex, setActiveIndex] = useState(0)
-  const wrapRef = useRef<HTMLDivElement>(null)
+  const activeRef = useRef(0)
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([])
 
-  // Derive the active card from how far we've scrolled into the pinned block:
-  // each card gets one viewport-height of scroll.
+  // Scroll-sync (noetic sticky-stack model): the active card is whichever
+  // card's centre is nearest the viewport centre. The left nav is sticky and
+  // highlights it; the right column is a normal scrolling stack of cards.
   useEffect(() => {
-    const onScroll = () => {
-      const el = wrapRef.current
-      if (!el) return
-      const vh = window.innerHeight
-      const top = el.getBoundingClientRect().top
-      const index = Math.round(-top / vh)
-      setActiveIndex(Math.max(0, Math.min(count - 1, index)))
+    const update = () => {
+      const viewportCenter = window.innerHeight / 2
+      let next = 0
+      let closest = Number.POSITIVE_INFINITY
+      cardRefs.current.forEach((node, index) => {
+        if (!node) return
+        const rect = node.getBoundingClientRect()
+        const center = (rect.top + rect.bottom) / 2
+        const distance = Math.abs(center - viewportCenter)
+        if (distance < closest) {
+          closest = distance
+          next = index
+        }
+      })
+      if (next !== activeRef.current) {
+        activeRef.current = next
+        setActiveIndex(next)
+      }
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, {passive: true})
-    window.addEventListener('resize', onScroll)
+    update()
+    window.addEventListener('scroll', update, {passive: true})
+    window.addEventListener('resize', update)
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
     }
   }, [count])
 
   const scrollToSection = (index: number) => {
-    const el = wrapRef.current
-    if (!el) return
-    const vh = window.innerHeight
-    const top = el.getBoundingClientRect().top
-    window.scrollBy({top: top + index * vh, behavior: 'smooth'})
+    cardRefs.current[index]?.scrollIntoView({behavior: 'smooth', block: 'center'})
   }
 
-  const active = services[activeIndex]
-
   return (
-    <section>
-      {/* the whole block pins to the viewport; one full screen of scroll per service */}
-      <div ref={wrapRef} className="relative" style={{height: `${count * 100}vh`}}>
-        <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-          <BlockContainer className="w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_2.4fr] gap-10 lg:gap-[60px] items-center">
-              {/* LEFT: current-section indicator */}
-              <div>
-                {block.eyebrow && (
-                  <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-6">
-                    {block.eyebrow}
-                    {count > 0 && `.${activeIndex + 1}`}
-                  </div>
-                )}
-                {services.map((service, i) => (
-                  <button
-                    key={service._key}
-                    onClick={() => scrollToSection(i)}
-                    className={`block text-left w-full py-5 border-b border-hair transition-colors ${
-                      i === 0 ? 'border-t border-t-ink' : ''
-                    } ${activeIndex === i ? 'text-ink' : 'text-muted'}`}
-                  >
-                    <div className="flex justify-between items-center">
-                      <div>
-                        <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-1.5">
-                          {service.number}
-                        </div>
-                        <div className="text-2xl font-medium tracking-[-0.02em]">
-                          {service.title}
-                        </div>
-                      </div>
-                      {activeIndex === i && <span className="w-2 h-2 bg-klein rounded-full" />}
+    <section className="py-[clamp(72px,11vw,160px)]">
+      <BlockContainer>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2.4fr] gap-10 lg:gap-[60px] items-start">
+          {/* LEFT: sticky section indicator */}
+          <div className="self-start lg:sticky lg:top-[88px]">
+            {block.eyebrow && (
+              <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-6">
+                {block.eyebrow}
+                {count > 0 && `.${activeIndex + 1}`}
+              </div>
+            )}
+            {services.map((service, i) => (
+              <button
+                key={service._key}
+                onClick={() => scrollToSection(i)}
+                className={`block text-left w-full py-5 border-b border-hair transition-colors ${
+                  i === 0 ? 'border-t border-t-ink' : ''
+                } ${activeIndex === i ? 'text-ink' : 'text-muted'}`}
+              >
+                <div className="flex justify-between items-center">
+                  <div>
+                    <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-1.5">
+                      {service.number}
                     </div>
-                  </button>
-                ))}
-              </div>
-
-              {/* RIGHT: pinned card that swaps as you scroll */}
-              <div>
-                {active && (
-                  <div key={activeIndex} className="animate-slideUpIn">
-                    <ServiceCard service={active} />
+                    <div className="text-2xl font-medium tracking-[-0.02em]">{service.title}</div>
                   </div>
-                )}
+                  {activeIndex === i && <span className="w-2 h-2 bg-klein rounded-full" />}
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* RIGHT: a scrolling stack of cards; the active one stays lit, the
+              rest dim back on desktop (full opacity on mobile for readability). */}
+          <div className="flex flex-col gap-[clamp(64px,14vh,150px)]">
+            {services.map((service, i) => (
+              <div
+                key={service._key}
+                ref={(node) => {
+                  cardRefs.current[i] = node
+                }}
+                className={`transition-opacity duration-500 ${
+                  activeIndex === i ? 'opacity-100' : 'opacity-100 lg:opacity-30'
+                }`}
+              >
+                <ServiceCard service={service} />
               </div>
-            </div>
-          </BlockContainer>
+            ))}
+          </div>
         </div>
-      </div>
+      </BlockContainer>
     </section>
   )
 }

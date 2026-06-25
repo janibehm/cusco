@@ -157,7 +157,7 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
   const lead = leadParts.join('\n\n')
   const url = project.websiteUrl ?? undefined
   const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''
-  const previewVideoUrl = (project as {previewVideoUrl?: string}).previewVideoUrl
+  const previewVideoUrl = (project as unknown as {previewVideoUrl?: string}).previewVideoUrl
   const caseHref = project.slug ? `/projects/${project.slug}` : undefined
 
   return (

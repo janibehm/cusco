@@ -1043,7 +1043,7 @@ export type SettingsQueryResult = {
 
 // Source: sanity/lib/queries.ts
 // Variable: getPageQuery
-// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "hero" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "homeHero" => {        ...,        video {          asset->{            url,            mimeType          }        },        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "ctaBand" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "featureColumns" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectGrid" => {        ...,        allProjectsLink {          ...,            _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }        },        projects[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectsShowcase" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        projects[]-> {            _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result        }      },      _type == "servicesOverview" => {        ...,        services[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      }    }  }
+// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "hero" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "homeHero" => {        ...,        video {          asset->{            url,            mimeType          }        },        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "ctaBand" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "featureColumns" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectGrid" => {        ...,        allProjectsLink {          ...,            _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }        },        projects[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      },          "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl)        }      },      _type == "projectsShowcase" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        projects[]-> {            _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result        }      },      _type == "servicesOverview" => {        ...,        services[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      }    }  }
 export type GetPageQueryResult = {
   _id: string;
   _type: "page";
@@ -1300,6 +1300,7 @@ export type GetPageQueryResult = {
             openInNewTab?: boolean;
           } | null;
           _key: string;
+          previewVideoUrl: null;
         }> | null;
       }
     | {
@@ -1332,6 +1333,7 @@ export type GetPageQueryResult = {
           year: string | null;
           description: string;
           websiteUrl: string | null;
+          previewVideoUrl: null;
           tags: Array<string> | null;
           technologies: Array<string> | null;
           coverImage: {
@@ -1446,7 +1448,7 @@ export type AllPagesQueryResult = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: getProjectQuery
-// Query: *[_type == 'project' && slug.current == $slug][0]{      _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result  }
+// Query: *[_type == 'project' && slug.current == $slug][0]{      _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result  }
 export type GetProjectQueryResult = {
   _id: string;
   _type: "project";
@@ -1457,6 +1459,7 @@ export type GetProjectQueryResult = {
   year: string | null;
   description: string;
   websiteUrl: string | null;
+  previewVideoUrl: null;
   tags: Array<string> | null;
   technologies: Array<string> | null;
   coverImage: {
@@ -1482,14 +1485,35 @@ export type AllProjectsQueryResult = Array<{
   slug: string;
 }>;
 
+// Source: sanity/lib/queries.ts
+// Variable: projectsNavQuery
+// Query: *[_type == 'project' && defined(slug.current)] | order(number asc){    title,    "slug": slug.current,    number,    category,    description,    websiteUrl,    coverImage  }
+export type ProjectsNavQueryResult = Array<{
+  title: string;
+  slug: string;
+  number: string | null;
+  category: string | null;
+  description: string;
+  websiteUrl: string | null;
+  coverImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+}>;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "settings"][0]{\n    ...,\n    footerButton {\n      ...,\n      link {\n        ...,\n        "page": page->slug.current,\n        "post": post->slug.current\n      }\n    }\n  }\n': SettingsQueryResult;
-    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "homeHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "ctaBand" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "featureColumns" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectGrid" => {\n        ...,\n        allProjectsLink {\n          ...,\n          \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n        },\n        projects[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectsShowcase" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        projects[]-> {\n          \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n        }\n      },\n      _type == "servicesOverview" => {\n        ...,\n        services[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      }\n    }\n  }\n': GetPageQueryResult;
+    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "homeHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "ctaBand" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "featureColumns" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectGrid" => {\n        ...,\n        allProjectsLink {\n          ...,\n          \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n        },\n        projects[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n,\n          "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl)\n        }\n      },\n      _type == "projectsShowcase" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        projects[]-> {\n          \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n        }\n      },\n      _type == "servicesOverview" => {\n        ...,\n        services[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      }\n    }\n  }\n': GetPageQueryResult;
     "\n  *[_type == 'page' && defined(slug.current)]{\n    \"slug\": slug.current\n  }\n": AllPagesQueryResult;
-    "\n  *[_type == 'project' && slug.current == $slug][0]{\n    \n  _id,\n  _type,\n  title,\n  \"slug\": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n  }\n": GetProjectQueryResult;
+    '\n  *[_type == \'project\' && slug.current == $slug][0]{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n  }\n': GetProjectQueryResult;
     "\n  *[_type == 'project' && defined(slug.current)]{\n    \"slug\": slug.current\n  }\n": AllProjectsQueryResult;
+    "\n  *[_type == 'project' && defined(slug.current)] | order(number asc){\n    title,\n    \"slug\": slug.current,\n    number,\n    category,\n    description,\n    websiteUrl,\n    coverImage\n  }\n": ProjectsNavQueryResult;
   }
 }
