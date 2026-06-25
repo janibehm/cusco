@@ -1,10 +1,57 @@
 "use client"
 
+import {useEffect, useState} from 'react'
+
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type HomeHeroProps = {
   block: ExtractPageBuilderType<'homeHero'>
+}
+
+function HeroShapes() {
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => setReady(true), 80)
+    return () => window.clearTimeout(timeoutId)
+  }, [])
+
+  const size = 88
+
+  return (
+    <div aria-hidden="true" style={{marginBottom: 32}}>
+      <div style={{display: 'flex', alignItems: 'flex-end', gap: 20, height: size, overflow: 'visible'}}>
+        <div
+          style={{
+            width: size,
+            height: size,
+            borderRadius: '50%',
+            background: '#002FA7',
+            flexShrink: 0,
+            transform: ready ? 'translateY(0)' : 'translateY(-180px)',
+            opacity: ready ? 1 : 0,
+            transition: ready
+              ? 'transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease'
+              : 'none',
+          }}
+        />
+        <div
+          style={{
+            width: size,
+            height: size,
+            flexShrink: 0,
+            background: '#000',
+            transform: ready ? 'translateX(0) rotate(0deg)' : 'translateX(320px) rotate(270deg)',
+            opacity: ready ? 1 : 0,
+            transition: ready
+              ? 'transform 750ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 120ms, opacity 200ms ease 120ms'
+              : 'none',
+          }}
+        />
+      </div>
+    </div>
+  )
 }
 
 export default function HomeHeroBlock({block}: HomeHeroProps) {
@@ -27,6 +74,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
       )}
       <BlockContainer className="flex flex-1 flex-col">
         <div className="flex flex-1 flex-col justify-end pt-10 pb-10 lg:pb-[60px]">
+          <HeroShapes />
           <h1 className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em]">
             {block.heading}
             {block.headingEmphasis && (

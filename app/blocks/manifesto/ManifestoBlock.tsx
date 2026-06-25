@@ -7,7 +7,7 @@ type ManifestoProps = {
 
 export default function ManifestoBlock({block}: ManifestoProps) {
   return (
-    <section className="mt-20 md:mt-[120px] bg-klein text-white pt-[100px] pb-[120px] md:pt-[140px] md:pb-[160px] selection:bg-white selection:text-klein">
+    <section className="bg-klein text-white pt-[100px] pb-[120px] md:pt-[140px] md:pb-[160px] selection:bg-white selection:text-klein">
       <BlockContainer>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-[60px]">
           <div>
