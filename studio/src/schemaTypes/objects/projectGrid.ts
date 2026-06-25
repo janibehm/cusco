@@ -40,9 +40,36 @@ export const projectGrid = defineType({
           fields: [
             defineField({name: 'number', type: 'string', title: 'Number'}),
             defineField({name: 'name', type: 'string', title: 'Name'}),
+            defineField({
+              name: 'tagline',
+              type: 'text',
+              rows: 2,
+              title: 'Tagline',
+              description: 'Short one-line summary shown next to the project name.',
+            }),
             defineField({name: 'category', type: 'string', title: 'Category'}),
             defineField({name: 'year', type: 'string', title: 'Year'}),
             defineField({name: 'tag', type: 'string', title: 'Tag'}),
+            defineField({
+              name: 'url',
+              type: 'url',
+              title: 'Live site URL',
+              description: 'When set, the preview embeds a live iframe of this site.',
+            }),
+            defineField({
+              name: 'previewVideo',
+              type: 'file',
+              title: 'Preview Video (upload)',
+              options: {accept: 'video/*'},
+              description:
+                'Upload an MP4/WebM to show a looping video preview instead of the live iframe. Takes precedence over the URL below.',
+            }),
+            defineField({
+              name: 'previewVideoUrl',
+              type: 'url',
+              title: 'Preview Video URL',
+              description: 'Alternative to uploading: paste an MP4/WebM URL. Used only if no video is uploaded above.',
+            }),
             defineField({name: 'featured', type: 'boolean', title: 'Featured', initialValue: false}),
             defineField({
               name: 'image',

@@ -1,117 +1,116 @@
-'use client'
-
-import {useState} from 'react'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
-import SanityImage from '@/app/components/SanityImage'
+import SitePreview from './SitePreview'
+import {linkResolver} from '@/sanity/lib/utils'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ProjectGridProps = {
   block: ExtractPageBuilderType<'projectGrid'>
 }
 
+type ProjectItem = NonNullable<ExtractPageBuilderType<'projectGrid'>['projects']>[number]
+
 export default function ProjectGridBlock({block}: ProjectGridProps) {
+  const projects = block.projects ?? []
+
   return (
-    <section className="pt-[100px] pb-[60px]">
+    <section className="pt-[clamp(64px,9vh,110px)]">
       <BlockContainer>
-        <div className="flex flex-col md:flex-row justify-between items-baseline mb-10 gap-4">
+        <div className="flex items-baseline justify-between border-b border-ink pb-2">
           {block.heading && (
-            <h2 className="font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-              {block.heading}{' '}
-              {block.yearRange && (
-                <span className="font-mono text-xs text-muted align-top ml-3">
-                  {block.yearRange}
-                </span>
-              )}
+            <h2 className="font-medium text-[clamp(28px,3.2vw,48px)] leading-[1.04] tracking-[-0.025em]">
+              {block.heading}
             </h2>
           )}
           {block.allProjectsLabel && (
             <ResolvedLink
               link={block.allProjectsLink ?? undefined}
-              className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted"
+              className="ml-6 whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-ink"
             >
               {block.allProjectsLabel}
             </ResolvedLink>
           )}
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {block.projects?.map((project, idx) => (
-            <ProjectCard key={project._key} project={project} index={idx} />
-          ))}
-        </div>
+
+        {projects.map((project, index) => (
+          <div
+            key={project._key}
+            className={index < projects.length - 1 ? 'border-b border-hair' : ''}
+          >
+            <ProjectEntry project={project} reverse={index % 2 === 1} />
+          </div>
+        ))}
       </BlockContainer>
     </section>
   )
 }
 
-type ProjectItem = NonNullable<
-  ExtractPageBuilderType<'projectGrid'>['projects']
->[number]
-
-function ProjectCard({project, index}: {project: ProjectItem; index: number}) {
-  const [hover, setHover] = useState(false)
-  const featured = project.featured || index === 0
+function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolean}) {
+  // `url`, `previewVideoUrl` and `tagline` are optional fields on the project object;
+  // access them defensively so the block keeps compiling before Sanity typegen runs.
+  const {url, tagline, previewVideoUrl} = project as {
+    url?: string
+    tagline?: string
+    previewVideoUrl?: string
+  }
+  const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''
 
   return (
-    <ResolvedLink link={project.link ?? undefined}>
-      <div
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        className="cursor-pointer"
-      >
-        <div
-          className={`relative aspect-[4/3] overflow-hidden border border-hair ${featured ? 'bg-klein' : 'bg-[#0d0d0d]'}`}
-        >
-          {project.image?.asset ? (
-            <SanityImage
-              id={project.image.asset._ref}
-              alt={project.image.alt || project.name || ''}
-              mode="cover"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          ) : (
-            <>
-              <div
-                className="absolute inset-0"
-                style={{
-                  backgroundImage:
-                    'repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 18px)',
-                }}
-              />
-              <div className="absolute inset-0 flex items-center justify-center text-white/50 font-mono text-xs tracking-[0.1em]">
-                [ {project.name?.toUpperCase()} ]
-              </div>
-            </>
+    <div className="group grid grid-cols-1 items-center gap-[clamp(24px,4vw,72px)] py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className={reverse ? 'lg:order-2' : 'lg:order-1'}>
+        <div className="mb-[22px] flex items-center gap-3.5">
+          {project.number && (
+            <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
+              {project.number}
+            </span>
           )}
-          {project.tag && (
-            <div className="absolute top-4 left-4 px-2.5 py-1.5 bg-white text-klein font-mono text-[10px] tracking-[0.12em]">
-              ● {project.tag}
-            </div>
-          )}
-          <div
-            className={`absolute right-4 bottom-4 w-11 h-11 rounded-full border border-white/50 flex items-center justify-center transition-all duration-200 ${
-              hover
-                ? featured
-                  ? 'bg-white text-klein'
-                  : 'bg-ink text-white'
-                : 'bg-transparent text-transparent'
-            }`}
-          >
-            ↗
-          </div>
-        </div>
-        <div className="flex justify-between pt-3.5">
-          <div>
-            <div className="text-lg font-medium tracking-[-0.015em]">{project.name}</div>
-            <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mt-1">
+          {project.category && (
+            <span className="rounded-full border border-hair px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
               {project.category}
-            </div>
-          </div>
-          <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-            № {project.number} / {project.year}
-          </div>
+            </span>
+          )}
+        </div>
+        <h3 className="mb-5 font-semibold text-[clamp(34px,4.4vw,68px)] leading-[0.98] tracking-[-0.035em]">
+          {project.name}
+        </h3>
+        {tagline && (
+          <p className="max-w-[460px] text-[clamp(18px,1.7vw,23px)] leading-[1.4] tracking-[-0.015em]">
+            {tagline}
+          </p>
+        )}
+        <div className="mt-8 border-t border-hair pt-5">
+          <ResolvedLink
+            link={project.link ?? undefined}
+            className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
+          >
+            Lue case study →
+          </ResolvedLink>
         </div>
       </div>
-    </ResolvedLink>
+
+      <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
+        <SitePreview
+          url={url}
+          host={host}
+          videoUrl={previewVideoUrl}
+          imageId={project.image?.asset?._ref}
+          imageAlt={project.image?.alt ?? undefined}
+          name={project.name ?? undefined}
+        />
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/visit mt-4 inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
+          >
+            Vieraile sivustolla
+            <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
+              ↗
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
   )
 }

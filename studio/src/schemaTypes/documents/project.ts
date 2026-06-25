@@ -52,6 +52,20 @@ export const project = defineType({
       type: 'url',
     }),
     defineField({
+      name: 'previewVideo',
+      title: 'Preview Video (upload)',
+      type: 'file',
+      options: {accept: 'video/*'},
+      description:
+        'Upload an MP4/WebM. Shown as a looping video in the home + projects-page previews (case study pages keep the live iframe). Takes precedence over the URL below.',
+    }),
+    defineField({
+      name: 'previewVideoUrl',
+      title: 'Preview Video URL',
+      type: 'url',
+      description: 'Alternative to uploading: paste an MP4/WebM URL. Used only if no video is uploaded above.',
+    }),
+    defineField({
       name: 'tags',
       title: 'Tags',
       type: 'array',

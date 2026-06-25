@@ -1,11 +1,8 @@
-'use client'
-
 import Link from 'next/link'
-import {useState} from 'react'
 
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
-import SanityImage from '@/app/components/SanityImage'
+import SitePreview from '@/app/blocks/project-grid/SitePreview'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ProjectsShowcaseProps = {
@@ -15,17 +12,25 @@ type ProjectsShowcaseProps = {
 type ProjectReference = NonNullable<ExtractPageBuilderType<'projectsShowcase'>['projects']>[number]
 type ProjectItem = NonNullable<ProjectReference>
 
-const sectionLabels = [
-  {key: 'brief', label: 'Brief'},
-  {key: 'process', label: 'Prosessi'},
-  {key: 'design', label: 'Design'},
-  {key: 'technology', label: 'Teknologia'},
-  {key: 'result', label: 'Tulos'},
+// Editorial framing copy is fixed in the design (as it is in the prototype's JSX);
+// only the case list below is data-driven from the referenced projects.
+const INTRO_POLES = [
+  {
+    label: 'Kuvavetoinen',
+    body: 'Arkkitehtitoimisto haluaa lähes aina nostaa työnsä esiin kuvan ja videon kautta. Sen koko arvo on rakennuksissa, tiloissa ja valossa — asioissa, jotka pitää nähdä, ei lukea. Tällaiselle asiakkaalle suunnittelemme sivuston, jossa suuret kuvat ja videot vievät tilan, teksti jää lyhyeksi ja tunnelmaa luovaksi, ja navigaatio ohjaa kävijän projektista toiseen kuin näyttelyssä. Sama pätee ravintolaan, muotibrändiin tai sisustusliikkeeseen: niiden myyntivaltti on aistittava, joten kuva ratkaisee.',
+  },
+  {
+    label: 'Teksti- & UI-vetoinen',
+    body: 'Teknologiastartup taas myy usein jotain, mitä ei voi valokuvata — ohjelmistoa, rajapintaa, palvelua. Sen uskottavuus ei synny kuvista vaan siitä, miten selkeästi ja vakuuttavasti asia kerrotaan. Tällaiselle asiakkaalle rakennamme sivuston, jossa tarkasti mietitty teksti, jäsennelty käyttöliittymä ja hillitty, viestiä tukeva animaatio tekevät raskaan työn. Sama logiikka sopii moneen asiantuntijayritykseen — konsulttiin, lakitoimistoon, B2B-palveluun — jonka tuote on osaaminen, ei esine.',
+  },
 ] as const
+
+const INDEX_HEADING = 'Siksi nämä kolme näyttävät tarkoituksella erilaisilta'
+const INDEX_BODY =
+  'Jokainen alla oleva projekti sai tyylin, joka sopii juuri sille yritykselle — ja yhdessä ne näyttävät, mitä tämä periaate käytännössä tarkoittaa.'
 
 export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
   const projects = (block.projects ?? []).filter((project): project is ProjectItem => Boolean(project))
-  const [openProjectSlug, setOpenProjectSlug] = useState<string | null>(null)
 
   if (projects.length === 0) {
     return null
@@ -33,6 +38,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
 
   return (
     <div>
+      {/* HERO — unchanged */}
       <section className="pt-24 md:pt-[140px] pb-10 md:pb-[60px]">
         <BlockContainer>
           {block.eyebrow && (
@@ -72,243 +78,145 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
         </BlockContainer>
       </section>
 
-      <section className="border-y border-hair">
+      {/* INTRO — the two poles */}
+      <section className="pt-[clamp(48px,7vh,80px)] pb-[clamp(48px,7vh,80px)]">
         <BlockContainer>
-          <div
-            className="grid grid-cols-1 md:grid-cols-none"
-            style={{gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))'}}
-          >
-            {projects.map((project, index) => (
-              <button
-                key={project._id}
-                type="button"
-                onClick={() => {
-                  setOpenProjectSlug(project.slug ?? null)
-                  window.setTimeout(() => {
-                    const element = document.getElementById(`project-${project.slug}`)
-                    if (element) {
-                      element.scrollIntoView({behavior: 'smooth', block: 'start'})
-                    }
-                  }, 50)
-                }}
-                className="flex items-center justify-between gap-6 px-6 py-5 text-left border-r border-hair last:border-r-0 md:first:pl-0 md:last:pr-0"
-                style={{borderRightWidth: index === projects.length - 1 ? 0 : undefined}}
-              >
-                <div>
-                  <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-1.5">
-                    {project.number || `${String(index + 1).padStart(2, '0')}`} / {project.year}
-                  </div>
-                  <div className="text-xl font-medium tracking-[-0.02em]">{project.title}</div>
-                  {project.category && (
-                    <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mt-1">
-                      {project.category}
-                    </div>
-                  )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(32px,4vw,64px)] border-t border-ink pt-[clamp(32px,4vh,48px)]">
+            {INTRO_POLES.map((pole) => (
+              <div key={pole.label}>
+                <div className="mb-[18px] font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein">
+                  {pole.label}
                 </div>
-                <span className="text-xl text-muted" aria-hidden>
-                  ↓
-                </span>
-              </button>
+                <p className="max-w-[540px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em]">
+                  {pole.body}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-[clamp(48px,7vh,72px)] max-w-[900px] text-[clamp(20px,2vw,30px)] font-normal leading-[1.35] tracking-[-0.02em]">
+            Useimmat projektit eivät ole puhtaasti jommankumman ääripään edustajia, vaan jotain siltä
+            väliltä. Olennaista on tunnistaa, kumpaan suuntaan paino kallistuu, ja tehdä päätös{' '}
+            <em className="italic font-normal">tietoisesti.</em>
+          </p>
+        </BlockContainer>
+      </section>
+
+      {/* CASE INDEX */}
+      <section className="pt-[clamp(40px,6vh,64px)]">
+        <BlockContainer>
+          <div className="flex items-baseline justify-between border-b border-ink pb-3.5">
+            <h2 className="max-w-[620px] font-medium text-[clamp(28px,3.2vw,48px)] leading-[1.04] tracking-[-0.025em]">
+              {INDEX_HEADING}
+            </h2>
+            <span className="ml-6 whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
+              {String(projects.length).padStart(2, '0')} / CASE
+            </span>
+          </div>
+          <p className="mt-6 max-w-[640px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
+            {INDEX_BODY}
+          </p>
+
+          <div className="mt-[clamp(24px,3vh,40px)]">
+            {projects.map((project, index) => (
+              <div
+                key={project._id}
+                className={index < projects.length - 1 ? 'border-b border-hair' : ''}
+              >
+                <ProjectRow project={project} reverse={index % 2 === 1} />
+              </div>
             ))}
           </div>
         </BlockContainer>
       </section>
 
-      {projects.map((project, index) => {
-        const sections = sectionLabels.filter(({key}) => Boolean(project[key]))
-        const isOpen = openProjectSlug === project.slug
-        const accentColor = project.kleinAccent ? 'bg-klein' : 'bg-neutral'
-
-        return (
-          <div key={project._id} id={`project-${project.slug}`}>
-            <section className="pt-20 md:pt-[100px] pb-0">
-              <BlockContainer>
-                <div className="grid grid-cols-[60px_1fr] md:grid-cols-[80px_1fr] gap-6 md:gap-8 mb-9 items-baseline">
-                  <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-                    {project.number || `${String(index + 1).padStart(2, '0')}`} /
-                  </div>
-                  <div className="flex flex-col gap-6 border-b border-ink pb-5 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                      <h2 className="font-semibold text-[clamp(36px,5vw,80px)] leading-[0.96] tracking-[-0.04em]">
-                        {project.title}
-                      </h2>
-                      <div className="flex flex-wrap items-center gap-2 mt-4">
-                        <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-                          {[project.category, project.year].filter(Boolean).join(' · ')}
-                        </span>
-                        {(project.tags ?? []).map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-hair px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-3">
-                      {project.slug && (
-                        <Link
-                          href={`/projects/${project.slug}`}
-                          className="inline-flex items-center gap-2 rounded-full border border-hair px-5 py-3 text-sm font-medium transition hover:border-klein hover:text-klein"
-                        >
-                          Avaa projektisivu
-                        </Link>
-                      )}
-                      {project.websiteUrl && (
-                        <a
-                          href={project.websiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-ink px-5 py-3 text-sm font-medium transition hover:bg-klein hover:border-klein hover:text-white"
-                        >
-                          Vieraile sivustolla ↗
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </BlockContainer>
-
-              <div className={`relative min-h-[340px] md:min-h-[560px] ${accentColor}`}>
-                {project.coverImage?.asset ? (
-                  <SanityImage
-                    id={project.coverImage.asset._ref}
-                    alt={project.coverImage.alt || project.title || ''}
-                    mode="cover"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-white/60 font-mono text-xs tracking-[0.14em]">
-                    {project.title?.toUpperCase()} · PROJECT IMAGE
-                  </div>
-                )}
-              </div>
-            </section>
-
-            <section className="py-16 md:py-20 lg:py-[100px]">
-              <BlockContainer>
-                <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-20">
-                  <div>
-                    {sections.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setOpenProjectSlug(isOpen ? null : project.slug ?? null)}
-                        className="mb-8 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.08em]"
-                      >
-                        <span
-                          className={`flex h-7 w-7 items-center justify-center rounded-full border text-sm transition ${
-                            isOpen
-                              ? 'border-klein bg-klein text-white rotate-45'
-                              : 'border-ink text-ink'
-                          }`}
-                        >
-                          +
-                        </span>
-                        {isOpen ? 'Sulje case study' : 'Lue case study'}
-                      </button>
-                    )}
-
-                    <div className="flex flex-col gap-6">
-                      {(project.technologies ?? []).length > 0 && (
-                        <div>
-                          <div className="mb-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-                            Teknologia
-                          </div>
-                          <div className="flex flex-col gap-1.5">
-                            {project.technologies?.map((technology) => (
-                              <div key={technology} className="flex items-center gap-2">
-                                <span
-                                  className={`h-1.5 w-1.5 rounded-full ${project.kleinAccent ? 'bg-klein' : 'bg-ink'}`}
-                                />
-                                <span className="text-sm">{technology}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                      {project.year && (
-                        <div>
-                          <div className="mb-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-                            Vuosi
-                          </div>
-                          <div className="text-sm">{project.year}</div>
-                        </div>
-                      )}
-                      {project.category && (
-                        <div>
-                          <div className="mb-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-                            Toimiala
-                          </div>
-                          <div className="text-sm">{project.category}</div>
-                        </div>
-                      )}
-                      {project.websiteUrl && (
-                        <div>
-                          <a
-                            href={project.websiteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm text-klein underline-offset-4 hover:underline"
-                          >
-                            {project.websiteUrl.replace(/^https?:\/\//, '')} ↗
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    {project.description && (
-                      <p className="mb-10 text-[clamp(18px,1.8vw,24px)] leading-[1.45] tracking-[-0.015em]">
-                        {project.description}
-                      </p>
-                    )}
-
-                    {sections.length > 0 && (
-                      <div
-                        className="overflow-hidden transition-all duration-500"
-                        style={{maxHeight: isOpen ? 2200 : 0}}
-                      >
-                        <div>
-                          {sections.map(({key, label}, sectionIndex) => (
-                            <div
-                              key={key}
-                              className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-5 md:gap-8 border-t border-hair py-7"
-                            >
-                              <div
-                                className={`font-mono text-[11.5px] uppercase tracking-[0.04em] ${
-                                  sectionIndex === sections.length - 1 ? 'text-klein' : 'text-muted'
-                                }`}
-                              >
-                                {label}
-                              </div>
-                              <p className="text-base leading-[1.7] whitespace-pre-line">{project[key]}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {sections.length > 0 && !isOpen && (
-                      <button
-                        type="button"
-                        onClick={() => setOpenProjectSlug(project.slug ?? null)}
-                        className="mt-2 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted"
-                      >
-                        <span className="inline-block h-4 w-px bg-hair" />
-                        {sections.map(({label}) => label).join(' · ')}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </BlockContainer>
-            </section>
-
-            {index < projects.length - 1 && <div className="h-px bg-ink" />}
+      {/* CTA */}
+      <section className="mt-[clamp(72px,10vh,120px)]">
+        <BlockContainer>
+          <div className="flex flex-wrap items-center justify-between gap-6 border-t border-ink pt-[clamp(48px,7vh,72px)]">
+            <h2 className="max-w-[640px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
+              Aloita oma projekti.
+            </h2>
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
+            >
+              Aloita oma projekti
+              <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
           </div>
-        )
-      })}
+        </BlockContainer>
+      </section>
+    </div>
+  )
+}
+
+function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}) {
+  const [tagline, ...leadParts] = (project.description ?? '').split(/\n\n+/)
+  const lead = leadParts.join('\n\n')
+  const url = project.websiteUrl ?? undefined
+  const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''
+  const previewVideoUrl = (project as {previewVideoUrl?: string}).previewVideoUrl
+  const caseHref = project.slug ? `/projects/${project.slug}` : undefined
+
+  return (
+    <div className="group grid grid-cols-1 items-center gap-[clamp(24px,4vw,72px)] py-[clamp(48px,7vh,80px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+      <div className={reverse ? 'lg:order-2' : 'lg:order-1'}>
+        <div className="mb-[22px] flex items-center gap-3.5">
+          {project.number && (
+            <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
+              {project.number}
+            </span>
+          )}
+          {project.category && (
+            <span className="rounded-full border border-hair px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
+              {project.category}
+            </span>
+          )}
+        </div>
+        <h3 className="mb-5 font-semibold text-[clamp(40px,5.2vw,80px)] leading-[0.96] tracking-[-0.04em]">
+          {project.title}
+        </h3>
+        {tagline && (
+          <p className="mb-6 max-w-[440px] text-[clamp(18px,1.7vw,23px)] leading-[1.38] tracking-[-0.015em]">
+            {tagline}
+          </p>
+        )}
+        {lead && <p className="mb-8 max-w-[440px] text-[15px] leading-[1.55] text-muted">{lead}</p>}
+        {caseHref && (
+          <Link
+            href={caseHref}
+            className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
+          >
+            Lue case study →
+          </Link>
+        )}
+      </div>
+
+      <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
+        <SitePreview
+          url={url}
+          host={host}
+          videoUrl={previewVideoUrl}
+          imageId={project.coverImage?.asset?._ref}
+          imageAlt={project.coverImage?.alt ?? undefined}
+          name={project.title ?? undefined}
+        />
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/visit mt-4 inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
+          >
+            Vieraile sivustolla
+            <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
+              ↗
+            </span>
+          </a>
+        )}
+      </div>
     </div>
   )
 }

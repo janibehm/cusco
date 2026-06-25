@@ -38,6 +38,7 @@ const projectFields = /* groq */ `
   year,
   description,
   websiteUrl,
+  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),
   tags,
   technologies,
   coverImage,
@@ -112,7 +113,8 @@ export const getPageQuery = defineQuery(`
         },
         projects[] {
           ...,
-          ${linkFields}
+          ${linkFields},
+          "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl)
         }
       },
       _type == "projectsShowcase" => {
@@ -151,5 +153,17 @@ export const getProjectQuery = defineQuery(`
 export const allProjectsQuery = defineQuery(`
   *[_type == 'project' && defined(slug.current)]{
     "slug": slug.current
+  }
+`)
+
+export const projectsNavQuery = defineQuery(`
+  *[_type == 'project' && defined(slug.current)] | order(number asc){
+    title,
+    "slug": slug.current,
+    number,
+    category,
+    description,
+    websiteUrl,
+    coverImage
   }
 `)

@@ -4,7 +4,9 @@
 
 @layer base {
   html, body {
-    overflow-x: hidden;
+    /* `clip` prevents horizontal overflow without turning the body into a
+       scroll container, which would otherwise break `position: sticky`. */
+    overflow-x: clip;
   }
   body {
     -webkit-font-smoothing: antialiased;
@@ -41,6 +43,11 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  @keyframes slideUpIn {
+    from { opacity: 0; transform: translateY(48px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   @keyframes radarSweep {
     0%   { top: 0%;  left: 0%;  }
     100% { top: 40%; left: 55%; }
@@ -63,6 +70,10 @@
 
   .animate-fadeIn {
     animation: fadeIn 380ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .animate-slideUpIn {
+    animation: slideUpIn 500ms cubic-bezier(.2,.7,.2,1);
   }
 
   /* Manifesto quote: words fill from muted to full white, staggered via a
