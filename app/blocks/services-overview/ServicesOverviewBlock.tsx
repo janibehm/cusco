@@ -23,7 +23,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
             </p>
           )}
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-ink border-b border-b-ink">
+        <div className="grid grid-cols-1 md:grid-cols-3 md:gap-y-12 border-t border-ink border-b border-b-ink">
           {block.services?.map((service, i) => (
             <ResolvedLink key={service._key} link={service.link}>
               <div

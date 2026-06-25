@@ -1,5 +1,6 @@
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
+import {AnimatedQuote} from './AnimatedQuote'
 
 type ManifestoProps = {
   block: ExtractPageBuilderType<'manifesto'>
@@ -24,9 +25,10 @@ export default function ManifestoBlock({block}: ManifestoProps) {
           </div>
           <div>
             {block.quote && (
-              <div className="text-[clamp(40px,4.6vw,76px)] leading-[1.04] font-normal tracking-[-0.025em] max-w-[980px]">
-                {block.quote}
-              </div>
+              <AnimatedQuote
+                text={block.quote}
+                className="text-[clamp(40px,4.6vw,76px)] leading-[1.04] font-normal tracking-[-0.025em] max-w-[980px]"
+              />
             )}
             {block.values && block.values.length > 0 && (
               <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-white/[0.18]">

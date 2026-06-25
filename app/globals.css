@@ -64,6 +64,17 @@
   .animate-fadeIn {
     animation: fadeIn 380ms cubic-bezier(.2,.7,.2,1);
   }
+
+  /* Manifesto quote: words fill from muted to full white, staggered via a
+     per-word inline transition-delay set in the component. */
+  .manifesto-word {
+    transition: color 520ms cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .manifesto-word {
+      transition: none;
+    }
+  }
 }
 
 @keyframes serviceHeroMorph {
