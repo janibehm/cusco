@@ -123,6 +123,10 @@ export const getPageQuery = defineQuery(`
           ...,
           ${linkFields}
         },
+        ctaButton {
+          ...,
+          ${linkFields}
+        },
         projects[]-> {
           ${projectFields}
         }

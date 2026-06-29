@@ -130,21 +130,37 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
       </section>
 
       {/* CTA */}
-      <section className="mt-[clamp(72px,10vh,120px)]">
+      <section className="mt-[clamp(72px,10vh,120px)] pb-[clamp(80px,11vh,140px)]">
         <BlockContainer>
-          <div className="flex flex-wrap items-center justify-between gap-6 border-t border-ink pt-[clamp(48px,7vh,72px)]">
-            <h2 className="max-w-[640px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-              Aloita oma projekti.
-            </h2>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
-            >
-              Aloita oma projekti
-              <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
+          <div className="border-t border-ink pt-[clamp(48px,7vh,72px)]">
+            <div className="flex flex-col items-center text-center">
+              <h2 className="max-w-[640px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
+                {block.ctaHeading || 'Aloita oma projekti.'}
+              </h2>
+              <div className="mt-9">
+              {block.ctaButton?.buttonText ? (
+                <ResolvedLink
+                  link={block.ctaButton.link ?? undefined}
+                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
+                >
+                  {block.ctaButton.buttonText}
+                  <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </ResolvedLink>
+              ) : (
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
+                >
+                  Aloita oma projekti
+                  <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              )}
+              </div>
+            </div>
           </div>
         </BlockContainer>
       </section>

@@ -39,6 +39,18 @@ export const projectsShowcase = defineType({
       type: 'button',
     }),
     defineField({
+      name: 'ctaHeading',
+      title: 'CTA Heading',
+      type: 'string',
+      description: 'Heading for the bottom call-to-action. Defaults to "Aloita oma projekti."',
+    }),
+    defineField({
+      name: 'ctaButton',
+      title: 'CTA Button',
+      type: 'button',
+      description: 'Button for the bottom call-to-action.',
+    }),
+    defineField({
       name: 'projects',
       title: 'Projects',
       type: 'array',

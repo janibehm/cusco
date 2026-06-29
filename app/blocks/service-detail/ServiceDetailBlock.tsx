@@ -97,7 +97,7 @@ export default function ServiceDetailBlock({block}: ServiceDetailProps) {
                 }}
                 className={`transition-opacity duration-500 ${
                   activeIndex === i ? 'opacity-100' : 'opacity-100 lg:opacity-30'
-                }`}
+                } ${i % 2 === 1 ? 'bg-paper rounded-2xl -mx-6 px-6 py-10 md:-mx-8 md:px-8 md:py-12' : ''}`}
               >
                 <ServiceCard service={service} />
               </div>

@@ -15,6 +15,19 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: ../sanity.schema.json
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
+export type PreviewVideo = {
+  asset?: SanityFileAssetReference;
+  media?: unknown; // Unable to locate the referenced type "previewVideo.media" in schema
+  _type: "file";
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -266,6 +279,8 @@ export type ProjectsShowcase = {
   headingEmphasis?: string;
   body?: string;
   button?: Button;
+  ctaHeading?: string;
+  ctaButton?: Button;
   projects: Array<
     {
       _key: string;
@@ -283,9 +298,13 @@ export type ProjectGrid = {
   projects?: Array<{
     number?: string;
     name?: string;
+    tagline?: string;
     category?: string;
     year?: string;
     tag?: string;
+    url?: string;
+    previewVideo?: PreviewVideo;
+    previewVideoUrl?: string;
     featured?: boolean;
     image?: ObjectImage;
     link?: Link;
@@ -323,13 +342,6 @@ export type PageHero = {
   headingEmphasis?: string;
   body?: string;
   enableAnimation?: boolean;
-};
-
-export type SanityFileAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
 };
 
 export type HomeHero = {
@@ -499,6 +511,12 @@ export type Project = {
   year?: string;
   description: string;
   websiteUrl?: string;
+  previewVideo?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  previewVideoUrl?: string;
   tags?: Array<string>;
   technologies?: Array<string>;
   kleinAccent?: boolean;
@@ -920,6 +938,8 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityFileAssetReference
+  | PreviewVideo
   | SanityImageAssetReference
   | ObjectImage
   | ServicesObjectImage
@@ -944,7 +964,6 @@ export type AllSanitySchemaTypes =
   | Manifesto
   | ServiceHero
   | PageHero
-  | SanityFileAssetReference
   | HomeHero
   | CallToAction
   | SanityImageCrop
