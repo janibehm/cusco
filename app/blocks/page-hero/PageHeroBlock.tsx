@@ -218,10 +218,24 @@ function FloatingShapes({containerRef}: {containerRef: React.RefObject<HTMLDivEl
 
 export default function PageHeroBlock({block}: PageHeroProps) {
   const heroRef = useRef<HTMLDivElement | null>(null)
-  const shouldAnimate = block.enableAnimation !== false
+  const hasVideo = Boolean(block.video?.asset?.url)
+  const shouldAnimate = block.enableAnimation !== false && !hasVideo
 
   return (
     <section ref={heroRef} className="relative overflow-hidden pt-24 md:pt-[140px] pb-10 md:pb-[60px]">
+      {hasVideo && (
+        <>
+          <video
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+            src={block.video!.asset!.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+          <div className="absolute inset-0 -z-10 bg-white/55" />
+        </>
+      )}
       {shouldAnimate && <FloatingShapes containerRef={heroRef} />}
 
       <BlockContainer>

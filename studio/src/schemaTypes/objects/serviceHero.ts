@@ -33,6 +33,13 @@ export const serviceHero = defineType({
       type: 'text',
       rows: 4,
     }),
+    defineField({
+      name: 'video',
+      title: 'Background Video',
+      type: 'file',
+      description: 'Optional full-background video for the hero',
+      options: {accept: 'video/*'},
+    }),
   ],
   preview: {
     select: {previewTitle: 'previewTitle', title: 'heading'},

@@ -278,6 +278,11 @@ export type ProjectsShowcase = {
   heading: string;
   headingEmphasis?: string;
   body?: string;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
   button?: Button;
   ctaHeading?: string;
   ctaButton?: Button;
@@ -332,6 +337,11 @@ export type ServiceHero = {
   heading: string;
   headingEmphasis?: string;
   body?: string;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
 };
 
 export type PageHero = {
@@ -341,6 +351,11 @@ export type PageHero = {
   heading: string;
   headingEmphasis?: string;
   body?: string;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
   enableAnimation?: boolean;
 };
 

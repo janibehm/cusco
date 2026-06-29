@@ -21,8 +21,23 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
     </>
   )
 
+  const hasVideo = Boolean(block.video?.asset?.url)
+
   return (
     <section className="relative overflow-hidden pt-24 md:pt-[140px] pb-16 md:pb-[110px]">
+      {hasVideo && (
+        <>
+          <video
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+            src={block.video!.asset!.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+          <div className="absolute inset-0 -z-10 bg-white/55" />
+        </>
+      )}
       <BlockContainer>
         {/* Eyebrow + hairline rule */}
         <div className="mb-9 flex items-center gap-5">

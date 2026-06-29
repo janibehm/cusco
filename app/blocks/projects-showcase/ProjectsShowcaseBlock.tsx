@@ -31,6 +31,7 @@ const INDEX_BODY =
 
 export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
   const projects = (block.projects ?? []).filter((project): project is ProjectItem => Boolean(project))
+  const hasVideo = Boolean(block.video?.asset?.url)
 
   if (projects.length === 0) {
     return null
@@ -38,8 +39,21 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
 
   return (
     <div>
-      {/* HERO — unchanged */}
-      <section className="pt-24 md:pt-[140px] pb-10 md:pb-[60px]">
+      {/* HERO */}
+      <section className="relative overflow-hidden pt-24 md:pt-[140px] pb-10 md:pb-[60px]">
+        {hasVideo && (
+          <>
+            <video
+              className="absolute inset-0 -z-10 h-full w-full object-cover"
+              src={block.video!.asset!.url}
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+            <div className="absolute inset-0 -z-10 bg-white/55" />
+          </>
+        )}
         <BlockContainer>
           {block.eyebrow && (
             <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-7">

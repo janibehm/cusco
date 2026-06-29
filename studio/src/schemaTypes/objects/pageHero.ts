@@ -33,6 +33,13 @@ export const pageHero = defineType({
       rows: 4,
     }),
     defineField({
+      name: 'video',
+      title: 'Background Video',
+      type: 'file',
+      description: 'Optional full-background video for the hero',
+      options: {accept: 'video/*'},
+    }),
+    defineField({
       name: 'enableAnimation',
       title: 'Enable animation',
       type: 'boolean',

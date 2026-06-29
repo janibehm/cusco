@@ -74,6 +74,24 @@ export const getPageQuery = defineQuery(`
           ${linkFields}
         }
       },
+      _type == "pageHero" => {
+        ...,
+        video {
+          asset->{
+            url,
+            mimeType
+          }
+        }
+      },
+      _type == "serviceHero" => {
+        ...,
+        video {
+          asset->{
+            url,
+            mimeType
+          }
+        }
+      },
       _type == "homeHero" => {
         ...,
         video {
@@ -119,6 +137,12 @@ export const getPageQuery = defineQuery(`
       },
       _type == "projectsShowcase" => {
         ...,
+        video {
+          asset->{
+            url,
+            mimeType
+          }
+        },
         button {
           ...,
           ${linkFields}

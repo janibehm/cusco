@@ -34,6 +34,13 @@ export const projectsShowcase = defineType({
       rows: 4,
     }),
     defineField({
+      name: 'video',
+      title: 'Background Video',
+      type: 'file',
+      description: 'Optional full-background video for the hero',
+      options: {accept: 'video/*'},
+    }),
+    defineField({
       name: 'button',
       title: 'Primary Button',
       type: 'button',
