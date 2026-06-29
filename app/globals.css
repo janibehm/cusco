@@ -88,39 +88,6 @@
   }
 }
 
-/* Service hero: a soft spotlight sweeps across the heading once, painting the
-   solid ink text over a dimmed base copy and leaving it revealed (forwards). */
-@keyframes spotlightReveal {
-  from {
-    -webkit-mask-position: 100% 50%;
-    mask-position: 100% 50%;
-  }
-  to {
-    -webkit-mask-position: 0% 50%;
-    mask-position: 0% 50%;
-  }
-}
-
-.spotlight-text {
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 48%, transparent 58%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, #000 48%, transparent 58%, transparent 100%);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 220% 100%;
-  mask-size: 220% 100%;
-  -webkit-mask-position: 100% 50%;
-  mask-position: 100% 50%;
-  animation: spotlightReveal 1.7s ease-in-out 0.25s forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spotlight-text {
-    animation: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
 /* Service hero: the cube rests front-facing (flat, 2D look), then tumbles a
    full multi-axis turn back to front and rests again. */
 @keyframes cubeSpin {

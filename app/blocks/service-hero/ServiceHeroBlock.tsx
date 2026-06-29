@@ -67,15 +67,7 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
           </div>
 
           <div className="relative lg:max-w-[74%]">
-            <h1 className={headingClass} style={{color: '#D6D6D6'}}>
-              {headingContent}
-            </h1>
-            <h1
-              aria-hidden="true"
-              className={`${headingClass} spotlight-text pointer-events-none absolute inset-0 text-ink`}
-            >
-              {headingContent}
-            </h1>
+            <h1 className={`${headingClass} text-ink`}>{headingContent}</h1>
           </div>
         </div>
 
