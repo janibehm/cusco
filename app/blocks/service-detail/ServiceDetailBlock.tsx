@@ -57,8 +57,8 @@ export default function ServiceDetailBlock({block}: ServiceDetailProps) {
     <section className="py-[clamp(72px,11vw,160px)]">
       <BlockContainer>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2.4fr] gap-10 lg:gap-[60px] items-start">
-          {/* LEFT: sticky section indicator */}
-          <div className="self-start lg:sticky lg:top-[88px]">
+          {/* LEFT: sticky section indicator (desktop only) */}
+          <div className="hidden self-start lg:block lg:sticky lg:top-[88px]">
             {block.eyebrow && (
               <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-6">
                 {block.eyebrow}
