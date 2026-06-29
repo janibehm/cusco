@@ -25,9 +25,7 @@ export default function Footer() {
               STUDIO / 2024 →
             </div>
             <div className="font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-              Aloitetaan
-              <br />
-              jotain hyvää.<span className="text-klein">·</span>
+              Cusco<span className="text-klein">·</span>
             </div>
             <div className="mt-9">
               <Link
@@ -94,7 +92,7 @@ export default function Footer() {
         <div className="h-px bg-white/10" />
 
         <div className="flex flex-col md:flex-row justify-between gap-3 pt-5 font-mono text-[11px] tracking-[0.06em] uppercase text-white/40">
-          <span>© {year} OMA SIVU OY · Y-2912334-1</span>
+          <span>© {year} Cusco </span>
           <span>HELSINKI 60.17°N · 24.94°E</span>
           <span>v2.0</span>
         </div>
