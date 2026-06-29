@@ -200,6 +200,27 @@
 }
 
 
+/* Info band: a single row of spheres drifts left forever. The shift equals one
+   pattern cycle (set per-instance via --info-band-cycle) so the loop is seamless. */
+@keyframes infoBandScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--info-band-cycle, 0px)));
+  }
+}
+
+.animate-info-band {
+  animation: infoBandScroll 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-info-band {
+    animation: none;
+  }
+}
+
 @utility container {
   width: 100%;
   margin: 0 auto;
