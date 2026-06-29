@@ -34,7 +34,7 @@ export default function SitePreview({
   const showIframe = !useVideo && Boolean(url) && !failed
   const showImage = !useVideo && !url && Boolean(imageId)
   const hasLoadingMedia = useVideo || (!useVideo && Boolean(url))
-  const showPlaceholder = (hasLoadingMedia && (failed || !loaded)) || (!hasLoadingMedia && !imageId)
+  const showPlaceholder = (hasLoadingMedia && failed) || (!hasLoadingMedia && !imageId)
 
   return (
     <div className="flex flex-col overflow-hidden border border-hair bg-white">
@@ -95,7 +95,7 @@ export default function SitePreview({
                 'repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 14px)',
             }}
           >
-            <span>{hasLoadingMedia && !failed ? '▸ LADATAAN…' : `▸ ${name?.toUpperCase() ?? ''}`}</span>
+            <span>{`▸ ${name?.toUpperCase() ?? ''}`}</span>
           </div>
         )}
       </div>
