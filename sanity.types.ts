@@ -286,6 +286,14 @@ export type ProjectsShowcase = {
   button?: Button;
   ctaHeading?: string;
   ctaButton?: Button;
+  introPoles?: Array<{
+    label?: string;
+    body?: string;
+    _key: string;
+  }>;
+  introConclusion?: string;
+  indexHeading?: string;
+  indexBody?: string;
   projects: Array<
     {
       _key: string;
@@ -1385,6 +1393,14 @@ export type GetPageQueryResult = {
             openInNewTab?: boolean;
           } | null;
         } | null;
+        introPoles?: Array<{
+          label?: string;
+          body?: string;
+          _key: string;
+        }>;
+        introConclusion?: string;
+        indexHeading?: string;
+        indexBody?: string;
         projects: Array<{
           _id: string;
           _type: "project";

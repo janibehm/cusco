@@ -12,26 +12,10 @@ type ProjectsShowcaseProps = {
 type ProjectReference = NonNullable<ExtractPageBuilderType<'projectsShowcase'>['projects']>[number]
 type ProjectItem = NonNullable<ProjectReference>
 
-// Editorial framing copy is fixed in the design (as it is in the prototype's JSX);
-// only the case list below is data-driven from the referenced projects.
-const INTRO_POLES = [
-  {
-    label: 'Kuvavetoinen',
-    body: 'Arkkitehtitoimisto haluaa lähes aina nostaa työnsä esiin kuvan ja videon kautta. Sen koko arvo on rakennuksissa, tiloissa ja valossa — asioissa, jotka pitää nähdä, ei lukea. Tällaiselle asiakkaalle suunnittelemme sivuston, jossa suuret kuvat ja videot vievät tilan, teksti jää lyhyeksi ja tunnelmaa luovaksi, ja navigaatio ohjaa kävijän projektista toiseen kuin näyttelyssä. Sama pätee ravintolaan, muotibrändiin tai sisustusliikkeeseen: niiden myyntivaltti on aistittava, joten kuva ratkaisee.',
-  },
-  {
-    label: 'Teksti- & UI-vetoinen',
-    body: 'Teknologiastartup taas myy usein jotain, mitä ei voi valokuvata — ohjelmistoa, rajapintaa, palvelua. Sen uskottavuus ei synny kuvista vaan siitä, miten selkeästi ja vakuuttavasti asia kerrotaan. Tällaiselle asiakkaalle rakennamme sivuston, jossa tarkasti mietitty teksti, jäsennelty käyttöliittymä ja hillitty, viestiä tukeva animaatio tekevät raskaan työn. Sama logiikka sopii moneen asiantuntijayritykseen — konsulttiin, lakitoimistoon, B2B-palveluun — jonka tuote on osaaminen, ei esine.',
-  },
-] as const
-
-const INDEX_HEADING = 'Siksi nämä kolme näyttävät tarkoituksella erilaisilta'
-const INDEX_BODY =
-  'Jokainen alla oleva projekti sai tyylin, joka sopii juuri sille yritykselle — ja yhdessä ne näyttävät, mitä tämä periaate käytännössä tarkoittaa.'
-
 export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
   const projects = (block.projects ?? []).filter((project): project is ProjectItem => Boolean(project))
   const hasVideo = Boolean(block.video?.asset?.url)
+  const introPoles = block.introPoles ?? []
 
   if (projects.length === 0) {
     return null
@@ -93,11 +77,14 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
       </section>
 
       {/* INTRO — the two poles */}
-      <section className="bg-klein text-white py-[clamp(64px,9vh,120px)] selection:bg-white selection:text-klein">
+      <section className="animate-bandRise bg-klein text-white py-[clamp(64px,9vh,120px)] selection:bg-white selection:text-klein">
         <BlockContainer>
+          <p className="mb-[clamp(48px,7vh,72px)] max-w-[900px] text-[clamp(20px,2vw,30px)] font-normal leading-[1.35] tracking-[-0.02em]">
+            {block.introConclusion}
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(32px,4vw,64px)] border-t border-white/[0.18] pt-[clamp(32px,4vh,48px)]">
-            {INTRO_POLES.map((pole) => (
-              <div key={pole.label}>
+            {introPoles.map((pole, i) => (
+              <div key={i}>
                 <div className="mb-[18px] font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/60">
                   {pole.label}
                 </div>
@@ -107,11 +94,6 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
               </div>
             ))}
           </div>
-          <p className="mt-[clamp(48px,7vh,72px)] max-w-[900px] text-[clamp(20px,2vw,30px)] font-normal leading-[1.35] tracking-[-0.02em]">
-            Useimmat projektit eivät ole puhtaasti jommankumman ääripään edustajia, vaan jotain siltä
-            väliltä. Olennaista on tunnistaa, kumpaan suuntaan paino kallistuu, ja tehdä päätös{' '}
-            <em className="italic font-normal">tietoisesti.</em>
-          </p>
         </BlockContainer>
       </section>
 
@@ -120,14 +102,14 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
         <BlockContainer>
           <div className="flex items-baseline justify-between border-b border-ink pb-3.5">
             <h2 className="max-w-[620px] font-medium text-[clamp(28px,3.2vw,48px)] leading-[1.04] tracking-[-0.025em]">
-              {INDEX_HEADING}
+              {block.indexHeading}
             </h2>
             <span className="ml-6 whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
               {String(projects.length).padStart(2, '0')} / CASE
             </span>
           </div>
           <p className="mt-6 max-w-[640px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
-            {INDEX_BODY}
+            {block.indexBody}
           </p>
 
           <div className="mt-[clamp(24px,3vh,40px)]">

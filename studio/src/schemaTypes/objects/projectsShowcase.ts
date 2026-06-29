@@ -58,6 +58,40 @@ export const projectsShowcase = defineType({
       description: 'Button for the bottom call-to-action.',
     }),
     defineField({
+      name: 'introPoles',
+      title: 'Intro Poles (blue band)',
+      type: 'array',
+      description: 'The two columns shown in the blue intro band.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({name: 'label', title: 'Label', type: 'string'}),
+            defineField({name: 'body', title: 'Body', type: 'text', rows: 5}),
+          ],
+          preview: {select: {title: 'label', subtitle: 'body'}},
+        }),
+      ],
+    }),
+    defineField({
+      name: 'introConclusion',
+      title: 'Intro Conclusion (blue band)',
+      type: 'text',
+      rows: 3,
+      description: 'The closing sentence below the two intro columns.',
+    }),
+    defineField({
+      name: 'indexHeading',
+      title: 'Case Index Heading',
+      type: 'string',
+    }),
+    defineField({
+      name: 'indexBody',
+      title: 'Case Index Body',
+      type: 'text',
+      rows: 2,
+    }),
+    defineField({
       name: 'projects',
       title: 'Projects',
       type: 'array',
