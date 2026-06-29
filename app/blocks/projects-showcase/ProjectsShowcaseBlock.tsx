@@ -93,12 +93,12 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
       </section>
 
       {/* INTRO — the two poles */}
-      <section className="pt-[clamp(48px,7vh,80px)] pb-[clamp(48px,7vh,80px)]">
+      <section className="bg-klein text-white py-[clamp(64px,9vh,120px)] selection:bg-white selection:text-klein">
         <BlockContainer>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(32px,4vw,64px)] border-t border-ink pt-[clamp(32px,4vh,48px)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(32px,4vw,64px)] border-t border-white/[0.18] pt-[clamp(32px,4vh,48px)]">
             {INTRO_POLES.map((pole) => (
               <div key={pole.label}>
-                <div className="mb-[18px] font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein">
+                <div className="mb-[18px] font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/60">
                   {pole.label}
                 </div>
                 <p className="max-w-[540px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em]">

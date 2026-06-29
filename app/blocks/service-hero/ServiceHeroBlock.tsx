@@ -49,17 +49,34 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
           <span className="h-px flex-1 bg-hair" />
         </div>
 
-        {/* Spotlight heading: dim base + light-revealed overlay */}
+        {/* Spotlight heading + spinning 3D cube.
+            Mobile: cube sits above the text in flow. lg: absolute lower-right. */}
         <div className="relative">
-          <h1 className={headingClass} style={{color: '#D6D6D6'}}>
-            {headingContent}
-          </h1>
-          <h1
+          <div
             aria-hidden="true"
-            className={`${headingClass} spotlight-text pointer-events-none absolute inset-0 text-ink`}
+            className="cube-scene mb-10 flex justify-center lg:absolute lg:right-[24%] lg:top-[88%] lg:mb-0 lg:block lg:-translate-y-1/2"
           >
-            {headingContent}
-          </h1>
+            <div className="cube">
+              <div className="cube__face cube__face--front" />
+              <div className="cube__face cube__face--back" />
+              <div className="cube__face cube__face--right" />
+              <div className="cube__face cube__face--left" />
+              <div className="cube__face cube__face--top" />
+              <div className="cube__face cube__face--bottom" />
+            </div>
+          </div>
+
+          <div className="relative lg:max-w-[74%]">
+            <h1 className={headingClass} style={{color: '#D6D6D6'}}>
+              {headingContent}
+            </h1>
+            <h1
+              aria-hidden="true"
+              className={`${headingClass} spotlight-text pointer-events-none absolute inset-0 text-ink`}
+            >
+              {headingContent}
+            </h1>
+          </div>
         </div>
 
         {block.body && (

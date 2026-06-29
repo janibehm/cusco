@@ -121,6 +121,94 @@
   }
 }
 
+/* Service hero: the cube rests front-facing (flat, 2D look), then tumbles a
+   full multi-axis turn back to front and rests again. */
+@keyframes cubeSpin {
+  0%,
+  6% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  12.5%,
+  18.5% {
+    transform: rotateX(0deg) rotateY(90deg);
+  }
+  25%,
+  31% {
+    transform: rotateX(90deg) rotateY(90deg);
+  }
+  37.5%,
+  43.5% {
+    transform: rotateX(90deg) rotateY(180deg);
+  }
+  50%,
+  56% {
+    transform: rotateX(180deg) rotateY(180deg);
+  }
+  62.5%,
+  68.5% {
+    transform: rotateX(180deg) rotateY(270deg);
+  }
+  75%,
+  81% {
+    transform: rotateX(270deg) rotateY(270deg);
+  }
+  87.5%,
+  93.5% {
+    transform: rotateX(270deg) rotateY(360deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+.cube-scene {
+  perspective: 900px;
+}
+
+.cube {
+  --cube-size: clamp(120px, 13vw, 180px);
+  position: relative;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  transform-style: preserve-3d;
+  animation: cubeSpin 14s ease-in-out infinite;
+}
+
+.cube__face {
+  position: absolute;
+  inset: 0;
+  background: #002fa7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.cube__face--front {
+  transform: translateZ(calc(var(--cube-size) / 2));
+}
+.cube__face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2));
+}
+.cube__face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
+}
+.cube__face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2));
+}
+.cube__face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
+}
+.cube__face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube {
+    animation: none;
+    transform: rotateX(-22deg) rotateY(-32deg);
+  }
+}
+
 
 @utility container {
   width: 100%;
