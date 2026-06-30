@@ -39,15 +39,14 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
         </>
       )}
       <BlockContainer>
-        {/* Eyebrow + hairline rule */}
-        <div className="mb-9 flex items-center gap-5">
-          {block.eyebrow && (
+        {/* Eyebrow */}
+        {block.eyebrow && (
+          <div className="mb-9">
             <span className="shrink-0 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
               {block.eyebrow}
             </span>
-          )}
-          <span className="h-px flex-1 bg-hair" />
-        </div>
+          </div>
+        )}
 
         {/* Spotlight heading + spinning 3D cube.
             Mobile: cube sits above the text in flow. lg: absolute lower-right.

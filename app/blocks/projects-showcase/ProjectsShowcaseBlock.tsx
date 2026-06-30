@@ -64,7 +64,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
                 <div className="mt-7">
                   <ResolvedLink
                     link={block.button.link ?? undefined}
-                    className="inline-flex items-center gap-3 rounded-full border border-ink px-6 py-3 text-sm font-medium transition hover:bg-klein hover:border-klein hover:text-white"
+                    className="inline-flex items-center gap-3 rounded-full border border-klein bg-klein px-6 py-3 text-sm font-medium text-white transition hover:bg-ink hover:border-ink"
                   >
                     {block.button.buttonText}
                     <span aria-hidden>→</span>
@@ -137,7 +137,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
               {block.ctaButton?.buttonText ? (
                 <ResolvedLink
                   link={block.ctaButton.link ?? undefined}
-                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
+                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-klein bg-klein px-[38px] py-[22px] text-[17px] font-medium text-white tracking-[-0.01em] transition-colors hover:bg-ink hover:border-ink"
                 >
                   {block.ctaButton.buttonText}
                   <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
@@ -147,7 +147,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
               ) : (
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
+                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-klein bg-klein px-[38px] py-[22px] text-[17px] font-medium text-white tracking-[-0.01em] transition-colors hover:bg-ink hover:border-ink"
                 >
                   Aloita oma projekti
                   <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
