@@ -44,12 +44,29 @@ export const homeHero = defineType({
     }),
     defineField({
       name: 'video',
-      title: 'Video',
+      title: 'Video (high-res)',
       type: 'file',
-      description: 'Optional video shown in the hero',
+      description: 'Full-quality video shown in the hero once it has buffered',
       options: {
         accept: 'video/*',
       },
+    }),
+    defineField({
+      name: 'videoLow',
+      title: 'Video (low-res)',
+      type: 'file',
+      description:
+        'Small, low-resolution version that plays instantly while the high-res video loads in the background.',
+      options: {
+        accept: 'video/*',
+      },
+    }),
+    defineField({
+      name: 'poster',
+      title: 'Video Poster',
+      type: 'image',
+      description:
+        'Still image shown instantly while the video loads (recommended — use a frame from the video).',
     }),
     defineField({
       name: 'stats',

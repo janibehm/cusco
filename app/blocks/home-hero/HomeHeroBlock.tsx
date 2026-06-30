@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
@@ -55,20 +55,64 @@ function HeroShapes() {
 }
 
 export default function HomeHeroBlock({block}: HomeHeroProps) {
-  const hasVideo = Boolean(block.video?.asset?.url)
+  const highResUrl = block.video?.asset?.url
+  const lowResUrl = block.videoLow?.asset?.url
+  const hasVideo = Boolean(highResUrl || lowResUrl)
+  const posterUrl = block.posterUrl
+    ? `${block.posterUrl}?w=1920&q=65&auto=format&fit=max`
+    : undefined
+
+  const lowResRef = useRef<HTMLVideoElement>(null)
+  const highResRef = useRef<HTMLVideoElement>(null)
+  const [highResReady, setHighResReady] = useState(false)
+
+  // When the high-res video can play through, align its position with the
+  // low-res one so the crossfade doesn't visibly jump, then reveal it.
+  const handleHighResReady = () => {
+    const lowRes = lowResRef.current
+    const highRes = highResRef.current
+    if (highRes && lowRes && highRes.duration) {
+      highRes.currentTime = lowRes.currentTime % highRes.duration
+    }
+    setHighResReady(true)
+  }
+
+  // Show the high-res layer once it's ready, or immediately if there's no
+  // low-res placeholder to fall back to.
+  const showHighRes = highResReady || !lowResUrl
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-20 md:pt-[120px]">
       {hasVideo && (
         <>
-          <video
-            className="absolute inset-0 -z-10 h-full w-full object-cover"
-            src={block.video!.asset!.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
+          {lowResUrl && (
+            <video
+              ref={lowResRef}
+              className="absolute inset-0 -z-10 h-full w-full object-cover"
+              src={lowResUrl}
+              poster={posterUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
+          )}
+          {highResUrl && (
+            <video
+              ref={highResRef}
+              className="absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-700"
+              style={{opacity: showHighRes ? 1 : 0}}
+              src={highResUrl}
+              poster={lowResUrl ? undefined : posterUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              onCanPlayThrough={handleHighResReady}
+            />
+          )}
           <div className="absolute inset-0 -z-10 bg-white/55" />
         </>
       )}

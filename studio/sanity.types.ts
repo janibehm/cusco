@@ -286,6 +286,14 @@ export type ProjectsShowcase = {
   button?: Button;
   ctaHeading?: string;
   ctaButton?: Button;
+  introPoles?: Array<{
+    label?: string;
+    body?: string;
+    _key: string;
+  }>;
+  introConclusion?: string;
+  indexHeading?: string;
+  indexBody?: string;
   projects: Array<
     {
       _key: string;
@@ -372,6 +380,18 @@ export type HomeHero = {
     asset?: SanityFileAssetReference;
     media?: unknown;
     _type: "file";
+  };
+  videoLow?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  poster?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
   };
   stats?: Array<{
     code?: string;

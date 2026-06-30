@@ -100,6 +100,13 @@ export const getPageQuery = defineQuery(`
             mimeType
           }
         },
+        videoLow {
+          asset->{
+            url,
+            mimeType
+          }
+        },
+        "posterUrl": poster.asset->url,
         primaryButton {
           ...,
           ${linkFields}
