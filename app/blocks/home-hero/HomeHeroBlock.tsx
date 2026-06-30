@@ -82,7 +82,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
   const showHighRes = highResReady || !lowResUrl
 
   return (
-    <section className="relative flex min-h-[92svh] flex-col overflow-hidden pt-20 md:pt-[120px]">
+    <section className="relative flex min-h-[90svh] flex-col overflow-hidden pt-20 md:min-h-[100svh] md:pt-[120px]">
       {hasVideo && (
         <>
           {lowResUrl && (
@@ -117,7 +117,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
         </>
       )}
       <BlockContainer className="flex flex-1 flex-col">
-        <div className="flex flex-1 flex-col justify-end pt-10 pb-10 lg:pb-[60px]">
+        <div className="flex flex-1 flex-col justify-center pt-10 pb-10 lg:justify-end lg:pb-[60px]">
           <HeroShapes />
           <h1 className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em]">
             {block.heading}
