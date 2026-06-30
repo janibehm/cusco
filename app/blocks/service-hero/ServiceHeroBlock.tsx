@@ -50,9 +50,10 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
         </div>
 
         {/* Spotlight heading + spinning 3D cube.
-            Mobile: cube sits above the text in flow. lg: absolute lower-right. */}
+            Mobile: cube sits above the text in flow. lg: absolute lower-right.
+            Cube hidden for now. */}
         <div className="relative">
-          <div
+          {/* <div
             aria-hidden="true"
             className="cube-scene mb-10 flex justify-center lg:absolute lg:right-[24%] lg:top-[88%] lg:mb-0 lg:block lg:-translate-y-1/2"
           >
@@ -64,7 +65,7 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
               <div className="cube__face cube__face--top" />
               <div className="cube__face cube__face--bottom" />
             </div>
-          </div>
+          </div> */}
 
           <div className="relative lg:max-w-[74%]">
             <h1 className={`${headingClass} text-ink`}>{headingContent}</h1>
