@@ -18,7 +18,7 @@ export default function AboutHeroBlock({block}: AboutHeroProps) {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[calc(100svh-120px)] flex-col overflow-hidden pt-24 md:pt-[140px] pb-10 md:pb-[60px]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-[140px] pb-10 md:pb-[60px]"
     >
       {hasVideo && (
         <>
@@ -35,7 +35,7 @@ export default function AboutHeroBlock({block}: AboutHeroProps) {
       )}
       {shouldAnimate && <FloatingShapes containerRef={heroRef} />}
 
-      <BlockContainer className="flex flex-1 flex-col justify-end">
+      <BlockContainer className="flex flex-1 flex-col justify-center">
         {block.eyebrow && (
           <div className="relative z-[1] mb-7 text-center font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
             {block.eyebrow}
