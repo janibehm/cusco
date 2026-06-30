@@ -32,7 +32,7 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
   const hasVideo = Boolean(block.video?.asset?.url)
 
   return (
-    <section className="relative overflow-hidden pt-24 md:pt-[140px] pb-16 md:pb-[110px]">
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-[140px] pb-16 md:pb-[110px]">
       {hasVideo && (
         <>
           <video
@@ -46,20 +46,20 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
           <div className="absolute inset-0 -z-10 bg-white/55" />
         </>
       )}
-      <BlockContainer>
-        {/* Eyebrow */}
-        {block.eyebrow && (
-          <div className="mb-9">
-            <span className="shrink-0 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-              {block.eyebrow}
-            </span>
-          </div>
-        )}
+      <BlockContainer className="flex flex-1 flex-col justify-center">
+        <div className="relative text-center">
+          {/* Eyebrow */}
+          {block.eyebrow && (
+            <div className="mb-9">
+              <span className="shrink-0 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
+                {block.eyebrow}
+              </span>
+            </div>
+          )}
 
-        {/* Spotlight heading + spinning 3D cube.
-            Mobile: cube sits above the text in flow. lg: absolute lower-right.
-            Cube hidden for now. */}
-        <div className="relative">
+          {/* Spotlight heading + spinning 3D cube.
+              Mobile: cube sits above the text in flow. lg: absolute lower-right.
+              Cube hidden for now. */}
           {/* <div
             aria-hidden="true"
             className="cube-scene mb-10 flex justify-center lg:absolute lg:right-[24%] lg:top-[88%] lg:mb-0 lg:block lg:-translate-y-1/2"
@@ -74,16 +74,14 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
             </div>
           </div> */}
 
-          <div className="relative lg:max-w-[74%]">
-            <h1 className={`${headingClass} text-ink`}>{headingContent}</h1>
-          </div>
-        </div>
+          <h1 className={`${headingClass} text-ink`}>{headingContent}</h1>
 
-        {block.body && (
-          <p className="mt-10 max-w-[520px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
-            {block.body}
-          </p>
-        )}
+          {block.body && (
+            <p className="mx-auto mt-10 max-w-[520px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
+              {block.body}
+            </p>
+          )}
+        </div>
       </BlockContainer>
     </section>
   )

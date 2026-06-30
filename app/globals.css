@@ -212,7 +212,7 @@
 }
 
 .animate-info-band {
-  animation: infoBandScroll 20s linear infinite;
+  animation: infoBandScroll 28s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
