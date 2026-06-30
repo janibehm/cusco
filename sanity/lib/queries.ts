@@ -92,6 +92,15 @@ export const getPageQuery = defineQuery(`
           }
         }
       },
+      _type == "aboutHero" => {
+        ...,
+        video {
+          asset->{
+            url,
+            mimeType
+          }
+        }
+      },
       _type == "serviceHero" => {
         ...,
         video {

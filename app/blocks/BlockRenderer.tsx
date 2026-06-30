@@ -6,6 +6,7 @@ import {PageBuilderSection} from '@/sanity/lib/types'
 import HomeHeroBlock from '@/app/blocks/home-hero/HomeHeroBlock'
 import PageHeroBlock from '@/app/blocks/page-hero/PageHeroBlock'
 import ContactHeroBlock from '@/app/blocks/contact-hero/ContactHeroBlock'
+import AboutHeroBlock from '@/app/blocks/about-hero/AboutHeroBlock'
 import ServiceHeroBlock from '@/app/blocks/service-hero/ServiceHeroBlock'
 import ManifestoBlock from '@/app/blocks/manifesto/ManifestoBlock'
 import ProjectGridBlock from '@/app/blocks/project-grid/ProjectGridBlock'
@@ -39,6 +40,7 @@ const Blocks = {
   homeHero: HomeHeroBlock,
   pageHero: PageHeroBlock,
   contactHero: ContactHeroBlock,
+  aboutHero: AboutHeroBlock,
   serviceHero: ServiceHeroBlock,
   manifesto: ManifestoBlock,
   projectGrid: ProjectGridBlock,

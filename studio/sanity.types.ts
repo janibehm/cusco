@@ -352,6 +352,21 @@ export type ServiceHero = {
   };
 };
 
+export type AboutHero = {
+  _type: "aboutHero";
+  previewTitle?: string;
+  eyebrow?: string;
+  heading: string;
+  headingEmphasis?: string;
+  body?: string;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  enableAnimation?: boolean;
+};
+
 export type ContactHero = {
   _type: "contactHero";
   previewTitle?: string;
@@ -863,6 +878,9 @@ export type Page = {
       } & ContactHero)
     | ({
         _key: string;
+      } & AboutHero)
+    | ({
+        _key: string;
       } & ServiceHero)
     | ({
         _key: string;
@@ -1038,6 +1056,7 @@ export type AllSanitySchemaTypes =
   | ProjectGrid
   | Manifesto
   | ServiceHero
+  | AboutHero
   | ContactHero
   | PageHero
   | HomeHero
