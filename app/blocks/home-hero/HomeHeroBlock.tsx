@@ -82,7 +82,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
   const showHighRes = highResReady || !lowResUrl
 
   return (
-    <section className="relative flex min-h-[88svh] flex-col overflow-hidden pt-20 md:pt-[120px]">
+    <section className="relative flex min-h-[92svh] flex-col overflow-hidden pt-20 md:pt-[120px]">
       {hasVideo && (
         <>
           {lowResUrl && (
