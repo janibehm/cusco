@@ -8,17 +8,25 @@ type ServiceHeroProps = {
 const headingClass =
   'font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em]'
 
+function withBlueDot(text: string) {
+  if (!text.endsWith('.')) return text
+  return (
+    <>
+      {text.slice(0, -1)}
+      <span className="text-klein">.</span>
+    </>
+  )
+}
+
 export default function ServiceHeroBlock({block}: ServiceHeroProps) {
-  const headingContent = (
+  const headingContent = block.headingEmphasis ? (
     <>
       {block.heading}
-      {block.headingEmphasis && (
-        <>
-          <br />
-          <em className="font-normal italic">{block.headingEmphasis}</em>
-        </>
-      )}
+      <br />
+      <em className="font-normal italic">{withBlueDot(block.headingEmphasis)}</em>
     </>
+  ) : (
+    withBlueDot(block.heading)
   )
 
   const hasVideo = Boolean(block.video?.asset?.url)
