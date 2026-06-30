@@ -11,6 +11,7 @@ import {hero} from './objects/hero'
 import {callToAction} from './objects/callToAction'
 import {homeHero} from './objects/homeHero'
 import {pageHero} from './objects/pageHero'
+import {contactHero} from './objects/contactHero'
 import {serviceHero} from './objects/serviceHero'
 import {manifesto} from './objects/manifesto'
 import {projectGrid} from './objects/projectGrid'
@@ -49,6 +50,7 @@ export const schemaTypes = [
   callToAction,
   homeHero,
   pageHero,
+  contactHero,
   serviceHero,
   manifesto,
   projectGrid,

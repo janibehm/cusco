@@ -352,6 +352,21 @@ export type ServiceHero = {
   };
 };
 
+export type ContactHero = {
+  _type: "contactHero";
+  previewTitle?: string;
+  eyebrow?: string;
+  heading: string;
+  headingEmphasis?: string;
+  body?: string;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  enableAnimation?: boolean;
+};
+
 export type PageHero = {
   _type: "pageHero";
   previewTitle?: string;
@@ -533,49 +548,6 @@ export type BlockContent = Array<
     }
 >;
 
-export type Project = {
-  _id: string;
-  _type: "project";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title: string;
-  slug: Slug;
-  number?: string;
-  category?: string;
-  year?: string;
-  description: string;
-  websiteUrl?: string;
-  previewVideo?: {
-    asset?: SanityFileAssetReference;
-    media?: unknown;
-    _type: "file";
-  };
-  previewVideoUrl?: string;
-  tags?: Array<string>;
-  technologies?: Array<string>;
-  kleinAccent?: boolean;
-  coverImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  brief?: string;
-  process?: string;
-  design?: string;
-  technology?: string;
-  result?: string;
-};
-
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type Settings = {
   _id: string;
   _type: "settings";
@@ -667,75 +639,10 @@ export type Person = {
   bio?: string;
 };
 
-export type Page = {
-  _id: string;
-  _type: "page";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name: string;
-  slug: Slug;
-  heading?: string;
-  subheading?: string;
-  pageBuilder?: Array<
-    | ({
-        _key: string;
-      } & HomeHero)
-    | ({
-        _key: string;
-      } & PageHero)
-    | ({
-        _key: string;
-      } & ServiceHero)
-    | ({
-        _key: string;
-      } & Manifesto)
-    | ({
-        _key: string;
-      } & ProjectGrid)
-    | ({
-        _key: string;
-      } & ProjectsShowcase)
-    | ({
-        _key: string;
-      } & ServicesOverview)
-    | ({
-        _key: string;
-      } & CtaBand)
-    | ({
-        _key: string;
-      } & InfoBand)
-    | ({
-        _key: string;
-      } & RectangleCarouselBand)
-    | ({
-        _key: string;
-      } & TeamGrid)
-    | ({
-        _key: string;
-      } & FeatureColumns)
-    | ({
-        _key: string;
-      } & ServiceDetail)
-    | ({
-        _key: string;
-      } & ProcessGrid)
-    | ({
-        _key: string;
-      } & TechStack)
-    | ({
-        _key: string;
-      } & PrinciplesList)
-    | ({
-        _key: string;
-      } & FaqSection)
-    | ({
-        _key: string;
-      } & LocationMap)
-    | ({
-        _key: string;
-      } & ContactSection)
-  >;
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
 };
 
 export type SanityAssistInstructionTask = {
@@ -875,6 +782,139 @@ export type SanityAssistSchemaTypeField = {
   >;
 };
 
+export type TranslationMetadata = {
+  _id: string;
+  _type: "translation.metadata";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  translations?: InternationalizedArrayReference;
+  schemaTypes?: Array<string>;
+};
+
+export type InternationalizedArrayReference = Array<
+  {
+    _key: string;
+  } & InternationalizedArrayReferenceValue
+>;
+
+export type InternationalizedArrayReferenceValue = {
+  _type: "internationalizedArrayReferenceValue";
+  value?: PageReference | ProjectReference;
+  language: string;
+};
+
+export type Project = {
+  _id: string;
+  _type: "project";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  slug: Slug;
+  number?: string;
+  category?: string;
+  year?: string;
+  description: string;
+  websiteUrl?: string;
+  previewVideo?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  previewVideoUrl?: string;
+  tags?: Array<string>;
+  technologies?: Array<string>;
+  kleinAccent?: boolean;
+  coverImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  brief?: string;
+  process?: string;
+  design?: string;
+  technology?: string;
+  result?: string;
+};
+
+export type Page = {
+  _id: string;
+  _type: "page";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name: string;
+  slug: Slug;
+  heading?: string;
+  subheading?: string;
+  pageBuilder?: Array<
+    | ({
+        _key: string;
+      } & HomeHero)
+    | ({
+        _key: string;
+      } & PageHero)
+    | ({
+        _key: string;
+      } & ContactHero)
+    | ({
+        _key: string;
+      } & ServiceHero)
+    | ({
+        _key: string;
+      } & Manifesto)
+    | ({
+        _key: string;
+      } & ProjectGrid)
+    | ({
+        _key: string;
+      } & ProjectsShowcase)
+    | ({
+        _key: string;
+      } & ServicesOverview)
+    | ({
+        _key: string;
+      } & CtaBand)
+    | ({
+        _key: string;
+      } & InfoBand)
+    | ({
+        _key: string;
+      } & RectangleCarouselBand)
+    | ({
+        _key: string;
+      } & TeamGrid)
+    | ({
+        _key: string;
+      } & FeatureColumns)
+    | ({
+        _key: string;
+      } & ServiceDetail)
+    | ({
+        _key: string;
+      } & ProcessGrid)
+    | ({
+        _key: string;
+      } & TechStack)
+    | ({
+        _key: string;
+      } & PrinciplesList)
+    | ({
+        _key: string;
+      } & FaqSection)
+    | ({
+        _key: string;
+      } & LocationMap)
+    | ({
+        _key: string;
+      } & ContactSection)
+  >;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -998,6 +1038,7 @@ export type AllSanitySchemaTypes =
   | ProjectGrid
   | Manifesto
   | ServiceHero
+  | ContactHero
   | PageHero
   | HomeHero
   | CallToAction
@@ -1010,13 +1051,11 @@ export type AllSanitySchemaTypes =
   | PostReference
   | Link
   | BlockContent
-  | Project
-  | Slug
   | Settings
   | PersonReference
   | Post
   | Person
-  | Page
+  | Slug
   | SanityAssistInstructionTask
   | SanityAssistTaskStatus
   | SanityAssistSchemaTypeAnnotations
@@ -1030,6 +1069,11 @@ export type AllSanitySchemaTypes =
   | SanityAssistInstructionFieldRef
   | SanityAssistInstruction
   | SanityAssistSchemaTypeField
+  | TranslationMetadata
+  | InternationalizedArrayReference
+  | InternationalizedArrayReferenceValue
+  | Project
+  | Page
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions

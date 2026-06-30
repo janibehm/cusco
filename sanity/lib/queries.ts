@@ -83,6 +83,15 @@ export const getPageQuery = defineQuery(`
           }
         }
       },
+      _type == "contactHero" => {
+        ...,
+        video {
+          asset->{
+            url,
+            mimeType
+          }
+        }
+      },
       _type == "serviceHero" => {
         ...,
         video {

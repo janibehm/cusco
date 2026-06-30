@@ -45,6 +45,7 @@ export const page = defineType({
       of: [
         {type: 'homeHero'},
         {type: 'pageHero'},
+        {type: 'contactHero'},
         {type: 'serviceHero'},
         {type: 'manifesto'},
         {type: 'projectGrid'},
