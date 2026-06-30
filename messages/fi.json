@@ -1,0 +1,58 @@
+{
+  "Nav": {
+    "home": "Etusivu",
+    "projects": "Projektit",
+    "services": "Palvelut",
+    "about": "Meistä",
+    "contact": "Ota yhteyttä",
+    "openMenu": "Avaa valikko",
+    "closeMenu": "Sulje valikko"
+  },
+  "Footer": {
+    "siteHeading": "SIVUSTO",
+    "socialHeading": "SOSIAALINEN",
+    "studioHeading": "STUDIO",
+    "home": "Etusivu",
+    "about": "Meistä",
+    "services": "Palvelut",
+    "contact": "Ota yhteyttä"
+  },
+  "Common": {
+    "contact": "Ota yhteyttä",
+    "startProject": "Aloita projekti"
+  },
+  "Home": {
+    "notFoundTitle": "Etusivua ei löytynyt",
+    "notFoundBody": "Luo Sanity Studiossa sivu slugilla “home” aloittaaksesi."
+  },
+  "ProjectsShowcase": {
+    "readCaseStudy": "Lue case study",
+    "visitSite": "Vieraile sivustolla",
+    "startProject": "Aloita oma projekti"
+  },
+  "ProjectDetail": {
+    "backToProjects": "Kaikki projektit",
+    "industry": "Toimiala",
+    "year": "Vuosi",
+    "services": "Palvelut",
+    "technologies": "Teknologiat",
+    "starting": "Lähtökohta",
+    "designCore": "Suunnittelun ydin",
+    "salesLabel": "Miten tämä kasvattaa myyntiä",
+    "salesHeading": "Suunnittelu, joka maksaa itsensä takaisin.",
+    "technical": "Tekninen toteutus",
+    "summary": "Yhteenveto",
+    "summaryQuestion": "Mietitkö, voisiko tämä lähestymistapa toimia myös teidän kohdallanne?",
+    "contact": "Ota yhteyttä",
+    "nextProject": "Seuraava projekti",
+    "readCase": "Lue case",
+    "ctaEyebrow": "Ota yhteyttä",
+    "ctaLine1": "Tehdään",
+    "ctaEmphasis": "jotain",
+    "ctaLine2": "yhdessä",
+    "ctaButton": "Aloita projekti"
+  },
+  "LanguageSwitcher": {
+    "label": "Vaihda kieli"
+  }
+}

@@ -1,11 +1,8 @@
-import Link from 'next/link'
+import {useLocale, useTranslations} from 'next-intl'
 
-const siteLinks = [
-  {label: 'Etusivu', href: '/'},
-  {label: 'Meistä', href: '/about'},
-  {label: 'Palvelut', href: '/services'},
-  {label: 'Ota yhteyttä', href: '/contact'},
-]
+import {Link} from '@/i18n/navigation'
+import {pagePath} from '@/i18n/pages'
+import type {Locale} from '@/i18n/routing'
 
 const socialLinks = [
   {label: 'Instagram', href: 'https://instagram.com'},
@@ -15,7 +12,16 @@ const socialLinks = [
 ]
 
 export default function Footer() {
+  const t = useTranslations('Footer')
+  const locale = useLocale() as Locale
   const year = new Date().getFullYear()
+
+  const siteLinks = [
+    {label: t('home'), href: '/'},
+    {label: t('about'), href: pagePath('about', locale)},
+    {label: t('services'), href: pagePath('services', locale)},
+    {label: t('contact'), href: pagePath('contact', locale)},
+  ]
   return (
     <footer className="bg-ink text-white">
       <div className="section-container pt-20 pb-10">
@@ -29,7 +35,7 @@ export default function Footer() {
             </div>
             <div className="mt-9">
               <Link
-                href="/contact"
+                href={pagePath('contact', locale)}
                 className="group inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-white rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein hover:border-klein"
               >
                 hello@omasivu.fi
@@ -42,7 +48,7 @@ export default function Footer() {
 
           <div>
             <div className="font-mono text-[11px] tracking-[0.08em] uppercase text-white/50 mb-4">
-              SIVUSTO
+              {t('siteHeading')}
             </div>
             <ul className="space-y-2.5">
               {siteLinks.map((link) => (
@@ -57,7 +63,7 @@ export default function Footer() {
 
           <div>
             <div className="font-mono text-[11px] tracking-[0.08em] uppercase text-white/50 mb-4">
-              SOSIAALINEN
+              {t('socialHeading')}
             </div>
             <ul className="space-y-2.5">
               {socialLinks.map((s) => (

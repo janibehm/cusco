@@ -1,5 +1,8 @@
-import Link from 'next/link'
+import {useLocale, useTranslations} from 'next-intl'
 
+import {Link} from '@/i18n/navigation'
+import {pagePath} from '@/i18n/pages'
+import type {Locale} from '@/i18n/routing'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SitePreview from '@/app/blocks/project-grid/SitePreview'
@@ -13,6 +16,8 @@ type ProjectReference = NonNullable<ExtractPageBuilderType<'projectsShowcase'>['
 type ProjectItem = NonNullable<ProjectReference>
 
 export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
+  const t = useTranslations('ProjectsShowcase')
+  const locale = useLocale() as Locale
   const projects = (block.projects ?? []).filter((project): project is ProjectItem => Boolean(project))
   const hasVideo = Boolean(block.video?.asset?.url)
   const introPoles = block.introPoles ?? []
@@ -146,10 +151,10 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
                 </ResolvedLink>
               ) : (
                 <Link
-                  href="/contact"
+                  href={pagePath('contact', locale)}
                   className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-klein bg-klein px-[38px] py-[22px] text-[17px] font-medium text-white tracking-[-0.01em] transition-colors hover:bg-ink hover:border-ink"
                 >
-                  Aloita oma projekti
+                  {t('startProject')}
                   <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
                     →
                   </span>
@@ -165,6 +170,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
 }
 
 function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}) {
+  const t = useTranslations('ProjectsShowcase')
   const [tagline, ...leadParts] = (project.description ?? '').split(/\n\n+/)
   const lead = leadParts.join('\n\n')
   const url = project.websiteUrl ?? undefined
@@ -201,7 +207,7 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
             href={caseHref}
             className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
           >
-            Lue case study →
+            {t('readCaseStudy')} →
           </Link>
         )}
       </div>
@@ -222,7 +228,7 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
             rel="noopener noreferrer"
             className="group/visit mt-4 inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
           >
-            Vieraile sivustolla
+            {t('visitSite')}
             <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
               ↗
             </span>

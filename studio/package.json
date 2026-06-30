@@ -2,7 +2,9 @@
   "name": "company-website-studio",
   "version": "1.0.0",
   "private": true,
-  "keywords": ["sanity"],
+  "keywords": [
+    "sanity"
+  ],
   "license": "UNLICENSED",
   "main": "package.json",
   "scripts": {
@@ -14,7 +16,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@sanity/assist": "^5.0.2",
+    "@sanity/assist": "^6.1.3",
+    "@sanity/document-internationalization": "^6.2.9",
     "@sanity/icons": "^3.7.4",
     "@sanity/vision": "^5.18.0",
     "date-fns": "^4.1.0",

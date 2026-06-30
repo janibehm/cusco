@@ -1,0 +1,58 @@
+{
+  "Nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Footer": {
+    "siteHeading": "SITE",
+    "socialHeading": "SOCIAL",
+    "studioHeading": "STUDIO",
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "Common": {
+    "contact": "Contact",
+    "startProject": "Start a project"
+  },
+  "Home": {
+    "notFoundTitle": "Home page not found",
+    "notFoundBody": "Create a page with the slug “home” in Sanity Studio to get started."
+  },
+  "ProjectsShowcase": {
+    "readCaseStudy": "Read case study",
+    "visitSite": "Visit the site",
+    "startProject": "Start your project"
+  },
+  "ProjectDetail": {
+    "backToProjects": "All projects",
+    "industry": "Industry",
+    "year": "Year",
+    "services": "Services",
+    "technologies": "Technologies",
+    "starting": "Starting point",
+    "designCore": "Design core",
+    "salesLabel": "How this drives sales",
+    "salesHeading": "Design that pays for itself.",
+    "technical": "Technical implementation",
+    "summary": "Summary",
+    "summaryQuestion": "Wondering whether this approach could work for you too?",
+    "contact": "Contact",
+    "nextProject": "Next project",
+    "readCase": "Read case",
+    "ctaEyebrow": "Contact",
+    "ctaLine1": "Let's make",
+    "ctaEmphasis": "something",
+    "ctaLine2": "together",
+    "ctaButton": "Start a project"
+  },
+  "LanguageSwitcher": {
+    "label": "Change language"
+  }
+}

@@ -1,20 +1,26 @@
 'use client'
 
 import {useState} from 'react'
-import Link from 'next/link'
-import {usePathname} from 'next/navigation'
+import {useLocale, useTranslations} from 'next-intl'
 
-const navLinks = [
-  {label: 'Etusivu', href: '/'},
-  {label: 'Projektit', href: '/projects'},
-  {label: 'Palvelut', href: '/services'},
-  {label: 'Meistä', href: '/about'},
-  {label: 'Ota yhteyttä', href: '/contact'},
-]
+import {Link, usePathname} from '@/i18n/navigation'
+import LanguageSwitcher from '@/app/components/LanguageSwitcher'
+import {pagePath} from '@/i18n/pages'
+import type {Locale} from '@/i18n/routing'
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
+  const t = useTranslations('Nav')
+  const locale = useLocale() as Locale
+
+  const navLinks = [
+    {label: t('home'), href: '/'},
+    {label: t('projects'), href: pagePath('projects', locale)},
+    {label: t('services'), href: pagePath('services', locale)},
+    {label: t('about'), href: pagePath('about', locale)},
+    {label: t('contact'), href: pagePath('contact', locale)},
+  ]
 
   const isActiveLink = (href: string) => {
     if (href === '/') return pathname === '/'
@@ -59,9 +65,7 @@ export default function Header() {
             )
           })}
           <span className="w-px h-[18px] bg-hair mx-2.5" aria-hidden="true" />
-          <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-            FI / EN
-          </span>
+          <LanguageSwitcher />
         </nav>
 
         <button
@@ -69,7 +73,7 @@ export default function Header() {
           className="md:hidden p-2 text-ink"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Sulje valikko' : 'Avaa valikko'}
+          aria-label={mobileOpen ? t('closeMenu') : t('openMenu')}
         >
           <svg width="24" height="24" fill="none" viewBox="0 0 24 24" aria-hidden="true">
             {mobileOpen ? (
@@ -101,6 +105,7 @@ export default function Header() {
                 </Link>
               )
             })}
+            <LanguageSwitcher className="pt-4" />
           </div>
         </nav>
       )}

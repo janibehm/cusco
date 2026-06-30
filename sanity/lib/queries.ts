@@ -51,7 +51,7 @@ const projectFields = /* groq */ `
 `
 
 export const getPageQuery = defineQuery(`
-  *[_type == 'page' && slug.current == $slug][0]{
+  *[_type == 'page' && slug.current == $slug && coalesce(language, "fi") == $language][0]{
     _id,
     _type,
     name,
@@ -175,24 +175,37 @@ export const getPageQuery = defineQuery(`
 
 export const allPagesQuery = defineQuery(`
   *[_type == 'page' && defined(slug.current)]{
-    "slug": slug.current
+    "slug": slug.current,
+    "language": coalesce(language, "fi")
   }
 `)
 
 export const getProjectQuery = defineQuery(`
-  *[_type == 'project' && slug.current == $slug][0]{
+  *[_type == 'project' && slug.current == $slug && coalesce(language, "fi") == $language][0]{
     ${projectFields}
   }
 `)
 
 export const allProjectsQuery = defineQuery(`
   *[_type == 'project' && defined(slug.current)]{
-    "slug": slug.current
+    "slug": slug.current,
+    "language": coalesce(language, "fi")
+  }
+`)
+
+// Given a document _id, returns its sibling translations (language + slug)
+// from the document-internationalization metadata, for building hreflang tags.
+export const translationsQuery = defineQuery(`
+  *[_type == "translation.metadata" && references($id)][0]{
+    "translations": translations[]{
+      "language": _key,
+      "slug": value->slug.current
+    }
   }
 `)
 
 export const projectsNavQuery = defineQuery(`
-  *[_type == 'project' && defined(slug.current)] | order(number asc){
+  *[_type == 'project' && defined(slug.current) && coalesce(language, "fi") == $language] | order(number asc){
     title,
     "slug": slug.current,
     number,

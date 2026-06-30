@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import {Link} from '@/i18n/navigation'
 import {Link as SanityLink} from '@/sanity.types'
 import {linkResolver} from '@/sanity/lib/utils'
 import {DereferencedLink} from '@/sanity/lib/types'

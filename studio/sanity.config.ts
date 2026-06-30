@@ -16,10 +16,20 @@ import {
   type DocumentLocation,
 } from 'sanity/presentation'
 import {assist} from '@sanity/assist'
+import {documentInternationalization} from '@sanity/document-internationalization'
 
 // Environment variables for project configuration
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'your-projectID'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
+
+// Supported content languages. `fi` is the default (served at the site root);
+// `en` is served under the /en path. Keep this in sync with the frontend
+// `i18n/routing.ts` locales.
+export const supportedLanguages = [
+  {id: 'fi', title: 'Suomi'},
+  {id: 'en', title: 'English'},
+] as const
+export const defaultLanguage = supportedLanguages[0].id
 
 // URL for preview functionality, defaults to localhost:3000 if not set
 const SANITY_STUDIO_PREVIEW_URL = process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:3000'
@@ -32,12 +42,15 @@ const homeLocation = {
 
 // resolveHref() is a convenience function that resolves the URL
 // path for different document types and used in the presentation tool.
-function resolveHref(documentType?: string, slug?: string): string | undefined {
+// English documents live under the /en path; Finnish (default) at the root.
+function resolveHref(documentType?: string, slug?: string, language?: string): string | undefined {
+  const prefix = language && language !== defaultLanguage ? `/${language}` : ''
   switch (documentType) {
     case 'post':
-      return slug ? `/posts/${slug}` : undefined
+      return slug ? `${prefix}/posts/${slug}` : undefined
     case 'page':
-      return slug ? `/${slug}` : undefined
+      if (!slug) return undefined
+      return slug === 'home' ? prefix || '/' : `${prefix}/${slug}`
     default:
       console.warn('Invalid document type:', documentType)
       return undefined
@@ -71,6 +84,10 @@ export default defineConfig({
             filter: `_type == "settings" && _id == "siteSettings"`,
           },
           {
+            route: '/en/:slug',
+            filter: `_type == "page" && language == "en" && slug.current == $slug || _id == $slug`,
+          },
+          {
             route: '/:slug',
             filter: `_type == "page" && slug.current == $slug || _id == $slug`,
           },
@@ -89,12 +106,13 @@ export default defineConfig({
             select: {
               name: 'name',
               slug: 'slug.current',
+              language: 'language',
             },
             resolve: (doc) => ({
               locations: [
                 {
                   title: doc?.name || 'Untitled',
-                  href: resolveHref('page', doc?.slug)!,
+                  href: resolveHref('page', doc?.slug, doc?.language)!,
                 },
               ],
             }),
@@ -116,6 +134,12 @@ export default defineConfig({
           }),
         },
       },
+    }),
+    // Document-level internationalization: maintains separate FI/EN documents
+    // linked together, with a language field + translations menu in the editor.
+    documentInternationalization({
+      supportedLanguages: supportedLanguages.map((l) => ({...l})),
+      schemaTypes: ['page', 'project'],
     }),
     // AI Assist plugin
     assist(),

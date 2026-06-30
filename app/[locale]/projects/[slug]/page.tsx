@@ -1,18 +1,45 @@
-import Link from 'next/link'
+import type {Metadata} from 'next'
 import {notFound} from 'next/navigation'
+import {getTranslations, setRequestLocale} from 'next-intl/server'
 
+import {Link} from '@/i18n/navigation'
 import SitePreview from '@/app/blocks/project-grid/SitePreview'
 import {allProjectsQuery, getProjectQuery, projectsNavQuery} from '@/sanity/lib/queries'
 import {client} from '@/sanity/lib/client'
 import {sanityFetch} from '@/sanity/lib/live'
+import {hreflangAlternates} from '@/app/seo'
+import {routing, type Locale} from '@/i18n/routing'
+import {pagePath} from '@/i18n/pages'
 
 type Props = {
-  params: Promise<{slug: string}>
+  params: Promise<{slug: string; locale: string}>
 }
 
 export async function generateStaticParams() {
   const projects = await client.fetch(allProjectsQuery)
-  return projects?.map((project: {slug: string}) => ({slug: project.slug})) || []
+  return (
+    projects
+      ?.filter((project) => project.slug)
+      .map((project) => ({
+        locale: project.language ?? routing.defaultLocale,
+        slug: project.slug as string,
+      })) ?? []
+  )
+}
+
+export async function generateMetadata({params}: Props): Promise<Metadata> {
+  const {slug, locale} = await params
+  const project = await client.fetch(getProjectQuery, {slug, language: locale})
+  if (!project?._id) return {}
+  return {
+    title: project.title,
+    description: project.description ?? undefined,
+    alternates: await hreflangAlternates({
+      docId: project._id,
+      current: {language: locale, slug},
+      toPath: (s) => `/projects/${s}`,
+    }),
+  }
 }
 
 function splitParas(text?: string | null): string[] {
@@ -44,11 +71,15 @@ function host(url?: string | null) {
 }
 
 export default async function ProjectPage({params}: Props) {
-  const {slug} = await params
+  const {slug, locale} = await params
+  setRequestLocale(locale)
+  const t = await getTranslations('ProjectDetail')
+  const projectsHref = pagePath('projects', locale as Locale)
+  const contactHref = pagePath('contact', locale as Locale)
 
   const [{data: project}, {data: allProjects}] = await Promise.all([
-    sanityFetch({query: getProjectQuery, params: {slug}}),
-    sanityFetch({query: projectsNavQuery}),
+    sanityFetch({query: getProjectQuery, params: {slug, language: locale}}),
+    sanityFetch({query: projectsNavQuery, params: {language: locale}}),
   ])
 
   if (!project?._id) {
@@ -72,10 +103,10 @@ export default async function ProjectPage({params}: Props) {
   const lead = leadParts.join('\n\n')
 
   const meta: [string, string][] = [
-    ['Toimiala', project.category ?? ''],
-    ['Vuosi', project.year ?? ''],
-    ['Palvelut', (project.tags ?? []).join(', ')],
-    ['Teknologiat', (project.technologies ?? []).join(', ')],
+    [t('industry'), project.category ?? ''],
+    [t('year'), project.year ?? ''],
+    [t('services'), (project.tags ?? []).join(', ')],
+    [t('technologies'), (project.technologies ?? []).join(', ')],
   ].filter(([, v]) => Boolean(v)) as [string, string][]
 
   const lahtokohta = splitParas(project.brief)
@@ -96,10 +127,10 @@ export default async function ProjectPage({params}: Props) {
         <div className="section-container">
           <div className="mb-9 flex items-center justify-between">
             <Link
-              href="/projects"
+              href={projectsHref}
               className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-ink"
             >
-              ← Kaikki projektit
+              ← {t('backToProjects')}
             </Link>
             <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
               {[project.number, project.category].filter(Boolean).join(' · ')}
@@ -158,7 +189,7 @@ export default async function ProjectPage({params}: Props) {
 
       {/* LÄHTÖKOHTA */}
       {lahtokohta.length > 0 && (
-        <CaseBlock label="Lähtökohta">
+        <CaseBlock label={t('starting')}>
           {lahtokohta.map((p, i) => (
             <p
               key={i}
@@ -174,7 +205,7 @@ export default async function ProjectPage({params}: Props) {
 
       {/* SUUNNITTELUN YDIN */}
       {(ydinTitle || ydinBlocks.length > 0) && (
-        <CaseBlock label="Suunnittelun ydin">
+        <CaseBlock label={t('designCore')}>
           {ydinTitle && (
             <h2 className="mb-7 max-w-[820px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
               {ydinTitle}
@@ -227,11 +258,11 @@ export default async function ProjectPage({params}: Props) {
             <div className="section-container">
               <div className="grid grid-cols-1 gap-[clamp(24px,4vw,72px)] lg:grid-cols-[220px_1fr]">
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/60">
-                  Miten tämä kasvattaa myyntiä
+                  {t('salesLabel')}
                 </div>
                 <div>
                   <h2 className="mb-6 max-w-[820px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em] text-white">
-                    Suunnittelu, joka maksaa itsensä takaisin.
+                    {t('salesHeading')}
                   </h2>
                   {myynti.intro.map((p, i) => (
                     <p
@@ -277,7 +308,7 @@ export default async function ProjectPage({params}: Props) {
 
       {/* TEKNINEN TOTEUTUS */}
       {tekninen.length > 0 && (
-        <CaseBlock label="Tekninen toteutus">
+        <CaseBlock label={t('technical')}>
           {tekninen.map((p, i) => (
             <p
               key={i}
@@ -292,16 +323,16 @@ export default async function ProjectPage({params}: Props) {
       )}
 
       {/* CLOSING CTA */}
-      <CaseBlock label="Yhteenveto">
+      <CaseBlock label={t('summary')}>
         <div className="border-t border-ink pt-[clamp(32px,5vh,48px)]">
           <p className="mb-8 max-w-[780px] text-[clamp(24px,2.6vw,40px)] font-medium leading-[1.1] tracking-[-0.03em]">
-            Mietitkö, voisiko tämä lähestymistapa toimia myös teidän kohdallanne?
+            {t('summaryQuestion')}
           </p>
           <Link
-            href="/contact"
+            href={contactHref}
             className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
           >
-            Ota yhteyttä
+            {t('contact')}
             <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
               →
             </span>
@@ -314,7 +345,7 @@ export default async function ProjectPage({params}: Props) {
         <section className="mt-[clamp(80px,12vh,140px)] border-t border-ink">
           <div className="section-container pt-[clamp(40px,6vh,56px)] pb-[clamp(60px,9vh,100px)]">
             <div className="mb-7 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-              Seuraava projekti
+              {t('nextProject')}
             </div>
             <Link
               href={`/projects/${next.slug}`}
@@ -331,7 +362,7 @@ export default async function ProjectPage({params}: Props) {
                   {splitParas(next.description)[0]}
                 </p>
                 <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein">
-                  Lue case →
+                  {t('readCase')} →
                 </span>
               </div>
               <div className="pointer-events-none">
@@ -352,20 +383,20 @@ export default async function ProjectPage({params}: Props) {
       <section className="bg-black py-[clamp(96px,18vh,160px)] text-white">
         <div className="section-container text-center">
           <div className="mb-9 font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/50">
-            ─── Ota yhteyttä ───
+            ─── {t('ctaEyebrow')} ───
           </div>
           <div className="font-semibold text-[clamp(64px,11vw,180px)] leading-[0.92] tracking-[-0.05em]">
-            Tehdään
+            {t('ctaLine1')}
             <br />
-            <em className="font-normal italic">jotain</em> yhdessä
+            <em className="font-normal italic">{t('ctaEmphasis')}</em> {t('ctaLine2')}
             <span className="text-klein">.</span>
           </div>
           <div className="mt-14">
             <Link
-              href="/contact"
+              href={contactHref}
               className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-white px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:border-klein hover:bg-klein"
             >
-              Aloita projekti
+              {t('ctaButton')}
               <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
                 →
               </span>
