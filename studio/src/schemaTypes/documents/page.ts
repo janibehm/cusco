@@ -1,6 +1,8 @@
 import {defineField, defineType} from 'sanity'
 import {DocumentIcon} from '@sanity/icons'
 
+import {isUniqueOtherThanLanguage} from '../../lib/isUniqueOtherThanLanguage'
+
 /**
  * Page schema. Define and edit the fields for the 'page' content type.
  * Learn more: https://www.sanity.io/docs/studio/schema-types
@@ -26,6 +28,8 @@ export const page = defineType({
       options: {
         source: 'name',
         maxLength: 96,
+        // Scope uniqueness to the language so FI/EN can share a slug.
+        isUnique: isUniqueOtherThanLanguage,
       },
     }),
     defineField({
