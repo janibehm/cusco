@@ -97,7 +97,7 @@ export default function ServiceDetailBlock({block}: ServiceDetailProps) {
                 }}
                 className={`transition-opacity duration-500 ${
                   activeIndex === i ? 'opacity-100' : 'opacity-100 lg:opacity-30'
-                } ${i % 2 === 1 ? 'bg-paper rounded-2xl -mx-6 px-6 py-10 md:-mx-8 md:px-8 md:py-12' : ''}`}
+                } ${i % 2 === 0 ? 'bg-paper rounded-2xl -mx-6 px-6 py-10 md:-mx-8 md:px-8 md:py-12' : ''}`}
               >
                 <ServiceCard service={service} />
               </div>
@@ -110,6 +110,8 @@ export default function ServiceDetailBlock({block}: ServiceDetailProps) {
 }
 
 function ServiceCard({service}: {service: ServiceItem}) {
+  const [openKey, setOpenKey] = useState<string | null>(null)
+
   return (
     <div>
       {service.subtitle && (
@@ -129,18 +131,51 @@ function ServiceCard({service}: {service: ServiceItem}) {
       )}
       {service.items && service.items.length > 0 && (
         <div className="border-t border-hair">
-          {service.items.map((item, idx) => (
-            <div
-              key={idx}
-              className="grid grid-cols-[60px_1fr_30px] py-4 border-b border-hair items-center"
-            >
-              <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-                ·{String(idx + 1).padStart(2, '0')}
+          {service.items.map((item, idx) => {
+            const key = item._key ?? String(idx)
+            const isOpen = openKey === key
+            const hasDescription = Boolean(item.description)
+            return (
+              <div key={key} className="border-b border-hair">
+                <button
+                  type="button"
+                  onClick={() => hasDescription && setOpenKey(isOpen ? null : key)}
+                  aria-expanded={isOpen}
+                  className={`grid w-full grid-cols-[60px_1fr_30px] items-center py-4 text-left transition-colors ${
+                    hasDescription ? 'hover:text-klein' : 'cursor-default'
+                  }`}
+                >
+                  <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
+                    ·{String(idx + 1).padStart(2, '0')}
+                  </div>
+                  <div className="text-[17px]">{item.label}</div>
+                  {hasDescription && (
+                    <div
+                      aria-hidden
+                      className={`justify-self-end text-xl leading-none text-klein transition-transform duration-300 ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    >
+                      +
+                    </div>
+                  )}
+                </button>
+                {hasDescription && (
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="max-w-[640px] pb-5 pl-[60px] pr-[30px] text-[clamp(15px,1.1vw,17px)] leading-[1.55] text-muted">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
-              <div className="text-[17px]">{item}</div>
-              <div className="text-klein">→</div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
     </div>

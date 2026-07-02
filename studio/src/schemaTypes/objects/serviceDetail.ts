@@ -31,7 +31,22 @@ export const serviceDetail = defineType({
               name: 'items',
               type: 'array',
               title: 'Service Items',
-              of: [{type: 'string'}],
+              of: [
+                {
+                  type: 'object',
+                  fields: [
+                    defineField({name: 'label', type: 'string', title: 'Label'}),
+                    defineField({
+                      name: 'description',
+                      type: 'text',
+                      rows: 3,
+                      title: 'Description',
+                      description: 'Shown in a modal when the item is clicked.',
+                    }),
+                  ],
+                  preview: {select: {title: 'label', subtitle: 'description'}},
+                },
+              ],
             }),
           ],
           preview: {
