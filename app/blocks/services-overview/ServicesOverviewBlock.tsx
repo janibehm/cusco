@@ -1,6 +1,10 @@
+import {useLocale} from 'next-intl'
+
 import {BlockContainer} from '@/app/blocks/BlockLayout'
-import ResolvedLink from '@/app/components/ResolvedLink'
 import SanityImage from '@/app/components/SanityImage'
+import {Link} from '@/i18n/navigation'
+import {pagePath} from '@/i18n/pages'
+import type {Locale} from '@/i18n/routing'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ServicesOverviewProps = {
@@ -8,10 +12,12 @@ type ServicesOverviewProps = {
 }
 
 export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
+  const locale = useLocale() as Locale
+  const servicesPath = pagePath('services', locale)
   return (
     <section className="pt-[120px] pb-[100px]">
       <BlockContainer>
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-[60px] mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-[60px] mb-14 lg:items-center">
           {block.heading && (
             <h2 className="font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
               {block.heading}
@@ -25,14 +31,18 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 md:gap-y-12 border-t border-ink border-b border-b-ink">
           {block.services?.map((service, i) => (
-            <ResolvedLink key={service._key} link={service.link}>
+            <Link
+              key={service._key}
+              href={service.number ? `${servicesPath}#palvelu-${service.number}` : servicesPath}
+              className="block h-full"
+            >
               <div
                 className={`cursor-pointer p-8 md:px-8 md:py-10 flex flex-col h-full ${
                   i < (block.services?.length ?? 0) - 1 ? 'border-b md:border-b-0 md:border-r border-hair' : ''
                 }`}
               >
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-4">
-                  {service.number} / PALVELU
+                  {service.number}
                 </div>
                 {service.image?.asset ? (
                   <div className="relative w-full h-[200px] mb-6">
@@ -66,7 +76,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
                   </span>
                 </div>
               </div>
-            </ResolvedLink>
+            </Link>
           ))}
         </div>
       </BlockContainer>

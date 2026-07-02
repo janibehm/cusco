@@ -92,10 +92,11 @@ export default function ServiceDetailBlock({block}: ServiceDetailProps) {
             {services.map((service, i) => (
               <div
                 key={service._key}
+                id={service.number ? `palvelu-${service.number}` : undefined}
                 ref={(node) => {
                   cardRefs.current[i] = node
                 }}
-                className={`transition-opacity duration-500 ${
+                className={`scroll-mt-28 transition-opacity duration-500 ${
                   activeIndex === i ? 'opacity-100' : 'opacity-100 lg:opacity-30'
                 } ${i % 2 === 0 ? 'bg-paper rounded-2xl -mx-6 px-6 py-10 md:-mx-8 md:px-8 md:py-12' : ''}`}
               >
