@@ -52,7 +52,8 @@ const projectFields = /* groq */ `
 `
 
 export const getPageQuery = defineQuery(`
-  *[_type == 'page' && slug.current == $slug && coalesce(language, "fi") == $language][0]{
+  *[_type == 'page' && slug.current == $slug && coalesce(language, "fi") == $language]
+    | order(count(pageBuilder) desc)[0]{
     _id,
     _type,
     name,
