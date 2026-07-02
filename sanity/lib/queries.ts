@@ -38,6 +38,7 @@ const projectFields = /* groq */ `
   year,
   description,
   websiteUrl,
+  websiteLinkText,
   "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),
   tags,
   technologies,

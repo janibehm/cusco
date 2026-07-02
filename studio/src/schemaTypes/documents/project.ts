@@ -52,6 +52,13 @@ export const project = defineType({
       type: 'url',
     }),
     defineField({
+      name: 'websiteLinkText',
+      title: 'Website link text',
+      type: 'string',
+      description:
+        'Label for the "visit site" link under the case-study embed. Leave empty to use the default translation.',
+    }),
+    defineField({
       name: 'previewVideo',
       title: 'Preview Video (upload)',
       type: 'file',

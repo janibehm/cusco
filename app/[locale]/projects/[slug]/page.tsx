@@ -132,6 +132,22 @@ export default async function ProjectPage({params}: Props) {
             interactive
             ratio="16 / 9"
           />
+          {project.websiteUrl && (
+            <a
+              href={project.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/visit mt-5 inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
+            >
+              {project.websiteLinkText || t('visitSite')}
+              <span
+                aria-hidden
+                className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5"
+              >
+                ↗
+              </span>
+            </a>
+          )}
           {lead && (
             <p className="mt-[clamp(32px,5vh,52px)] max-w-[760px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em]">
               {lead}
@@ -220,7 +236,7 @@ export default async function ProjectPage({params}: Props) {
           </p>
           <Link
             href={contactHref}
-            className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:bg-ink hover:text-white"
+            className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-ink bg-ink px-[38px] py-[22px] text-[17px] font-medium text-white tracking-[-0.01em] transition-colors hover:border-klein hover:bg-klein"
           >
             {t('contact')}
             <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">

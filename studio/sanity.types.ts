@@ -777,6 +777,7 @@ export type Project = {
   year?: string;
   description: string;
   websiteUrl?: string;
+  websiteLinkText?: string;
   previewVideo?: {
     asset?: SanityFileAssetReference;
     media?: unknown;

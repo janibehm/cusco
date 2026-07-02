@@ -4754,6 +4754,13 @@
         },
         "optional": true
       },
+      "websiteLinkText": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "previewVideo": {
         "type": "objectAttribute",
         "value": {
