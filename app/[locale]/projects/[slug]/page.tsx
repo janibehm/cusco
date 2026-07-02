@@ -1,8 +1,10 @@
 import type {Metadata} from 'next'
+import type {PortableTextBlock} from 'next-sanity'
 import {notFound} from 'next/navigation'
 import {getTranslations, setRequestLocale} from 'next-intl/server'
 
 import {Link} from '@/i18n/navigation'
+import CaseStudyBody from '@/app/components/CaseStudyBody'
 import SitePreview from '@/app/blocks/project-grid/SitePreview'
 import {allProjectsQuery, getProjectQuery, projectsNavQuery} from '@/sanity/lib/queries'
 import {client} from '@/sanity/lib/client'
@@ -46,24 +48,9 @@ function splitParas(text?: string | null): string[] {
   return (text ?? '').split(/\n{2,}/).map((s) => s.trim()).filter(Boolean)
 }
 
-type RichBlock = {h: string; body: string[]}
-
-function parseRich(text?: string | null): {intro: string[]; blocks: RichBlock[]} {
-  const intro: string[] = []
-  const blocks: RichBlock[] = []
-  let current: RichBlock | null = null
-  for (const chunk of splitParas(text)) {
-    const isHeading = chunk.length <= 110 && !/[.!?:]$/.test(chunk)
-    if (isHeading) {
-      current = {h: chunk, body: []}
-      blocks.push(current)
-    } else if (current) {
-      current.body.push(chunk)
-    } else {
-      intro.push(chunk)
-    }
-  }
-  return {intro, blocks}
+// Rich-text case-study fields are Portable Text arrays.
+function hasContent(value?: unknown): value is PortableTextBlock[] {
+  return Array.isArray(value) && value.length > 0
 }
 
 function host(url?: string | null) {
@@ -108,17 +95,6 @@ export default async function ProjectPage({params}: Props) {
     [t('services'), (project.tags ?? []).join(', ')],
     [t('technologies'), (project.technologies ?? []).join(', ')],
   ].filter(([, v]) => Boolean(v)) as [string, string][]
-
-  const lahtokohta = splitParas(project.brief)
-
-  const procParas = splitParas(project.process)
-  const rawYdinTitle = procParas[0]?.replace(/^Suunnittelun ydin:\s*/i, '') ?? ''
-  const ydinTitle = rawYdinTitle ? rawYdinTitle.charAt(0).toUpperCase() + rawYdinTitle.slice(1) : ''
-  const ydinIntro = procParas.slice(1)
-  const ydinBlocks = parseRich(project.design).blocks
-
-  const myynti = parseRich(project.result)
-  const tekninen = splitParas(project.technology)
 
   return (
     <div>
@@ -188,71 +164,28 @@ export default async function ProjectPage({params}: Props) {
       )}
 
       {/* LÄHTÖKOHTA */}
-      {lahtokohta.length > 0 && (
+      {hasContent(project.brief) && (
         <CaseBlock label={t('starting')}>
-          {lahtokohta.map((p, i) => (
-            <p
-              key={i}
-              className={`max-w-[760px] text-[clamp(18px,1.7vw,23px)] leading-[1.5] tracking-[-0.012em] ${
-                i < lahtokohta.length - 1 ? 'mb-7' : ''
-              }`}
-            >
-              {p}
-            </p>
-          ))}
+          <CaseStudyBody value={project.brief} />
         </CaseBlock>
       )}
 
       {/* SUUNNITTELUN YDIN */}
-      {(ydinTitle || ydinBlocks.length > 0) && (
+      {hasContent(project.process) && (
         <CaseBlock label={t('designCore')}>
-          {ydinTitle && (
-            <h2 className="mb-7 max-w-[820px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-              {ydinTitle}
-            </h2>
-          )}
-          {ydinIntro.map((p, i) => (
-            <p
-              key={i}
-              className="mb-2 max-w-[760px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em]"
-            >
-              {p}
-            </p>
-          ))}
-          {ydinBlocks.length > 0 && (
-            <div className="mt-[clamp(40px,6vh,64px)] border-t border-ink">
-              {ydinBlocks.map((b, i) => (
-                <div
-                  key={i}
-                  className="grid grid-cols-[54px_1fr] gap-[clamp(16px,2vw,32px)] border-b border-hair py-[clamp(28px,3.4vh,40px)]"
-                >
-                  <div className="pt-1 font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein">
-                    {String(i + 1).padStart(2, '0')}
-                  </div>
-                  <div>
-                    <h3 className="mb-4 font-medium text-[clamp(20px,1.7vw,26px)] tracking-[-0.02em]">
-                      {b.h}
-                    </h3>
-                    {b.body.map((para, pi) => (
-                      <p
-                        key={pi}
-                        className={`max-w-[720px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] ${
-                          pi < b.body.length - 1 ? 'mb-4' : ''
-                        }`}
-                      >
-                        {para}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <CaseStudyBody value={project.process} />
+        </CaseBlock>
+      )}
+
+      {/* SUUNNITTELU */}
+      {hasContent(project.design) && (
+        <CaseBlock label={t('design')}>
+          <CaseStudyBody value={project.design} />
         </CaseBlock>
       )}
 
       {/* MITEN TÄMÄ KASVATTAA MYYNTIÄ */}
-      {(myynti.intro.length > 0 || myynti.blocks.length > 0) && (
+      {hasContent(project.result) && (
         <section className="mt-[clamp(80px,12vh,140px)] bg-klein text-white">
           <div className="py-[clamp(90px,13vh,150px)]">
             <div className="section-container">
@@ -261,44 +194,10 @@ export default async function ProjectPage({params}: Props) {
                   {t('salesLabel')}
                 </div>
                 <div>
-                  <h2 className="mb-6 max-w-[820px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em] text-white">
+                  <h2 className="mb-8 max-w-[820px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
                     {t('salesHeading')}
                   </h2>
-                  {myynti.intro.map((p, i) => (
-                    <p
-                      key={i}
-                      className="max-w-[740px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-white/85"
-                    >
-                      {p}
-                    </p>
-                  ))}
-                  {myynti.blocks.length > 0 && (
-                    <div className="mt-[clamp(40px,6vh,56px)] border-t border-white/25">
-                      {myynti.blocks.map((pt, i) => (
-                        <div
-                          key={i}
-                          className="grid grid-cols-[54px_1fr] gap-[clamp(16px,2vw,32px)] border-b border-white/25 py-[clamp(24px,3vh,34px)]"
-                        >
-                          <div className="pt-1 font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/60">
-                            {String(i + 1).padStart(2, '0')}
-                          </div>
-                          <div>
-                            <h3 className="mb-2.5 font-medium text-[clamp(19px,1.5vw,24px)] tracking-[-0.02em] text-white">
-                              {pt.h}
-                            </h3>
-                            {pt.body.map((para, pi) => (
-                              <p
-                                key={pi}
-                                className="max-w-[720px] text-[clamp(15px,1.15vw,17px)] leading-[1.55] text-white/80"
-                              >
-                                {para}
-                              </p>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  <CaseStudyBody value={project.result} />
                 </div>
               </div>
             </div>
@@ -307,18 +206,9 @@ export default async function ProjectPage({params}: Props) {
       )}
 
       {/* TEKNINEN TOTEUTUS */}
-      {tekninen.length > 0 && (
+      {hasContent(project.technology) && (
         <CaseBlock label={t('technical')}>
-          {tekninen.map((p, i) => (
-            <p
-              key={i}
-              className={`max-w-[760px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] ${
-                i < tekninen.length - 1 ? 'mb-6' : ''
-              }`}
-            >
-              {p}
-            </p>
-          ))}
+          <CaseStudyBody value={project.technology} />
         </CaseBlock>
       )}
 

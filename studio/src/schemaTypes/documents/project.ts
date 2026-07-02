@@ -93,32 +93,27 @@ export const project = defineType({
     defineField({
       name: 'brief',
       title: 'Brief',
-      type: 'text',
-      rows: 5,
+      type: 'blockContent',
     }),
     defineField({
       name: 'process',
       title: 'Process',
-      type: 'text',
-      rows: 5,
+      type: 'blockContent',
     }),
     defineField({
       name: 'design',
       title: 'Design',
-      type: 'text',
-      rows: 5,
+      type: 'blockContent',
     }),
     defineField({
       name: 'technology',
       title: 'Technology',
-      type: 'text',
-      rows: 5,
+      type: 'blockContent',
     }),
     defineField({
       name: 'result',
       title: 'Result',
-      type: 'text',
-      rows: 5,
+      type: 'blockContent',
     }),
   ],
   preview: {

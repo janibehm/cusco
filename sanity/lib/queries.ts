@@ -43,11 +43,11 @@ const projectFields = /* groq */ `
   technologies,
   coverImage,
   kleinAccent,
-  brief,
-  process,
-  design,
-  technology,
-  result
+  brief[]{ ..., markDefs[]{ ..., ${linkReference} } },
+  process[]{ ..., markDefs[]{ ..., ${linkReference} } },
+  design[]{ ..., markDefs[]{ ..., ${linkReference} } },
+  technology[]{ ..., markDefs[]{ ..., ${linkReference} } },
+  result[]{ ..., markDefs[]{ ..., ${linkReference} } }
 `
 
 export const getPageQuery = defineQuery(`

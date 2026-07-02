@@ -605,61 +605,6 @@ export type Settings = {
   };
 };
 
-export type PersonReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "person";
-};
-
-export type Post = {
-  _id: string;
-  _type: "post";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title: string;
-  slug: Slug;
-  excerpt?: string;
-  coverImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  date?: string;
-  author?: PersonReference;
-  body?: BlockContent;
-};
-
-export type Person = {
-  _id: string;
-  _type: "person";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  firstName: string;
-  lastName?: string;
-  picture?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  role?: string;
-  bio?: string;
-};
-
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type SanityAssistInstructionTask = {
   _type: "sanity.assist.instructionTask";
   path?: string;
@@ -849,11 +794,66 @@ export type Project = {
     alt?: string;
     _type: "image";
   };
-  brief?: string;
-  process?: string;
-  design?: string;
-  technology?: string;
-  result?: string;
+  brief?: BlockContent;
+  process?: BlockContent;
+  design?: BlockContent;
+  technology?: BlockContent;
+  result?: BlockContent;
+};
+
+export type PersonReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "person";
+};
+
+export type Post = {
+  _id: string;
+  _type: "post";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  slug: Slug;
+  excerpt?: string;
+  coverImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  date?: string;
+  author?: PersonReference;
+  body?: BlockContent;
+};
+
+export type Person = {
+  _id: string;
+  _type: "person";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  firstName: string;
+  lastName?: string;
+  picture?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  role?: string;
+  bio?: string;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
 };
 
 export type Page = {
@@ -1071,10 +1071,6 @@ export type AllSanitySchemaTypes =
   | Link
   | BlockContent
   | Settings
-  | PersonReference
-  | Post
-  | Person
-  | Slug
   | SanityAssistInstructionTask
   | SanityAssistTaskStatus
   | SanityAssistSchemaTypeAnnotations
@@ -1092,6 +1088,10 @@ export type AllSanitySchemaTypes =
   | InternationalizedArrayReference
   | InternationalizedArrayReferenceValue
   | Project
+  | PersonReference
+  | Post
+  | Person
+  | Slug
   | Page
   | SanityImagePaletteSwatch
   | SanityImagePalette
@@ -1160,7 +1160,7 @@ export type SettingsQueryResult = {
 
 // Source: sanity/lib/queries.ts
 // Variable: getPageQuery
-// Query: *[_type == 'page' && slug.current == $slug && coalesce(language, "fi") == $language][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "hero" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "pageHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "contactHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "aboutHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "serviceHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "homeHero" => {        ...,        video {          asset->{            url,            mimeType          }        },        videoLow {          asset->{            url,            mimeType          }        },        "posterUrl": poster.asset->url,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "ctaBand" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "featureColumns" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectGrid" => {        ...,        allProjectsLink {          ...,            _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }        },        projects[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      },          "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl)        }      },      _type == "projectsShowcase" => {        ...,        video {          asset->{            url,            mimeType          }        },        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        ctaButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        projects[]-> {            _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result        }      },      _type == "servicesOverview" => {        ...,        services[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      }    }  }
+// Query: *[_type == 'page' && slug.current == $slug && coalesce(language, "fi") == $language][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "hero" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "pageHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "contactHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "aboutHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "serviceHero" => {        ...,        video {          asset->{            url,            mimeType          }        }      },      _type == "homeHero" => {        ...,        video {          asset->{            url,            mimeType          }        },        videoLow {          asset->{            url,            mimeType          }        },        "posterUrl": poster.asset->url,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "ctaBand" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "featureColumns" => {        ...,        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "projectGrid" => {        ...,        allProjectsLink {          ...,            _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }        },        projects[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      },          "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl)        }      },      _type == "projectsShowcase" => {        ...,        video {          asset->{            url,            mimeType          }        },        button {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        ctaButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        projects[]-> {            _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),  tags,  technologies,  coverImage,  kleinAccent,  brief[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  process[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  design[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  technology[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  result[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } }        }      },      _type == "servicesOverview" => {        ...,        services[] {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      }    }  }
 export type GetPageQueryResult = {
   _id: string;
   _type: "page";
@@ -1544,11 +1544,221 @@ export type GetPageQueryResult = {
             _type: "image";
           } | null;
           kleinAccent: boolean | null;
-          brief: string | null;
-          process: string | null;
-          design: string | null;
-          technology: string | null;
-          result: string | null;
+          brief: Array<
+            | {
+                children?: Array<{
+                  marks?: Array<string>;
+                  text?: string;
+                  _type: "span";
+                  _key: string;
+                }>;
+                style?:
+                  | "blockquote"
+                  | "h1"
+                  | "h2"
+                  | "h3"
+                  | "h4"
+                  | "h5"
+                  | "h6"
+                  | "normal";
+                listItem?: "bullet" | "number";
+                markDefs: Array<{
+                  linkType?: "href" | "page" | "post";
+                  href?: string;
+                  page: string | null;
+                  post: string | null;
+                  openInNewTab?: boolean;
+                  _type: "link";
+                  _key: string;
+                }> | null;
+                level?: number;
+                _type: "block";
+                _key: string;
+              }
+            | {
+                asset?: SanityImageAssetReference;
+                media?: unknown;
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                caption?: string;
+                _type: "image";
+                _key: string;
+                markDefs: null;
+              }
+          > | null;
+          process: Array<
+            | {
+                children?: Array<{
+                  marks?: Array<string>;
+                  text?: string;
+                  _type: "span";
+                  _key: string;
+                }>;
+                style?:
+                  | "blockquote"
+                  | "h1"
+                  | "h2"
+                  | "h3"
+                  | "h4"
+                  | "h5"
+                  | "h6"
+                  | "normal";
+                listItem?: "bullet" | "number";
+                markDefs: Array<{
+                  linkType?: "href" | "page" | "post";
+                  href?: string;
+                  page: string | null;
+                  post: string | null;
+                  openInNewTab?: boolean;
+                  _type: "link";
+                  _key: string;
+                }> | null;
+                level?: number;
+                _type: "block";
+                _key: string;
+              }
+            | {
+                asset?: SanityImageAssetReference;
+                media?: unknown;
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                caption?: string;
+                _type: "image";
+                _key: string;
+                markDefs: null;
+              }
+          > | null;
+          design: Array<
+            | {
+                children?: Array<{
+                  marks?: Array<string>;
+                  text?: string;
+                  _type: "span";
+                  _key: string;
+                }>;
+                style?:
+                  | "blockquote"
+                  | "h1"
+                  | "h2"
+                  | "h3"
+                  | "h4"
+                  | "h5"
+                  | "h6"
+                  | "normal";
+                listItem?: "bullet" | "number";
+                markDefs: Array<{
+                  linkType?: "href" | "page" | "post";
+                  href?: string;
+                  page: string | null;
+                  post: string | null;
+                  openInNewTab?: boolean;
+                  _type: "link";
+                  _key: string;
+                }> | null;
+                level?: number;
+                _type: "block";
+                _key: string;
+              }
+            | {
+                asset?: SanityImageAssetReference;
+                media?: unknown;
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                caption?: string;
+                _type: "image";
+                _key: string;
+                markDefs: null;
+              }
+          > | null;
+          technology: Array<
+            | {
+                children?: Array<{
+                  marks?: Array<string>;
+                  text?: string;
+                  _type: "span";
+                  _key: string;
+                }>;
+                style?:
+                  | "blockquote"
+                  | "h1"
+                  | "h2"
+                  | "h3"
+                  | "h4"
+                  | "h5"
+                  | "h6"
+                  | "normal";
+                listItem?: "bullet" | "number";
+                markDefs: Array<{
+                  linkType?: "href" | "page" | "post";
+                  href?: string;
+                  page: string | null;
+                  post: string | null;
+                  openInNewTab?: boolean;
+                  _type: "link";
+                  _key: string;
+                }> | null;
+                level?: number;
+                _type: "block";
+                _key: string;
+              }
+            | {
+                asset?: SanityImageAssetReference;
+                media?: unknown;
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                caption?: string;
+                _type: "image";
+                _key: string;
+                markDefs: null;
+              }
+          > | null;
+          result: Array<
+            | {
+                children?: Array<{
+                  marks?: Array<string>;
+                  text?: string;
+                  _type: "span";
+                  _key: string;
+                }>;
+                style?:
+                  | "blockquote"
+                  | "h1"
+                  | "h2"
+                  | "h3"
+                  | "h4"
+                  | "h5"
+                  | "h6"
+                  | "normal";
+                listItem?: "bullet" | "number";
+                markDefs: Array<{
+                  linkType?: "href" | "page" | "post";
+                  href?: string;
+                  page: string | null;
+                  post: string | null;
+                  openInNewTab?: boolean;
+                  _type: "link";
+                  _key: string;
+                }> | null;
+                level?: number;
+                _type: "block";
+                _key: string;
+              }
+            | {
+                asset?: SanityImageAssetReference;
+                media?: unknown;
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                caption?: string;
+                _type: "image";
+                _key: string;
+                markDefs: null;
+              }
+          > | null;
         }>;
       }
     | {
@@ -1654,7 +1864,7 @@ export type AllPagesQueryResult = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: getProjectQuery
-// Query: *[_type == 'project' && slug.current == $slug && coalesce(language, "fi") == $language][0]{      _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),  tags,  technologies,  coverImage,  kleinAccent,  brief,  process,  design,  technology,  result  }
+// Query: *[_type == 'project' && slug.current == $slug && coalesce(language, "fi") == $language][0]{      _id,  _type,  title,  "slug": slug.current,  number,  category,  year,  description,  websiteUrl,  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),  tags,  technologies,  coverImage,  kleinAccent,  brief[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  process[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  design[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  technology[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } },  result[]{ ..., markDefs[]{ ...,   _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  } } }  }
 export type GetProjectQueryResult = {
   _id: string;
   _type: "project";
@@ -1677,11 +1887,221 @@ export type GetProjectQueryResult = {
     _type: "image";
   } | null;
   kleinAccent: boolean | null;
-  brief: string | null;
-  process: string | null;
-  design: string | null;
-  technology: string | null;
-  result: string | null;
+  brief: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          | "blockquote"
+          | "h1"
+          | "h2"
+          | "h3"
+          | "h4"
+          | "h5"
+          | "h6"
+          | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          linkType?: "href" | "page" | "post";
+          href?: string;
+          page: string | null;
+          post: string | null;
+          openInNewTab?: boolean;
+          _type: "link";
+          _key: string;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+        markDefs: null;
+      }
+  > | null;
+  process: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          | "blockquote"
+          | "h1"
+          | "h2"
+          | "h3"
+          | "h4"
+          | "h5"
+          | "h6"
+          | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          linkType?: "href" | "page" | "post";
+          href?: string;
+          page: string | null;
+          post: string | null;
+          openInNewTab?: boolean;
+          _type: "link";
+          _key: string;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+        markDefs: null;
+      }
+  > | null;
+  design: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          | "blockquote"
+          | "h1"
+          | "h2"
+          | "h3"
+          | "h4"
+          | "h5"
+          | "h6"
+          | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          linkType?: "href" | "page" | "post";
+          href?: string;
+          page: string | null;
+          post: string | null;
+          openInNewTab?: boolean;
+          _type: "link";
+          _key: string;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+        markDefs: null;
+      }
+  > | null;
+  technology: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          | "blockquote"
+          | "h1"
+          | "h2"
+          | "h3"
+          | "h4"
+          | "h5"
+          | "h6"
+          | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          linkType?: "href" | "page" | "post";
+          href?: string;
+          page: string | null;
+          post: string | null;
+          openInNewTab?: boolean;
+          _type: "link";
+          _key: string;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+        markDefs: null;
+      }
+  > | null;
+  result: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          | "blockquote"
+          | "h1"
+          | "h2"
+          | "h3"
+          | "h4"
+          | "h5"
+          | "h6"
+          | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          linkType?: "href" | "page" | "post";
+          href?: string;
+          page: string | null;
+          post: string | null;
+          openInNewTab?: boolean;
+          _type: "link";
+          _key: string;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+        markDefs: null;
+      }
+  > | null;
 } | null;
 
 // Source: sanity/lib/queries.ts
@@ -1727,9 +2147,9 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "settings"][0]{\n    ...,\n    footerButton {\n      ...,\n      link {\n        ...,\n        "page": page->slug.current,\n        "post": post->slug.current\n      }\n    }\n  }\n': SettingsQueryResult;
-    '\n  *[_type == \'page\' && slug.current == $slug && coalesce(language, "fi") == $language][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "pageHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "contactHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "aboutHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "serviceHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "homeHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        videoLow {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        "posterUrl": poster.asset->url,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "ctaBand" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "featureColumns" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectGrid" => {\n        ...,\n        allProjectsLink {\n          ...,\n          \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n        },\n        projects[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n,\n          "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl)\n        }\n      },\n      _type == "projectsShowcase" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        ctaButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        projects[]-> {\n          \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n        }\n      },\n      _type == "servicesOverview" => {\n        ...,\n        services[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      }\n    }\n  }\n': GetPageQueryResult;
+    '\n  *[_type == \'page\' && slug.current == $slug && coalesce(language, "fi") == $language][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "hero" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "pageHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "contactHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "aboutHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "serviceHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        }\n      },\n      _type == "homeHero" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        videoLow {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        "posterUrl": poster.asset->url,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "ctaBand" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "featureColumns" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "projectGrid" => {\n        ...,\n        allProjectsLink {\n          ...,\n          \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n        },\n        projects[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n,\n          "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl)\n        }\n      },\n      _type == "projectsShowcase" => {\n        ...,\n        video {\n          asset->{\n            url,\n            mimeType\n          }\n        },\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        ctaButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        projects[]-> {\n          \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  process[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  design[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  technology[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  result[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } }\n\n        }\n      },\n      _type == "servicesOverview" => {\n        ...,\n        services[] {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      }\n    }\n  }\n': GetPageQueryResult;
     '\n  *[_type == \'page\' && defined(slug.current)]{\n    "slug": slug.current,\n    "language": coalesce(language, "fi")\n  }\n': AllPagesQueryResult;
-    '\n  *[_type == \'project\' && slug.current == $slug && coalesce(language, "fi") == $language][0]{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief,\n  process,\n  design,\n  technology,\n  result\n\n  }\n': GetProjectQueryResult;
+    '\n  *[_type == \'project\' && slug.current == $slug && coalesce(language, "fi") == $language][0]{\n    \n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  number,\n  category,\n  year,\n  description,\n  websiteUrl,\n  "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),\n  tags,\n  technologies,\n  coverImage,\n  kleinAccent,\n  brief[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  process[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  design[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  technology[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } },\n  result[]{ ..., markDefs[]{ ..., \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n } }\n\n  }\n': GetProjectQueryResult;
     '\n  *[_type == \'project\' && defined(slug.current)]{\n    "slug": slug.current,\n    "language": coalesce(language, "fi")\n  }\n': AllProjectsQueryResult;
     '\n  *[_type == "translation.metadata" && references($id)][0]{\n    "translations": translations[]{\n      "language": _key,\n      "slug": value->slug.current\n    }\n  }\n': TranslationsQueryResult;
     '\n  *[_type == \'project\' && defined(slug.current) && coalesce(language, "fi") == $language] | order(number asc){\n    title,\n    "slug": slug.current,\n    number,\n    category,\n    description,\n    websiteUrl,\n    coverImage\n  }\n': ProjectsNavQueryResult;
