@@ -110,7 +110,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
               {block.indexHeading}
             </h2>
             <span className="ml-6 whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-              {String(projects.length).padStart(2, '0')} / CASE
+              CASE STUDIES
             </span>
           </div>
           <p className="mt-6 max-w-[640px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
