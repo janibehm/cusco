@@ -36,9 +36,9 @@ export default function Header() {
             <span className="w-[18px] h-[18px] bg-ink inline-block" />
           </span>
           <span className="font-semibold tracking-[-0.02em] text-base text-ink">Cusco</span>
-          <span className="hidden sm:inline font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted ml-1.5">
+          {/* <span className="hidden sm:inline font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted ml-1.5">
             HEL · EST. 2024
-          </span>
+          </span> */}
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
