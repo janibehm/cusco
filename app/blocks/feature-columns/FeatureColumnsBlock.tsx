@@ -42,7 +42,7 @@ export default function FeatureColumnsBlock({block}: FeatureColumnsProps) {
                   i < (block.features?.length ?? 0) - 1
                     ? 'border-b md:border-b-0 md:border-r border-white/[0.12]'
                     : ''
-                } border-b border-white/[0.12]`}
+                }`}
               >
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/40 mb-4">
                   0{i + 1} / INCLUDED
