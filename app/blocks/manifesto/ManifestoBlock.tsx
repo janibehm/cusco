@@ -18,7 +18,7 @@ export default function ManifestoBlock({block}: ManifestoProps) {
               </div>
             )}
             {block.note && (
-              <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/60 max-w-[240px] leading-[1.6]">
+              <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/60 max-w-[240px] leading-[1.6] whitespace-pre-line">
                 {block.note}
               </div>
             )}

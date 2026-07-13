@@ -17,58 +17,45 @@ export default function Footer() {
   ]
   return (
     <footer className="bg-ink text-white">
-      <div className="section-container pt-20 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] gap-12 pb-20">
-          <div>
-            <div className="font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-              Cusco<span className="text-klein">·</span>
-            </div>
-            <div className="mt-9">
+      <div className="section-container">
+        <div className="flex flex-col items-start gap-10 py-14 md:flex-row md:items-end md:justify-between md:py-16">
+          <div className="font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
+            Cusco<span className="text-klein">·</span>
+          </div>
+          <Link
+            href={pagePath('contact', locale)}
+            className="group inline-flex shrink-0 items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-white rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein hover:border-klein"
+          >
+            hello@omasivu.fi
+            <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
+        </div>
+
+        <div className="h-px bg-white/10" />
+
+        <div className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
+          <nav className="flex flex-wrap items-center gap-x-7 gap-y-2.5">
+            {siteLinks.map((link) => (
               <Link
-                href={pagePath('contact', locale)}
-                className="group inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-white rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein hover:border-klein"
+                key={link.href}
+                href={link.href}
+                className="text-[15px] font-medium text-white/70 transition-colors hover:text-white"
               >
-                hello@omasivu.fi
-                <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-                  →
-                </span>
+                {link.label}
               </Link>
-            </div>
-          </div>
-
-          <div>
-            <div className="font-mono text-[11px] tracking-[0.08em] uppercase text-white/50 mb-4">
-              {t('siteHeading')}
-            </div>
-            <ul className="space-y-2.5">
-              {siteLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-[15px] hover:underline underline-offset-4">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <div className="font-mono text-[11px] tracking-[0.08em] uppercase text-white/50 mb-4">
-              STUDIO
-            </div>
-            <div className="text-[15px] leading-[1.6] text-white/70">
-              Punavuori, Helsinki
-              <br />
-              Mon–Fri · 9–17
-              <br />
-              +358 40 000 0000
-            </div>
+            ))}
+          </nav>
+          <div className="text-[14px] text-white/50">
+            Punavuori, Helsinki · Mon–Fri 9–17 · +358 40 000 0000
           </div>
         </div>
 
         <div className="h-px bg-white/10" />
 
-        <div className="flex flex-col md:flex-row justify-between gap-3 pt-5 font-mono text-[11px] tracking-[0.06em] uppercase text-white/40">
-          <span>© {year} Cusco </span>
+        <div className="flex flex-col gap-3 py-6 font-mono text-[11px] tracking-[0.06em] uppercase text-white/40 md:flex-row md:items-center md:justify-between">
+          <span>© {year} Cusco</span>
           <span>HELSINKI 60.17°N · 24.94°E</span>
         </div>
       </div>
