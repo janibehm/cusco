@@ -33,7 +33,8 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const page = await client.fetch(getPageQuery, {slug, language: locale})
   if (!page?._id) return {}
   return {
-    title: page.name,
+    title: page.metaTitle || page.name,
+    description: page.metaDescription || undefined,
     alternates: await hreflangAlternates({
       docId: page._id,
       current: {language: locale, slug},
