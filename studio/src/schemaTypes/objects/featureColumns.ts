@@ -54,8 +54,21 @@ export const featureColumns = defineType({
       type: 'string',
     }),
     defineField({
+      name: 'ctaText',
+      title: 'CTA sentence',
+      type: 'text',
+      rows: 2,
+      description: 'Lyhyt lause lohkon alaosassa, napin yläpuolella.',
+    }),
+    defineField({
       name: 'button',
       type: 'button',
+    }),
+    defineField({
+      name: 'buttonNote',
+      title: 'Button note',
+      type: 'string',
+      description: 'Lyhyt saateteksti napin alla (esim. vastausaika).',
     }),
   ],
   preview: {

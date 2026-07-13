@@ -1173,11 +1173,25 @@
           },
           "optional": true
         },
+        "ctaText": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
         "button": {
           "type": "objectAttribute",
           "value": {
             "type": "inline",
             "name": "button"
+          },
+          "optional": true
+        },
+        "buttonNote": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
           },
           "optional": true
         }
