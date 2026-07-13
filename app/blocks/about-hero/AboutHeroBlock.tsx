@@ -18,7 +18,7 @@ export default function AboutHeroBlock({block}: AboutHeroProps) {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-[140px] pb-10 md:pb-[60px]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden border-b border-ink pt-24 md:pt-[140px] pb-10 md:pb-[60px]"
     >
       {hasVideo && (
         <>
