@@ -203,7 +203,9 @@ export type FeatureColumns = {
     _key: string;
   }>;
   price?: string;
+  ctaText?: string;
   button?: Button;
+  buttonNote?: string;
 };
 
 export type TeamGrid = {

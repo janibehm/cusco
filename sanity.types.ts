@@ -203,7 +203,9 @@ export type FeatureColumns = {
     _key: string;
   }>;
   price?: string;
+  ctaText?: string;
   button?: Button;
+  buttonNote?: string;
 };
 
 export type TeamGrid = {
@@ -1282,6 +1284,7 @@ export type GetPageQueryResult = {
           _key: string;
         }>;
         price?: string;
+        ctaText?: string;
         button: {
           _type: "button";
           buttonText?: string;
@@ -1294,6 +1297,7 @@ export type GetPageQueryResult = {
             openInNewTab?: boolean;
           } | null;
         } | null;
+        buttonNote?: string;
       }
     | {
         _key: string;

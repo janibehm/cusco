@@ -55,22 +55,35 @@ export default function FeatureColumnsBlock({block}: FeatureColumnsProps) {
             ))}
           </div>
         )}
-        <div className="flex justify-between items-center mt-12">
-          {block.price && (
-            <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/50">
-              {block.price}
+        {(block.ctaText || block.button?.buttonText) && (
+          <div className="mt-[clamp(48px,7vh,72px)] border-t border-white/[0.15] pt-[clamp(48px,7vh,72px)]">
+            <div className="flex flex-col items-center text-center">
+              {block.ctaText && (
+                <h3 className="max-w-[640px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
+                  {block.ctaText}
+                </h3>
+              )}
+              {block.button?.buttonText && (
+                <div className="mt-9 flex flex-col items-center gap-3">
+                  <ResolvedLink
+                    link={block.button.link}
+                    className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-white bg-black px-[38px] py-[22px] text-[17px] font-medium text-white tracking-[-0.01em] transition-colors hover:bg-white hover:text-black"
+                  >
+                    {block.button.buttonText}
+                    <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
+                  </ResolvedLink>
+                  {block.buttonNote && (
+                    <span className="text-[13px] tracking-[-0.005em] text-white/50">
+                      {block.buttonNote}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
-          )}
-          {block.button?.buttonText && (
-            <ResolvedLink
-              link={block.button.link}
-              className="inline-flex items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-white rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein hover:border-klein"
-            >
-              {block.button.buttonText}
-              <span>→</span>
-            </ResolvedLink>
-          )}
-        </div>
+          </div>
+        )}
       </BlockContainer>
     </section>
   )
