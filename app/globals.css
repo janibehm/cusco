@@ -322,3 +322,13 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+/* LOCAL TEST: IKB-tekstuurikuva tasaisen klein-taustavärin tilalle
+   täysleveissä sinisissä sectioneissa. bg-klein-väri jää fallbackiksi
+   kuvan latauksen ajaksi. Poista tämä sääntö ja public/IKB_texture.png
+   jos kokeilu ei jää käyttöön. */
+section.bg-klein {
+  background-image: url('/IKB_texture.webp');
+  background-size: cover;
+  background-position: center;
+}

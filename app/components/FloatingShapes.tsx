@@ -31,10 +31,11 @@ export default function FloatingShapes({
 
     let frameId = 0
     let setupFrameId = 0
+    let resizeObserver: ResizeObserver | null = null
 
     const init = () => {
-      const width = container.offsetWidth || 1200
-      const height = container.offsetHeight || 320
+      let width = container.offsetWidth || 1200
+      let height = container.offsetHeight || 320
 
       canvas.width = width
       canvas.height = height
@@ -192,6 +193,34 @@ export default function FloatingShapes({
       }
 
       draw()
+
+      // The canvas is stretched to the container via CSS, so its backing
+      // buffer must track the container's size or the drawing distorts
+      // (circles squash into ellipses). Keep shapes at the same relative
+      // positions when the size changes.
+      resizeObserver = new ResizeObserver(() => {
+        const nextWidth = container.offsetWidth || width
+        const nextHeight = container.offsetHeight || height
+
+        if (nextWidth === width && nextHeight === height) {
+          return
+        }
+
+        shapes.forEach((shape) => {
+          shape.x = (shape.x / width) * nextWidth
+          shape.y = (shape.y / height) * nextHeight
+        })
+
+        width = nextWidth
+        height = nextHeight
+        canvas.width = width
+        canvas.height = height
+
+        if (reducedMotion) {
+          draw()
+        }
+      })
+      resizeObserver.observe(container)
     }
 
     setupFrameId = window.requestAnimationFrame(init)
@@ -199,6 +228,7 @@ export default function FloatingShapes({
     return () => {
       window.cancelAnimationFrame(setupFrameId)
       window.cancelAnimationFrame(frameId)
+      resizeObserver?.disconnect()
     }
   }, [containerRef])
 
