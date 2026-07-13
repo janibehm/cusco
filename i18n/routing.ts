@@ -16,6 +16,11 @@ export const routing = defineRouting({
   defaultLocale: 'fi',
   // Only non-default locales get a path prefix → Finnish stays at the root.
   localePrefix: 'as-needed',
+  // Always serve Finnish at the root. Never auto-detect the locale from the
+  // browser's Accept-Language header or the NEXT_LOCALE cookie — English is
+  // only reached by explicitly navigating to an `/en` URL (e.g. via the
+  // language switcher).
+  localeDetection: false,
 })
 
 export type Locale = (typeof routing.locales)[number]
