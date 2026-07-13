@@ -43,6 +43,25 @@ export const page = defineType({
       type: 'string',
     }),
     defineField({
+      name: 'metaTitle',
+      title: 'SEO title',
+      type: 'string',
+      description:
+        'Hakutuloksen otsikko ja selaimen välilehden teksti. Suositus n. 50–60 merkkiä. Jätä tyhjäksi käyttääksesi sivun nimeä.',
+      validation: (Rule) =>
+        Rule.max(70).warning('Yli 60 merkkiä saattaa katketa hakutuloksissa.'),
+    }),
+    defineField({
+      name: 'metaDescription',
+      title: 'SEO description',
+      type: 'text',
+      rows: 3,
+      description:
+        'Hakutuloksessa näkyvä kuvaus. Suositus n. 120–160 merkkiä. Sisällytä tärkeimmät hakusanat luonnollisesti.',
+      validation: (Rule) =>
+        Rule.max(180).warning('Yli 160 merkkiä saattaa katketa hakutuloksissa.'),
+    }),
+    defineField({
       name: 'pageBuilder',
       title: 'Page builder',
       type: 'array',

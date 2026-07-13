@@ -60,6 +60,8 @@ export const getPageQuery = defineQuery(`
     slug,
     heading,
     subheading,
+    metaTitle,
+    metaDescription,
     "pageBuilder": pageBuilder[]{
       ...,
       _type == "callToAction" => {

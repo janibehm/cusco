@@ -181,7 +181,11 @@ export type ServiceDetail = {
     subtitle?: string;
     heading?: string;
     description?: string;
-    items?: Array<string>;
+    items?: Array<{
+      label?: string;
+      description?: string;
+      _key: string;
+    }>;
     _key: string;
   }>;
 };
@@ -867,6 +871,8 @@ export type Page = {
   slug: Slug;
   heading?: string;
   subheading?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   pageBuilder?: Array<
     | ({
         _key: string;
