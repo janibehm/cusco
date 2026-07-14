@@ -221,6 +221,7 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
           imageId={project.coverImage?.asset?._ref}
           imageAlt={project.coverImage?.alt ?? undefined}
           name={project.title ?? undefined}
+          frame={false}
         />
         {url && (
           <a

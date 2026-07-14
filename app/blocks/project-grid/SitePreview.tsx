@@ -12,6 +12,8 @@ type SitePreviewProps = {
   name?: string
   interactive?: boolean
   ratio?: string
+  /** Show the browser-mockup chrome (border + top bar). */
+  frame?: boolean
 }
 
 export default function SitePreview({
@@ -23,6 +25,7 @@ export default function SitePreview({
   name,
   interactive = false,
   ratio = '16 / 10',
+  frame = true,
 }: SitePreviewProps) {
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -37,14 +40,16 @@ export default function SitePreview({
   const showPlaceholder = (hasLoadingMedia && failed) || (!hasLoadingMedia && !imageId)
 
   return (
-    <div className="flex flex-col overflow-hidden border border-hair bg-white">
-      <div className="flex items-center gap-2 border-b border-hair bg-paper px-3.5 py-2.5">
-        <span className="inline-flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full" style={{background: '#E5685B'}} />
-          <span className="h-2.5 w-2.5 rounded-full" style={{background: '#E6B23C'}} />
-          <span className="h-2.5 w-2.5 rounded-full" style={{background: '#5BB85B'}} />
-        </span>
-      </div>
+    <div className={`flex flex-col overflow-hidden ${frame ? 'border border-hair bg-white' : ''}`}>
+      {frame && (
+        <div className="flex items-center gap-2 border-b border-hair bg-paper px-3.5 py-2.5">
+          <span className="inline-flex gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full" style={{background: '#E5685B'}} />
+            <span className="h-2.5 w-2.5 rounded-full" style={{background: '#E6B23C'}} />
+            <span className="h-2.5 w-2.5 rounded-full" style={{background: '#5BB85B'}} />
+          </span>
+        </div>
+      )}
 
       <div className="relative w-full overflow-hidden bg-paper" style={{aspectRatio: ratio}}>
         {showVideo && (
