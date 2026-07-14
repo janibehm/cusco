@@ -105,17 +105,16 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
       {/* CASE INDEX */}
       <section className="pt-[clamp(40px,6vh,64px)]">
         <BlockContainer>
-          <div className="flex items-baseline justify-between border-b border-ink pb-3.5">
+          {block.indexHeading && (
             <h2 className="max-w-[620px] font-medium text-[clamp(28px,3.2vw,48px)] leading-[1.04] tracking-[-0.025em]">
               {block.indexHeading}
             </h2>
-            <span className="ml-6 whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-              CASE STUDIES
-            </span>
-          </div>
-          <p className="mt-6 max-w-[640px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
-            {block.indexBody}
-          </p>
+          )}
+          {block.indexBody && (
+            <p className="mt-6 max-w-[640px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
+              {block.indexBody}
+            </p>
+          )}
 
           <div className="mt-[clamp(24px,3vh,40px)]">
             {projects.map((project, index) => (
