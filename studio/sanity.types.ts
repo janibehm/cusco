@@ -215,14 +215,26 @@ export type TeamGrid = {
   heading?: string;
   headingEmphasis?: string;
   body?: string;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
   members?: Array<{
     name?: string;
     role?: string;
     since?: string;
+    bio?: string;
     featured?: boolean;
     image?: MembersObjectImage;
     _key: string;
   }>;
+  email?: string;
+  phone?: string;
+  address?: string;
 };
 
 export type RectangleCarouselBand = {

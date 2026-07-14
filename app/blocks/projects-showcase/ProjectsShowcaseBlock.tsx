@@ -116,6 +116,8 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
             </p>
           )}
 
+          <div className="border-t border-ink" />
+
           <div className="mt-[clamp(24px,3vh,40px)]">
             {projects.map((project, index) => (
               <div

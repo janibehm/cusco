@@ -29,8 +29,16 @@ export const teamGrid = defineType({
       name: 'body',
       title: 'Body',
       type: 'text',
-      rows: 3,
-      description: 'Kuvausteksti, näytetään kuvien oikealla puolella.',
+      rows: 4,
+      description: 'Iso lausunto, näytetään vasemmalla palstalla.',
+    }),
+    defineField({
+      name: 'image',
+      title: 'Wide image',
+      type: 'image',
+      description: 'Leveä kuva (esim. tiimi/toimisto), näytetään otsikon alla.',
+      options: {hotspot: true},
+      fields: [defineField({name: 'alt', type: 'string', title: 'Alt text'})],
     }),
     defineField({
       name: 'members',
@@ -41,8 +49,15 @@ export const teamGrid = defineType({
           type: 'object',
           fields: [
             defineField({name: 'name', type: 'string', title: 'Name'}),
-            defineField({name: 'role', type: 'string', title: 'Role'}),
+            defineField({name: 'role', type: 'string', title: 'Role / profession'}),
             defineField({name: 'since', type: 'string', title: 'Since'}),
+            defineField({
+              name: 'bio',
+              type: 'text',
+              title: 'Info text',
+              rows: 3,
+              description: 'Nimen ja ammatin alla näytettävä lisäteksti.',
+            }),
             defineField({name: 'featured', type: 'boolean', title: 'Featured', initialValue: false}),
             defineField({
               name: 'image',
@@ -57,6 +72,23 @@ export const teamGrid = defineType({
           },
         },
       ],
+    }),
+    defineField({
+      name: 'email',
+      title: 'Email',
+      type: 'string',
+      description: 'Näytetään oikealla henkilöiden alla.',
+    }),
+    defineField({
+      name: 'phone',
+      title: 'Phone',
+      type: 'string',
+    }),
+    defineField({
+      name: 'address',
+      title: 'Address',
+      type: 'text',
+      rows: 2,
     }),
   ],
   preview: {
