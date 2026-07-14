@@ -33,14 +33,6 @@ export const teamGrid = defineType({
       description: 'Iso lausunto, näytetään vasemmalla palstalla.',
     }),
     defineField({
-      name: 'image',
-      title: 'Wide image',
-      type: 'image',
-      description: 'Leveä kuva (esim. tiimi/toimisto), näytetään otsikon alla.',
-      options: {hotspot: true},
-      fields: [defineField({name: 'alt', type: 'string', title: 'Alt text'})],
-    }),
-    defineField({
       name: 'members',
       title: 'Team Members',
       type: 'array',

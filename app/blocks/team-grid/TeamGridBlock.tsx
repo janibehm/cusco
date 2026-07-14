@@ -1,6 +1,6 @@
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import SanityImage from '@/app/components/SanityImage'
-import TeamMembers from '@/app/blocks/team-grid/TeamMembers'
+import HelsinkiClock from '@/app/blocks/team-grid/HelsinkiClock'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type TeamGridProps = {
@@ -31,77 +31,95 @@ export default function TeamGridBlock({block}: TeamGridProps) {
           )}
         </div>
 
-        {/* Wide image */}
-        <div className="relative mb-16 aspect-[21/9] w-full overflow-hidden rounded-[20px] bg-[#0d0d0d]">
-          {block.image?.asset ? (
-            <SanityImage
-              id={block.image.asset._ref}
-              alt={block.image.alt || block.heading || ''}
-              mode="cover"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          ) : (
-            <>
-              <div
-                className="absolute inset-0"
-                style={{
-                  backgroundImage:
-                    'repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 16px)',
-                }}
-              />
-              <div className="absolute inset-0 flex items-center justify-center font-mono text-[11px] tracking-[0.12em] text-white/40">
-                [ WIDE IMAGE ]
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Two columns */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
-          {/* Left — large statement */}
+        {/* Two columns — wide statement + narrow contact info & clock */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
           {block.body && (
-            <p className="max-w-[560px] whitespace-pre-line font-medium text-[clamp(26px,3.2vw,40px)] leading-[1.15] tracking-[-0.02em] text-ink">
+            <p className="whitespace-pre-line font-medium text-[clamp(26px,3.2vw,42px)] leading-[1.14] tracking-[-0.02em] text-ink">
               {block.body}
             </p>
           )}
 
-          {/* Right — people (small portrait + name + profession) above contact info */}
-          {((block.members && block.members.length > 0) ||
-            block.email ||
-            block.phone ||
-            block.address) && (
-            <div className="lg:max-w-[420px]">
-              {block.members && block.members.length > 0 && (
-                <TeamMembers members={block.members} />
-              )}
-              {(block.email || block.phone || block.address) && (
-                <div className="mt-10 space-y-2.5 border-t border-hair pt-8 text-[15px] leading-[1.55] text-muted">
-                  {block.address && <p>{block.address}</p>}
-                  {block.email && (
-                    <p>
-                      <a
-                        href={`mailto:${block.email}`}
-                        className="underline-offset-4 transition-colors hover:text-ink hover:underline"
-                      >
-                        {block.email}
-                      </a>
-                    </p>
-                  )}
-                  {block.phone && (
-                    <p>
-                      <a
-                        href={`tel:${block.phone.replace(/\s/g, '')}`}
-                        className="underline-offset-4 transition-colors hover:text-ink hover:underline"
-                      >
-                        {block.phone}
-                      </a>
+          <div>
+            {(block.email || block.phone || block.address) && (
+              <div className="space-y-2.5 text-[15px] leading-[1.55] text-muted">
+                {block.address && <p>{block.address}</p>}
+                {block.email && (
+                  <p>
+                    <a
+                      href={`mailto:${block.email}`}
+                      className="underline-offset-4 transition-colors hover:text-ink hover:underline"
+                    >
+                      {block.email}
+                    </a>
+                  </p>
+                )}
+                {block.phone && (
+                  <p>
+                    <a
+                      href={`tel:${block.phone.replace(/\s/g, '')}`}
+                      className="underline-offset-4 transition-colors hover:text-ink hover:underline"
+                    >
+                      {block.phone}
+                    </a>
+                  </p>
+                )}
+              </div>
+            )}
+            <div className="mt-12">
+              <HelsinkiClock />
+            </div>
+          </div>
+        </div>
+
+        {/* Core team */}
+        {block.members && block.members.length > 0 && (
+          <div className="mt-[clamp(48px,7vh,80px)] border-t border-hair pt-[clamp(40px,6vh,64px)]">
+            <div className="mb-10 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
+              Ydintiimi
+            </div>
+            <div className="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2">
+              {block.members.map((member) => (
+                <div key={member._key}>
+                  <div className="flex items-center gap-4">
+                    <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-full bg-[#0d0d0d]">
+                      {member.image?.asset ? (
+                        <SanityImage
+                          id={member.image.asset._ref}
+                          alt={member.image.alt || member.name || ''}
+                          mode="cover"
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            backgroundImage:
+                              'repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0 1px, transparent 1px 10px)',
+                          }}
+                        />
+                      )}
+                    </div>
+                    <div>
+                      <div className="text-[18px] font-medium tracking-[-0.02em] text-ink">
+                        {member.name}
+                      </div>
+                      {member.role && (
+                        <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted">
+                          {member.role}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  {member.bio && (
+                    <p className="mt-4 max-w-[340px] text-[15px] leading-[1.55] text-muted">
+                      {member.bio}
                     </p>
                   )}
                 </div>
-              )}
+              ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </BlockContainer>
     </section>
   )

@@ -32,6 +32,25 @@ export const contactSection = defineType({
       rows: 3,
     }),
     defineField({
+      name: 'person',
+      title: 'Contact person',
+      type: 'object',
+      description: 'Näytetään vasemman palstan alaosassa (kuva + nimi + rooli + teksti).',
+      options: {collapsible: true, collapsed: false},
+      fields: [
+        defineField({name: 'name', type: 'string', title: 'Name'}),
+        defineField({name: 'role', type: 'string', title: 'Role'}),
+        defineField({name: 'bio', type: 'text', title: 'Text', rows: 3}),
+        defineField({
+          name: 'image',
+          type: 'image',
+          title: 'Photo',
+          options: {hotspot: true},
+          fields: [defineField({name: 'alt', type: 'string', title: 'Alt text'})],
+        }),
+      ],
+    }),
+    defineField({
       name: 'contactItems',
       title: 'Contact Info',
       type: 'array',

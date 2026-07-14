@@ -1,6 +1,7 @@
 'use client'
 
 import {BlockContainer} from '@/app/blocks/BlockLayout'
+import SanityImage from '@/app/components/SanityImage'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ContactSectionProps = {
@@ -12,8 +13,8 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
     <section className="pb-[120px]">
       <BlockContainer>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-20 border-t border-ink pt-[60px]">
-          {/* Left column: contact info */}
-          <div>
+          {/* Left column: contact info (below the form on mobile) */}
+          <div className="order-last lg:order-none">
             {block.eyebrow && (
               <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-8">
                 {block.eyebrow}
@@ -72,6 +73,38 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
                   <div className="text-[13px] text-muted">
                     {block.availabilityDetail}
                   </div>
+                )}
+              </div>
+            )}
+
+            {block.person?.name && (
+              <div className="mt-12 border-t border-hair pt-8">
+                <div className="flex items-center gap-4">
+                  {block.person.image?.asset && (
+                    <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-full bg-[#0d0d0d]">
+                      <SanityImage
+                        id={block.person.image.asset._ref}
+                        alt={block.person.image.alt || block.person.name || ''}
+                        mode="cover"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <div className="text-[18px] font-medium tracking-[-0.02em] text-ink">
+                      {block.person.name}
+                    </div>
+                    {block.person.role && (
+                      <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted">
+                        {block.person.role}
+                      </div>
+                    )}
+                  </div>
+                </div>
+                {block.person.bio && (
+                  <p className="mt-4 max-w-[340px] text-[15px] leading-[1.55] text-muted">
+                    {block.person.bio}
+                  </p>
                 )}
               </div>
             )}
