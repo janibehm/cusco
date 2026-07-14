@@ -15,13 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: sanity.schema.json
-export type ContactSectionPerson = {
-  name?: string;
-  role?: string;
-  bio?: string;
-  image?: PersonImage;
-};
-
 export type SanityFileAssetReference = {
   _ref: string;
   _type: "reference";
@@ -77,15 +70,6 @@ export type Icon = {
   _type: "image";
 };
 
-export type PersonImage = {
-  asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "person.image.media" in schema
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  alt?: string;
-  _type: "image";
-};
-
 export type ContactSection = {
   _type: "contactSection";
   previewTitle?: string;
@@ -93,7 +77,6 @@ export type ContactSection = {
   heading?: string;
   headingEmphasis?: string;
   body?: string;
-  person?: ContactSectionPerson;
   contactItems?: Array<{
     label?: string;
     value?: string;
@@ -1062,7 +1045,6 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | ContactSectionPerson
   | SanityFileAssetReference
   | PreviewVideo
   | SanityImageAssetReference
@@ -1070,7 +1052,6 @@ export type AllSanitySchemaTypes =
   | ServicesObjectImage
   | MembersObjectImage
   | Icon
-  | PersonImage
   | ContactSection
   | LocationMap
   | FaqSection
@@ -1244,7 +1225,6 @@ export type GetPageQueryResult = {
         heading?: string;
         headingEmphasis?: string;
         body?: string;
-        person?: ContactSectionPerson;
         contactItems?: Array<{
           label?: string;
           value?: string;
