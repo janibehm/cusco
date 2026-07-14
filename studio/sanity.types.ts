@@ -214,6 +214,7 @@ export type TeamGrid = {
   eyebrow?: string;
   heading?: string;
   headingEmphasis?: string;
+  body?: string;
   members?: Array<{
     name?: string;
     role?: string;

@@ -1239,6 +1239,13 @@
           },
           "optional": true
         },
+        "body": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
         "members": {
           "type": "objectAttribute",
           "value": {

@@ -26,6 +26,13 @@ export const teamGrid = defineType({
       description: 'Italic/light part of the heading',
     }),
     defineField({
+      name: 'body',
+      title: 'Body',
+      type: 'text',
+      rows: 3,
+      description: 'Kuvausteksti, näytetään kuvien oikealla puolella.',
+    }),
+    defineField({
       name: 'members',
       title: 'Team Members',
       type: 'array',
