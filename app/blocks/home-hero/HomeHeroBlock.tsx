@@ -105,7 +105,12 @@ function HeroShapes({headingRef}: {headingRef: RefObject<HTMLHeadingElement | nu
   }, [headingRef])
 
   return (
-    <div aria-hidden="true" ref={stripRef} className="relative mt-8" style={{height: SHAPE_SIZE}}>
+    <div
+      aria-hidden="true"
+      ref={stripRef}
+      className="absolute left-0 top-full mt-8"
+      style={{height: SHAPE_SIZE, width: SHAPE_SIZE * 2 + SHAPE_GAP}}
+    >
       <div
         ref={sphereRef}
         style={{
@@ -165,7 +170,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
   const showHighRes = highResReady || !lowResUrl
 
   return (
-    <section className="relative flex min-h-[90svh] flex-col overflow-hidden pt-20 md:min-h-[100svh] md:pt-[120px]">
+    <section className="relative flex min-h-[90svh] flex-col overflow-hidden py-20 md:min-h-[100svh] md:py-[120px]">
       {hasVideo && (
         <>
           {lowResUrl && (
@@ -200,20 +205,22 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
         </>
       )}
       <BlockContainer className="flex flex-1 flex-col">
-        <div className="flex flex-1 flex-col justify-center pt-10 pb-10 lg:justify-end lg:pb-[60px]">
-          <h1
-            ref={headingRef}
-            className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em] lg:max-w-[50vw]"
-          >
-            {block.heading}
-            {block.headingEmphasis && (
-              <>
-                <br />
-                <em className="italic font-normal">{block.headingEmphasis}</em>
-              </>
-            )}
-          </h1>
-          <HeroShapes headingRef={headingRef} />
+        <div className="flex flex-1 flex-col justify-center py-10">
+          <div className="relative">
+            <h1
+              ref={headingRef}
+              className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em] lg:max-w-[50vw]"
+            >
+              {block.heading}
+              {block.headingEmphasis && (
+                <>
+                  <br />
+                  <em className="italic font-normal">{block.headingEmphasis}</em>
+                </>
+              )}
+            </h1>
+            <HeroShapes headingRef={headingRef} />
+          </div>
         </div>
       </BlockContainer>
     </section>
