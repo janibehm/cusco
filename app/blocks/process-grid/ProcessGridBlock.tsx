@@ -1,6 +1,6 @@
 'use client'
 
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -8,8 +8,23 @@ type ProcessGridProps = {
   block: ExtractPageBuilderType<'processGrid'>
 }
 
+// The hover highlight only applies on hover-capable desktop screens.
+const DESKTOP_HOVER = '(hover: hover) and (min-width: 1024px)'
+
 export default function ProcessGridBlock({block}: ProcessGridProps) {
   const [activeIndex, setActiveIndex] = useState(0)
+
+  // Below the desktop breakpoint (or on touch) force the first step to stay
+  // highlighted — no hover means it must not get stuck on another step.
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_HOVER)
+    const sync = () => {
+      if (!mq.matches) setActiveIndex(0)
+    }
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   return (
     <section className="bg-paper py-[120px]">
@@ -38,9 +53,9 @@ export default function ProcessGridBlock({block}: ProcessGridProps) {
                 <div
                   key={step._key}
                   onMouseEnter={() => {
-                    // Only change the highlight on hover-capable (desktop)
-                    // devices; on touch the first step stays highlighted.
-                    if (window.matchMedia('(hover: hover)').matches) setActiveIndex(i)
+                    // Only change the highlight on hover-capable desktop
+                    // screens; otherwise the first step stays highlighted.
+                    if (window.matchMedia(DESKTOP_HOVER).matches) setActiveIndex(i)
                   }}
                   className={`relative p-8 transition-colors duration-300 ease-out cursor-default ${
                     (i + 1) % 3 !== 0 ? 'md:border-r border-hair' : ''
