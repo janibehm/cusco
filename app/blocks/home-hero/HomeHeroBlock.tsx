@@ -119,7 +119,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
       <BlockContainer className="flex flex-1 flex-col">
         <div className="flex flex-1 flex-col justify-center pt-10 pb-10 lg:justify-end lg:pb-[60px]">
           <HeroShapes />
-          <h1 className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em]">
+          <h1 className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em] lg:max-w-[50vw]">
             {block.heading}
             {block.headingEmphasis && (
               <>
