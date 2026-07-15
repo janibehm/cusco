@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useRef, useState, type RefObject} from 'react'
 
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
@@ -9,47 +9,129 @@ type HomeHeroProps = {
   block: ExtractPageBuilderType<'homeHero'>
 }
 
-function HeroShapes() {
-  const [ready, setReady] = useState(false)
+const SHAPE_SIZE = 88
+const SHAPE_GAP = 20
+
+function HeroShapes({headingRef}: {headingRef: RefObject<HTMLHeadingElement | null>}) {
+  const stripRef = useRef<HTMLDivElement>(null)
+  const sphereRef = useRef<HTMLDivElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => setReady(true), 80)
-    return () => window.clearTimeout(timeoutId)
-  }, [])
+    const strip = stripRef.current
+    const sphere = sphereRef.current
+    const box = boxRef.current
+    const heading = headingRef.current
+    if (!strip || !sphere || !box) return
 
-  const size = 88
+    const showShapes = () => {
+      sphere.style.opacity = '1'
+      box.style.opacity = '1'
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      showShapes()
+      return
+    }
+
+    const stripTop = strip.getBoundingClientRect().top
+    const headingTop = heading ? heading.getBoundingClientRect().top : stripTop - 120
+    // translateY at which a shape's bottom edge touches the top of the heading
+    const collisionY = headingTop - stripTop - SHAPE_SIZE
+    // start fully above the viewport
+    const startY = -(stripTop + SHAPE_SIZE + 60)
+
+    const duration = 1700
+    const boxDelay = 160
+    const accelerate = 'cubic-bezier(0.5, 0, 1, 0.6)'
+    const decelerate = 'cubic-bezier(0, 0.4, 0.4, 1)'
+
+    const sphereFrames: Keyframe[] = [
+      {transform: `translateY(${startY}px)`, easing: accelerate, offset: 0},
+      {transform: `translateY(${collisionY + 6}px) scale(1)`, easing: 'linear', offset: 0.34},
+      {transform: `translateY(${collisionY}px) scale(1.14, 0.8)`, easing: decelerate, offset: 0.37},
+      {transform: `translateY(${collisionY - 52}px) scale(0.97, 1.04)`, easing: accelerate, offset: 0.5},
+      {transform: 'translateY(-4px) scale(1)', easing: 'linear', offset: 0.64},
+      {transform: 'translateY(0) scale(1.12, 0.82)', easing: decelerate, offset: 0.67},
+      {transform: 'translateY(-26px) scale(1)', easing: accelerate, offset: 0.79},
+      {transform: 'translateY(0) scale(1.05, 0.94)', easing: decelerate, offset: 0.87},
+      {transform: 'translateY(-9px) scale(1)', easing: accelerate, offset: 0.93},
+      {transform: 'translateY(0) scale(1)', offset: 1},
+    ]
+
+    const boxFrames: Keyframe[] = [
+      {transform: `translateY(${startY}px) rotate(-160deg)`, easing: accelerate, offset: 0},
+      {transform: `translateY(${collisionY + 6}px) scale(1) rotate(-6deg)`, easing: 'linear', offset: 0.34},
+      {transform: `translateY(${collisionY}px) scale(1.14, 0.8) rotate(0deg)`, easing: decelerate, offset: 0.37},
+      {transform: `translateY(${collisionY - 46}px) scale(0.97, 1.04) rotate(32deg)`, easing: accelerate, offset: 0.5},
+      {transform: 'translateY(-4px) scale(1) rotate(84deg)', easing: 'linear', offset: 0.64},
+      {transform: 'translateY(0) scale(1.12, 0.82) rotate(90deg)', easing: decelerate, offset: 0.67},
+      {transform: 'translateY(-24px) scale(1) rotate(90deg)', easing: accelerate, offset: 0.79},
+      {transform: 'translateY(0) scale(1.05, 0.94) rotate(90deg)', easing: decelerate, offset: 0.87},
+      {transform: 'translateY(-8px) scale(1) rotate(90deg)', easing: accelerate, offset: 0.93},
+      {transform: 'translateY(0) scale(1) rotate(90deg)', offset: 1},
+    ]
+
+    showShapes()
+    const animations = [
+      sphere.animate(sphereFrames, {duration, fill: 'backwards'}),
+      box.animate(boxFrames, {duration, delay: boxDelay, fill: 'backwards'}),
+    ]
+
+    if (heading) {
+      const impactTime = duration * 0.37
+      animations.push(
+        heading.animate(
+          [
+            {transform: 'translateY(0)'},
+            {transform: 'translateY(6px)', offset: 0.35},
+            {transform: 'translateY(0)'},
+          ],
+          {duration: 150, delay: impactTime, easing: 'ease-out'},
+        ),
+        heading.animate(
+          [
+            {transform: 'translateY(0)'},
+            {transform: 'translateY(7px)', offset: 0.3},
+            {transform: 'translateY(-2px)', offset: 0.7},
+            {transform: 'translateY(0)'},
+          ],
+          {duration: 240, delay: impactTime + boxDelay, easing: 'ease-out'},
+        ),
+      )
+    }
+
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [headingRef])
 
   return (
-    <div aria-hidden="true" style={{marginBottom: 32}}>
-      <div style={{display: 'flex', alignItems: 'flex-end', gap: 20, height: size, overflow: 'visible'}}>
-        <div
-          style={{
-            width: size,
-            height: size,
-            borderRadius: '50%',
-            background: '#002FA7',
-            flexShrink: 0,
-            transform: ready ? 'translateY(0)' : 'translateY(-180px)',
-            opacity: ready ? 1 : 0,
-            transition: ready
-              ? 'transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease'
-              : 'none',
-          }}
-        />
-        <div
-          style={{
-            width: size,
-            height: size,
-            flexShrink: 0,
-            background: '#000',
-            transform: ready ? 'translateX(0) rotate(0deg)' : 'translateX(320px) rotate(270deg)',
-            opacity: ready ? 1 : 0,
-            transition: ready
-              ? 'transform 750ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 120ms, opacity 200ms ease 120ms'
-              : 'none',
-          }}
-        />
-      </div>
+    <div aria-hidden="true" ref={stripRef} className="relative mt-8" style={{height: SHAPE_SIZE}}>
+      <div
+        ref={sphereRef}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: SHAPE_SIZE,
+          height: SHAPE_SIZE,
+          borderRadius: '50%',
+          background: '#002FA7',
+          opacity: 0,
+          transformOrigin: '50% 100%',
+        }}
+      />
+      <div
+        ref={boxRef}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: SHAPE_SIZE + SHAPE_GAP,
+          width: SHAPE_SIZE,
+          height: SHAPE_SIZE,
+          background: '#000',
+          opacity: 0,
+        }}
+      />
     </div>
   )
 }
@@ -64,6 +146,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
 
   const lowResRef = useRef<HTMLVideoElement>(null)
   const highResRef = useRef<HTMLVideoElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
   const [highResReady, setHighResReady] = useState(false)
 
   // When the high-res video can play through, align its position with the
@@ -118,8 +201,10 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
       )}
       <BlockContainer className="flex flex-1 flex-col">
         <div className="flex flex-1 flex-col justify-center pt-10 pb-10 lg:justify-end lg:pb-[60px]">
-          <HeroShapes />
-          <h1 className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em] lg:max-w-[50vw]">
+          <h1
+            ref={headingRef}
+            className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em] lg:max-w-[50vw]"
+          >
             {block.heading}
             {block.headingEmphasis && (
               <>
@@ -128,6 +213,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
               </>
             )}
           </h1>
+          <HeroShapes headingRef={headingRef} />
         </div>
       </BlockContainer>
     </section>
