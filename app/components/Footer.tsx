@@ -18,13 +18,13 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-white">
       <div className="section-container">
-        <div className="flex flex-col items-start gap-10 py-14 md:flex-row md:items-end md:justify-between md:py-16">
+        <div className="flex flex-col items-center gap-4 py-14 md:flex-row md:items-end md:justify-between md:py-16">
           <div className="font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
             Cusco<span className="text-klein">·</span>
           </div>
           <Link
             href={pagePath('contact', locale)}
-            className="group inline-flex shrink-0 items-center gap-3.5 px-[38px] py-[22px] border-[1.5px] border-white rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein hover:border-klein"
+            className="group inline-flex shrink-0 items-center gap-1.5 font-medium text-[13px] tracking-[-0.01em] text-white transition-colors hover:text-klein md:gap-3.5 md:rounded-full md:border-[1.5px] md:border-white md:px-[38px] md:py-[22px] md:text-[17px] md:hover:bg-klein md:hover:border-klein md:hover:text-white"
           >
             hello@omasivu.fi
             <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">

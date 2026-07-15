@@ -37,7 +37,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
               className="block h-full"
             >
               <div
-                className={`cursor-pointer p-8 md:px-8 md:py-10 flex flex-col h-full ${
+                className={`cursor-pointer px-0 py-8 md:px-8 md:py-10 flex flex-col h-full ${
                   i < (block.services?.length ?? 0) - 1 ? 'border-b md:border-b-0 md:border-r border-hair' : ''
                 }`}
               >
@@ -45,7 +45,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
                   {service.number}
                 </div>
                 {service.image?.asset ? (
-                  <div className="relative w-full h-[200px] mb-6">
+                  <div className="relative w-full h-[200px] mb-6 overflow-hidden rounded-2xl">
                     <SanityImage
                       id={service.image.asset._ref}
                       alt={service.image.alt || service.title || ''}
@@ -55,7 +55,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
                   </div>
                 ) : (
                   <div
-                    className="w-full h-[200px] bg-paper border border-hair flex items-center justify-center text-muted font-mono text-[11px] tracking-[0.12em] uppercase mb-6"
+                    className="w-full h-[200px] bg-paper border border-hair rounded-2xl flex items-center justify-center text-muted font-mono text-[11px] tracking-[0.12em] uppercase mb-6"
                     style={{
                       backgroundImage:
                         'repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 14px)',
