@@ -26,6 +26,14 @@ export const serviceDetail = defineType({
             defineField({name: 'title', type: 'string', title: 'Title'}),
             defineField({name: 'subtitle', type: 'string', title: 'Subtitle'}),
             defineField({name: 'heading', type: 'string', title: 'Heading'}),
+            defineField({
+              name: 'image',
+              type: 'image',
+              title: 'Image',
+              description: 'Näytetään palvelun tekstin yläpuolella.',
+              options: {hotspot: true},
+              fields: [defineField({name: 'alt', type: 'string', title: 'Alt text'})],
+            }),
             defineField({name: 'description', type: 'text', title: 'Description', rows: 4}),
             defineField({
               name: 'items',

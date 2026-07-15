@@ -62,6 +62,15 @@ export type MembersObjectImage = {
   _type: "image";
 };
 
+export type Image1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "services.object.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
 export type Icon = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "icon.media" in schema
@@ -180,6 +189,7 @@ export type ServiceDetail = {
     title?: string;
     subtitle?: string;
     heading?: string;
+    image?: Image1;
     description?: string;
     items?: Array<{
       label?: string;
@@ -1051,6 +1061,7 @@ export type AllSanitySchemaTypes =
   | ObjectImage
   | ServicesObjectImage
   | MembersObjectImage
+  | Image1
   | Icon
   | ContactSection
   | LocationMap
@@ -1797,6 +1808,7 @@ export type GetPageQueryResult = {
           title?: string;
           subtitle?: string;
           heading?: string;
+          image?: Image1;
           description?: string;
           items?: Array<{
             label?: string;

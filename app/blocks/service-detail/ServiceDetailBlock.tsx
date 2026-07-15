@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
+import SanityImage from '@/app/components/SanityImage'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ServiceDetailProps = {
@@ -115,6 +116,16 @@ function ServiceCard({service}: {service: ServiceItem}) {
 
   return (
     <div>
+      {service.image?.asset && (
+        <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-paper">
+          <SanityImage
+            id={service.image.asset._ref}
+            alt={service.image.alt || service.title || ''}
+            mode="cover"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+      )}
       {service.subtitle && (
         <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein mb-4">
           {service.subtitle}
