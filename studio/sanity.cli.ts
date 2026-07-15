@@ -16,6 +16,7 @@ export default defineCliConfig({
   },
   studioHost: process.env.SANITY_STUDIO_STUDIO_HOST || '',
   deployment: {
+    appId: 'hnrowhtrgbbds506fqkmito7',
     autoUpdates: false,
   },
   typegen: {
