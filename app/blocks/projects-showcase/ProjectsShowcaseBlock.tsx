@@ -84,7 +84,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
       {/* INTRO — the two poles */}
       <section className="animate-bandRise bg-klein text-white py-[clamp(64px,9vh,120px)] selection:bg-white selection:text-klein">
         <BlockContainer>
-          <p className="mb-[clamp(48px,7vh,72px)] max-w-[900px] text-[clamp(20px,2vw,30px)] font-normal leading-[1.35] tracking-[-0.02em]">
+          <p className="mb-[clamp(48px,7vh,72px)] max-w-[900px] text-[clamp(24px,2vw,30px)] font-medium leading-[1.35] tracking-[-0.02em] md:font-normal">
             {block.introConclusion}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(32px,4vw,64px)] border-t border-white/[0.18] pt-[clamp(32px,4vh,48px)]">

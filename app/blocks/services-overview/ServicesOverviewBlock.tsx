@@ -45,7 +45,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
                   {service.number}
                 </div>
                 {service.image?.asset ? (
-                  <div className="relative w-full h-[200px] mb-6 overflow-hidden rounded-2xl">
+                  <div className="relative w-full h-[200px] mb-6 overflow-hidden rounded-2xl md:rounded-none">
                     <SanityImage
                       id={service.image.asset._ref}
                       alt={service.image.alt || service.title || ''}
@@ -55,7 +55,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
                   </div>
                 ) : (
                   <div
-                    className="w-full h-[200px] bg-paper border border-hair rounded-2xl flex items-center justify-center text-muted font-mono text-[11px] tracking-[0.12em] uppercase mb-6"
+                    className="w-full h-[200px] bg-paper border border-hair rounded-2xl md:rounded-none flex items-center justify-center text-muted font-mono text-[11px] tracking-[0.12em] uppercase mb-6"
                     style={{
                       backgroundImage:
                         'repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 14px)',

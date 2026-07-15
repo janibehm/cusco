@@ -1,5 +1,6 @@
 import {useLocale, useTranslations} from 'next-intl'
 
+import HelsinkiClock from '@/app/components/HelsinkiClock'
 import {Link} from '@/i18n/navigation'
 import {pagePath} from '@/i18n/pages'
 import type {Locale} from '@/i18n/routing'
@@ -56,7 +57,9 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3 py-6 font-mono text-[11px] tracking-[0.06em] uppercase text-white/40 md:flex-row md:items-center md:justify-between">
           <span>© {year} Cusco</span>
-          <span>HELSINKI 60.17°N · 24.94°E</span>
+          <span>
+            HELSINKI <HelsinkiClock />
+          </span>
         </div>
       </div>
     </footer>
