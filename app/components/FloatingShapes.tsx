@@ -5,14 +5,25 @@ import {useEffect, useRef} from 'react'
 /**
  * Animated floating circles/squares drawn on a canvas, sized to a parent
  * container. Shared by the page/contact/about hero blocks. Pass the hero
- * section ref as `containerRef`.
+ * section ref as `containerRef`. Pass refs to text elements as `avoidRefs`
+ * to keep shapes out of their bounding boxes; without them a default set of
+ * zones matching the left-aligned hero layout is used.
  */
 export default function FloatingShapes({
   containerRef,
+  avoidRefs,
 }: {
   containerRef: React.RefObject<HTMLDivElement | null>
+  avoidRefs?: React.RefObject<HTMLElement | null>[]
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+
+  // Kept in a ref so a new `avoidRefs` array identity per render doesn't
+  // tear down and restart the animation effect.
+  const avoidRefsRef = useRef(avoidRefs)
+  useEffect(() => {
+    avoidRefsRef.current = avoidRefs
+  })
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -46,20 +57,64 @@ export default function FloatingShapes({
       const black = '#000000'
       const maxSpeed = reducedMotion ? 0 : 0.55
 
+      const getZones = () => {
+        const avoidElements = (avoidRefsRef.current ?? [])
+          .map((ref) => ref.current)
+          .filter((element): element is HTMLElement => Boolean(element))
+
+        if (avoidElements.length > 0) {
+          // Measured every frame so the zones track font loading, resizes
+          // and any layout shifts without extra observers.
+          const containerRect = container.getBoundingClientRect()
+          const padding = 14
+
+          return avoidElements.map((element) => {
+            const rect = element.getBoundingClientRect()
+
+            return {
+              x: rect.left - containerRect.left - padding,
+              y: rect.top - containerRect.top - padding,
+              w: rect.width + padding * 2,
+              h: rect.height + padding * 2,
+            }
+          })
+        }
+
+        return [
+          {x: width * 0.03, y: height * 0.08, w: width * 0.58, h: height * 0.84},
+          {x: width * 0.63, y: height * 0.62, w: width * 0.34, h: height * 0.32},
+        ]
+      }
+
+      const spawnZones = getZones()
+      const spawnPoint = () => {
+        for (let attempt = 0; attempt < 24; attempt += 1) {
+          const x = Math.random() * width
+          const y = Math.random() * height
+          const blocked = spawnZones.some(
+            (zone) =>
+              x > zone.x - size &&
+              x < zone.x + zone.w + size &&
+              y > zone.y - size &&
+              y < zone.y + zone.h + size,
+          )
+
+          if (!blocked) {
+            return {x, y}
+          }
+        }
+
+        return {x: Math.random() * width, y: Math.random() * height}
+      }
+
       const shapes = Array.from({length: count}, (_, index) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
+        ...spawnPoint(),
         vx: (Math.random() - 0.5) * maxSpeed,
         vy: (Math.random() - 0.5) * maxSpeed,
         type: index % 2 === 0 ? 'circle' : 'square',
         color: index % 2 === 0 ? klein : black,
         alpha: 1,
       }))
-
-      const getZones = () => [
-        {x: width * 0.03, y: height * 0.08, w: width * 0.58, h: height * 0.84},
-        {x: width * 0.63, y: height * 0.62, w: width * 0.34, h: height * 0.32},
-      ]
 
       const draw = () => {
         context.clearRect(0, 0, width, height)

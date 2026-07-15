@@ -12,13 +12,15 @@ type AboutHeroProps = {
 
 export default function AboutHeroBlock({block}: AboutHeroProps) {
   const heroRef = useRef<HTMLDivElement | null>(null)
+  const headingRef = useRef<HTMLHeadingElement | null>(null)
+  const bodyRef = useRef<HTMLParagraphElement | null>(null)
   const hasVideo = Boolean(block.video?.asset?.url)
   const shouldAnimate = block.enableAnimation !== false && !hasVideo
 
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden border-b border-ink pt-24 md:pt-[140px] pb-10 md:pb-[60px]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-[140px] pb-10 md:pb-[60px]"
     >
       {hasVideo && (
         <>
@@ -33,7 +35,7 @@ export default function AboutHeroBlock({block}: AboutHeroProps) {
           <div className="absolute inset-0 -z-10 bg-white/55" />
         </>
       )}
-      {shouldAnimate && <FloatingShapes containerRef={heroRef} />}
+      {shouldAnimate && <FloatingShapes containerRef={heroRef} avoidRefs={[headingRef, bodyRef]} />}
 
       <BlockContainer className="flex flex-1 flex-col justify-center">
         {block.eyebrow && (
@@ -45,7 +47,10 @@ export default function AboutHeroBlock({block}: AboutHeroProps) {
           {/* max-width in `ch` (not text-balance) makes the title wrap at the
               same character count at every size, so it folds identically on
               mobile and desktop. */}
-          <h1 className="mx-auto max-w-[14ch] font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em]">
+          <h1
+            ref={headingRef}
+            className="mx-auto max-w-[14ch] font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em]"
+          >
             {block.heading}
             {block.headingEmphasis && (
               <>
@@ -55,7 +60,10 @@ export default function AboutHeroBlock({block}: AboutHeroProps) {
             )}
           </h1>
           {block.body && (
-            <p className="mt-8 max-w-[460px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em]">
+            <p
+              ref={bodyRef}
+              className="mt-8 max-w-[460px] text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em]"
+            >
               {block.body}
             </p>
           )}
