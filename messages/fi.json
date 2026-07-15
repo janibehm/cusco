@@ -56,5 +56,25 @@
   },
   "LanguageSwitcher": {
     "label": "Vaihda kieli"
+  },
+  "ContactForm": {
+    "name": "Nimi",
+    "namePlaceholder": "Maija Mäkinen",
+    "email": "Sähköposti",
+    "emailPlaceholder": "maija@yritys.fi",
+    "company": "Yritys",
+    "companyOptional": "(valinnainen)",
+    "companyPlaceholder": "Yritys Oy",
+    "services": "PALVELUT (valitse useita)",
+    "budget": "BUDJETTI",
+    "message": "VIESTI",
+    "messagePlaceholder": "Mistä on kyse? Linkkejä, ajatuksia, aikataulua…",
+    "note": "VASTAAMME <24H · GDPR",
+    "send": "Lähetä viesti",
+    "submitting": "Lähetetään…",
+    "successTitle": "Kiitos!",
+    "successBody": "Viestisi on lähetetty. Vastaamme mahdollisimman pian.",
+    "error": "Lähetys epäonnistui — yritä uudelleen.",
+    "close": "Sulje"
   }
 }

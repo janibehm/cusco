@@ -56,5 +56,25 @@
   },
   "LanguageSwitcher": {
     "label": "Change language"
+  },
+  "ContactForm": {
+    "name": "Name",
+    "namePlaceholder": "Jane Doe",
+    "email": "Email",
+    "emailPlaceholder": "jane@company.com",
+    "company": "Company",
+    "companyOptional": "(optional)",
+    "companyPlaceholder": "Company Ltd",
+    "services": "SERVICES (select multiple)",
+    "budget": "BUDGET",
+    "message": "MESSAGE",
+    "messagePlaceholder": "What's it about? Links, thoughts, timeline…",
+    "note": "WE REPLY <24H · GDPR",
+    "send": "Send message",
+    "submitting": "Sending…",
+    "successTitle": "Thank you!",
+    "successBody": "Your message has been sent. We'll reply as soon as possible.",
+    "error": "Something went wrong — please try again.",
+    "close": "Close"
   }
 }

@@ -1,6 +1,7 @@
 'use client'
 
-import {useState, type FormEvent} from 'react'
+import {useEffect, useState, type FormEvent} from 'react'
+import {useTranslations} from 'next-intl'
 
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
@@ -14,7 +15,20 @@ type ContactSectionProps = {
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 export default function ContactSectionBlock({block}: ContactSectionProps) {
+  const t = useTranslations('ContactForm')
   const [status, setStatus] = useState<FormStatus>('idle')
+
+  const closeModal = () => setStatus('idle')
+
+  // Close the success modal with the Escape key.
+  useEffect(() => {
+    if (status !== 'success') return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setStatus('idle')
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [status])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -116,44 +130,44 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
             <form action={FORMSPREE_ENDPOINT} method="POST" onSubmit={handleSubmit}>
               <label className="block py-5 border-b border-hair">
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-2">
-                  Nimi
+                  {t('name')}
                 </div>
                 <input
                   type="text"
                   name="name"
                   required
                   className="w-full border-0 outline-none text-[22px] font-medium tracking-[-0.02em] bg-transparent text-ink placeholder:text-hair"
-                  placeholder="Maija Mäkinen"
+                  placeholder={t('namePlaceholder')}
                 />
               </label>
               <label className="block py-5 border-b border-hair">
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-2">
-                  Sähköposti
+                  {t('email')}
                 </div>
                 <input
                   type="email"
                   name="email"
                   required
                   className="w-full border-0 outline-none text-[22px] font-medium tracking-[-0.02em] bg-transparent text-ink placeholder:text-hair"
-                  placeholder="maija@yritys.fi"
+                  placeholder={t('emailPlaceholder')}
                 />
               </label>
               <label className="block py-5 border-b border-hair">
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-2">
-                  Yritys <span className="normal-case opacity-60">(optional)</span>
+                  {t('company')} <span className="normal-case opacity-60">{t('companyOptional')}</span>
                 </div>
                 <input
                   type="text"
                   name="company"
                   className="w-full border-0 outline-none text-[22px] font-medium tracking-[-0.02em] bg-transparent text-ink placeholder:text-hair"
-                  placeholder="Yritys Oy"
+                  placeholder={t('companyPlaceholder')}
                 />
               </label>
 
               {block.serviceOptions && block.serviceOptions.length > 0 && (
                 <div className="py-5 border-b border-hair">
                   <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-3.5">
-                    PALVELUT (valitse useita)
+                    {t('services')}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {block.serviceOptions.map((option) => (
@@ -171,7 +185,7 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
               {block.budgetOptions && block.budgetOptions.length > 0 && (
                 <div className="py-5 border-b border-hair">
                   <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-3.5">
-                    BUDJETTI
+                    {t('budget')}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {block.budgetOptions.map((option) => (
@@ -188,43 +202,72 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
 
               <div className="py-5 border-b border-hair">
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-3.5">
-                  VIESTI
+                  {t('message')}
                 </div>
                 <textarea
                   name="message"
                   rows={5}
                   className="w-full border-0 outline-none resize-y text-lg leading-[1.5] text-ink bg-transparent placeholder:text-hair"
-                  placeholder="Mistä on kyse? Linkkejä, ajatuksia, aikataulua…"
+                  placeholder={t('messagePlaceholder')}
                 />
               </div>
               <div className="flex justify-between items-center pt-7">
                 <div
                   className={`font-mono text-[11.5px] uppercase tracking-[0.04em] ${
-                    status === 'success'
-                      ? 'text-klein'
-                      : status === 'error'
-                        ? 'text-[#E5685B]'
-                        : 'text-muted'
+                    status === 'error' ? 'text-[#E5685B]' : 'text-muted'
                   }`}
                   aria-live="polite"
                 >
-                  {status === 'success'
-                    ? 'Kiitos! Viesti lähetetty.'
-                    : status === 'error'
-                      ? 'Lähetys epäonnistui — yritä uudelleen.'
-                      : 'VASTAAMME <24H · GDPR'}
+                  {status === 'error' ? t('error') : t('note')}
                 </div>
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
                   className="inline-flex items-center gap-3.5 px-[38px] py-[22px] bg-klein border-[1.5px] border-klein rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {status === 'submitting' ? 'Lähetetään…' : 'Lähetä viesti'} <span>→</span>
+                  {status === 'submitting' ? t('submitting') : t('send')} <span>→</span>
                 </button>
               </div>
             </form>
           </div>
         </div>
+
+        {status === 'success' && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center p-5"
+            role="dialog"
+            aria-modal="true"
+            onClick={closeModal}
+          >
+            <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" aria-hidden="true" />
+            <div
+              className="relative w-full max-w-[420px] rounded-2xl bg-white p-8 text-ink shadow-2xl md:p-10"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={closeModal}
+                aria-label={t('close')}
+                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-paper hover:text-ink"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </button>
+              <div className="text-[clamp(26px,3vw,36px)] font-semibold leading-[1.05] tracking-[-0.025em]">
+                {t('successTitle')}
+              </div>
+              <p className="mt-3 text-[16px] leading-[1.5] text-muted">{t('successBody')}</p>
+              <button
+                type="button"
+                onClick={closeModal}
+                className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-klein px-7 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-klein/90"
+              >
+                {t('close')}
+              </button>
+            </div>
+          </div>
+        )}
       </BlockContainer>
     </section>
   )
