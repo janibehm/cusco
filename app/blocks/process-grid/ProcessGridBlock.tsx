@@ -37,7 +37,11 @@ export default function ProcessGridBlock({block}: ProcessGridProps) {
               return (
                 <div
                   key={step._key}
-                  onMouseEnter={() => setActiveIndex(i)}
+                  onMouseEnter={() => {
+                    // Only change the highlight on hover-capable (desktop)
+                    // devices; on touch the first step stays highlighted.
+                    if (window.matchMedia('(hover: hover)').matches) setActiveIndex(i)
+                  }}
                   className={`relative p-8 transition-colors duration-300 ease-out cursor-default ${
                     (i + 1) % 3 !== 0 ? 'md:border-r border-hair' : ''
                   } ${i < (block.steps?.length ?? 0) - 3 ? 'border-b border-hair' : ''} ${
