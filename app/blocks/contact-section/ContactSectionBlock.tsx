@@ -1,13 +1,42 @@
 'use client'
 
+import {useState, type FormEvent} from 'react'
+
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xreoqkpq'
 
 type ContactSectionProps = {
   block: ExtractPageBuilderType<'contactSection'>
 }
 
+type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
+
 export default function ContactSectionBlock({block}: ContactSectionProps) {
+  const [status, setStatus] = useState<FormStatus>('idle')
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    setStatus('submitting')
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {Accept: 'application/json'},
+      })
+      if (response.ok) {
+        setStatus('success')
+        form.reset()
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
+  }
+
   return (
     <section className="pb-[120px]">
       <BlockContainer>
@@ -84,7 +113,7 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
                 BRIEF
               </div>
             )}
-            <form action="/api/contact" method="POST">
+            <form action={FORMSPREE_ENDPOINT} method="POST" onSubmit={handleSubmit}>
               <label className="block py-5 border-b border-hair">
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-2">
                   Nimi
@@ -169,14 +198,28 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
                 />
               </div>
               <div className="flex justify-between items-center pt-7">
-                <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-                  VASTAAMME &lt;24H · GDPR
+                <div
+                  className={`font-mono text-[11.5px] uppercase tracking-[0.04em] ${
+                    status === 'success'
+                      ? 'text-klein'
+                      : status === 'error'
+                        ? 'text-[#E5685B]'
+                        : 'text-muted'
+                  }`}
+                  aria-live="polite"
+                >
+                  {status === 'success'
+                    ? 'Kiitos! Viesti lähetetty.'
+                    : status === 'error'
+                      ? 'Lähetys epäonnistui — yritä uudelleen.'
+                      : 'VASTAAMME <24H · GDPR'}
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-3.5 px-[38px] py-[22px] bg-klein border-[1.5px] border-klein rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein/90"
+                  disabled={status === 'submitting'}
+                  className="inline-flex items-center gap-3.5 px-[38px] py-[22px] bg-klein border-[1.5px] border-klein rounded-full font-medium text-[17px] tracking-[-0.01em] text-white transition-colors hover:bg-klein/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Lähetä viesti <span>→</span>
+                  {status === 'submitting' ? 'Lähetetään…' : 'Lähetä viesti'} <span>→</span>
                 </button>
               </div>
             </form>
