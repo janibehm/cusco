@@ -211,9 +211,12 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
               ref={headingRef}
               className="font-semibold text-[clamp(56px,9vw,148px)] leading-[0.92] tracking-[-0.045em] lg:max-w-[50vw]"
             >
-              <span className="font-display font-bold tracking-[-0.04em]">
+              <span className="font-bold tracking-[-0.05em]">
                 {block.heading}
-                <span className="text-klein">.</span>
+                <span
+                  className="ml-[0.06em] inline-block h-[0.16em] w-[0.16em] bg-klein"
+                  aria-hidden="true"
+                />
               </span>
               {block.headingEmphasis && (
                 <>

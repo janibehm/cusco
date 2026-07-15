@@ -2,7 +2,7 @@ import '../globals.css'
 
 import {SpeedInsights} from '@vercel/speed-insights/next'
 import type {Metadata} from 'next'
-import {Geist, Geist_Mono, Space_Grotesk} from 'next/font/google'
+import {Geist, Geist_Mono} from 'next/font/google'
 import {draftMode} from 'next/headers'
 import {notFound} from 'next/navigation'
 import {toPlainText} from 'next-sanity'
@@ -72,14 +72,6 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
   display: 'swap',
 })
-
-// Display face for the Cusco wordmark only (nav, hero, footer).
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
-  subsets: ['latin'],
-  display: 'swap',
-})
-
 export default async function RootLayout({
   children,
   params,
@@ -100,7 +92,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="bg-white text-ink font-sans antialiased">
         <NextIntlClientProvider>
