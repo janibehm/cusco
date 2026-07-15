@@ -2,7 +2,7 @@ import '../globals.css'
 
 import {SpeedInsights} from '@vercel/speed-insights/next'
 import type {Metadata} from 'next'
-import {Geist, Geist_Mono} from 'next/font/google'
+import {Geist, Geist_Mono, Space_Grotesk} from 'next/font/google'
 import {draftMode} from 'next/headers'
 import {notFound} from 'next/navigation'
 import {toPlainText} from 'next-sanity'
@@ -73,6 +73,13 @@ const geistMono = Geist_Mono({
   display: 'swap',
 })
 
+// Display face for the Cusco wordmark only (nav, hero, footer).
+const spaceGrotesk = Space_Grotesk({
+  variable: '--font-space-grotesk',
+  subsets: ['latin'],
+  display: 'swap',
+})
+
 export default async function RootLayout({
   children,
   params,
@@ -90,7 +97,11 @@ export default async function RootLayout({
   const {isEnabled: isDraftMode} = await draftMode()
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
+    >
       <body className="bg-white text-ink font-sans antialiased">
         <NextIntlClientProvider>
           {/* The <Toaster> component is responsible for rendering toast notifications used in /app/client-utils.ts and /app/components/DraftModeToast.tsx */}

@@ -20,8 +20,8 @@ export default function Footer() {
     <footer className="bg-ink text-white">
       <div className="section-container">
         <div className="flex flex-col items-center gap-4 py-14 md:flex-row md:items-end md:justify-between md:py-16">
-          <div className="font-semibold text-[clamp(56px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-            Cusco
+          <div className="font-display font-bold text-[clamp(56px,5.5vw,88px)] leading-[0.96] tracking-[-0.04em]">
+            Cusco<span className="text-klein">.</span>
           </div>
           <Link
             href={pagePath('contact', locale)}
