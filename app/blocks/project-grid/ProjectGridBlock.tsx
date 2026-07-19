@@ -78,7 +78,35 @@ function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolea
             {tagline}
           </p>
         )}
-        <div className="mt-8 border-t border-hair pt-5">
+        {url && (
+          <div className="mt-8 border-t border-hair pt-5">
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/visit inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
+            >
+              Vieraile sivustolla
+              <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
+                ↗
+              </span>
+            </a>
+          </div>
+        )}
+      </div>
+
+      <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
+        <ResolvedLink link={project.link ?? undefined} className="block">
+          <SitePreview
+            url={url}
+            host={host}
+            videoUrl={previewVideoUrl}
+            imageId={project.image?.asset?._ref}
+            imageAlt={project.image?.alt ?? undefined}
+            name={project.name ?? undefined}
+          />
+        </ResolvedLink>
+        <div className="mt-4">
           <ResolvedLink
             link={project.link ?? undefined}
             className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
@@ -86,30 +114,6 @@ function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolea
             Lue case study →
           </ResolvedLink>
         </div>
-      </div>
-
-      <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
-        <SitePreview
-          url={url}
-          host={host}
-          videoUrl={previewVideoUrl}
-          imageId={project.image?.asset?._ref}
-          imageAlt={project.image?.alt ?? undefined}
-          name={project.name ?? undefined}
-        />
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/visit mt-4 inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
-          >
-            Vieraile sivustolla
-            <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
-              ↗
-            </span>
-          </a>
-        )}
       </div>
     </div>
   )

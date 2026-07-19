@@ -203,38 +203,52 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
           </p>
         )}
         {lead && <p className="mb-8 max-w-[440px] text-[15px] leading-[1.55] text-muted">{lead}</p>}
-        {caseHref && (
-          <Link
-            href={caseHref}
-            className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
-          >
-            {t('readCaseStudy')} →
-          </Link>
-        )}
-      </div>
-
-      <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
-        <SitePreview
-          url={url}
-          host={host}
-          videoUrl={previewVideoUrl}
-          imageId={project.coverImage?.asset?._ref}
-          imageAlt={project.coverImage?.alt ?? undefined}
-          name={project.title ?? undefined}
-          frame={false}
-        />
         {url && (
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/visit mt-4 inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
+            className="group/visit inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
           >
             {t('visitSite')}
             <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
               ↗
             </span>
           </a>
+        )}
+      </div>
+
+      <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
+        {caseHref ? (
+          <Link href={caseHref} className="block" aria-label={`${t('readCaseStudy')}: ${project.title ?? ''}`}>
+            <SitePreview
+              url={url}
+              host={host}
+              videoUrl={previewVideoUrl}
+              imageId={project.coverImage?.asset?._ref}
+              imageAlt={project.coverImage?.alt ?? undefined}
+              name={project.title ?? undefined}
+              frame={false}
+            />
+          </Link>
+        ) : (
+          <SitePreview
+            url={url}
+            host={host}
+            videoUrl={previewVideoUrl}
+            imageId={project.coverImage?.asset?._ref}
+            imageAlt={project.coverImage?.alt ?? undefined}
+            name={project.title ?? undefined}
+            frame={false}
+          />
+        )}
+        {caseHref && (
+          <Link
+            href={caseHref}
+            className="mt-4 inline-block font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
+          >
+            {t('readCaseStudy')} →
+          </Link>
         )}
       </div>
     </div>
