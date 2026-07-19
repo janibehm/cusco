@@ -28,7 +28,7 @@ export default function Footer() {
             href={pagePath('contact', locale)}
             className="group inline-flex shrink-0 items-center gap-1.5 font-medium text-[13px] tracking-[-0.01em] text-white transition-colors hover:text-klein md:gap-3.5 md:rounded-full md:border-[1.5px] md:border-white md:px-[38px] md:py-[22px] md:text-[17px] md:hover:bg-klein md:hover:border-klein md:hover:text-white"
           >
-            hello@omasivu.fi
+            studio@cusco.fi
             <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
               →
             </span>
