@@ -35,9 +35,9 @@ export default function Header() {
             <span className="w-[18px] h-[18px] rounded-full bg-klein inline-block" />
             <span className="w-[18px] h-[18px] bg-ink inline-block" />
           </span>
-          <span className="font-bold text-base leading-none tracking-[-0.04em] text-ink">
+          <span className="font-semibold text-base leading-none tracking-[-0.02em] text-ink">
             Cusco
-            <span className="ml-[0.1em] inline-block h-[0.16em] w-[0.16em] bg-klein" aria-hidden="true" />
+            <span className="ml-[0.1em] inline-block h-[0.16em] w-[0.16em] rounded-full bg-klein" aria-hidden="true" />
           </span>
           {/* <span className="hidden sm:inline font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted ml-1.5">
             HEL · EST. 2024
