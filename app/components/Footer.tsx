@@ -50,7 +50,7 @@ export default function Footer() {
             ))}
           </nav>
           <div className="text-[14px] text-white/50">
-            Punavuori, Helsinki · Mon–Fri 9–17 · +358 40 000 0000
+            Pengerkatu 19, 00500 Helsinki · Mon–Fri 9–17 · +358 440 277 202
           </div>
         </div>
 
