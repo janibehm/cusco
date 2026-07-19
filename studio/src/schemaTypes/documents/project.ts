@@ -118,6 +118,12 @@ export const project = defineType({
       type: 'blockContent',
     }),
     defineField({
+      name: 'language',
+      type: 'string',
+      readOnly: true,
+      hidden: true,
+    }),
+    defineField({
       name: 'salesHeading',
       title: 'Sales heading',
       type: 'string',

@@ -42,6 +42,14 @@ export const page = defineType({
       title: 'Subheading',
       type: 'string',
     }),
+    // Managed by @sanity/document-internationalization — declared here so the
+    // Studio recognises it (otherwise it reports an "unknown field").
+    defineField({
+      name: 'language',
+      type: 'string',
+      readOnly: true,
+      hidden: true,
+    }),
     defineField({
       name: 'metaTitle',
       title: 'SEO title',

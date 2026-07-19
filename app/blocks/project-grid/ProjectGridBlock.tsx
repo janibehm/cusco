@@ -84,7 +84,7 @@ function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolea
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/visit inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
+              className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein transition-colors hover:text-ink"
             >
               Vieraile sivustolla
               <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
@@ -109,9 +109,15 @@ function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolea
         <div className="mt-4">
           <ResolvedLink
             link={project.link ?? undefined}
-            className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
+            className="inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
           >
-            Lue case study →
+            Lue case study
+            <span
+              aria-hidden
+              className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </ResolvedLink>
         </div>
       </div>

@@ -820,6 +820,7 @@ export type Project = {
   process?: BlockContent;
   design?: BlockContent;
   technology?: BlockContent;
+  language?: string;
   salesHeading?: string;
   result?: BlockContent;
 };
@@ -889,6 +890,7 @@ export type Page = {
   slug: Slug;
   heading?: string;
   subheading?: string;
+  language?: string;
   metaTitle?: string;
   metaDescription?: string;
   pageBuilder?: Array<
@@ -1901,7 +1903,7 @@ export type GetPageQueryResult = {
 // Query: *[_type == 'page' && defined(slug.current)]{    "slug": slug.current,    "language": coalesce(language, "fi")  }
 export type AllPagesQueryResult = Array<{
   slug: string;
-  language: "fi";
+  language: string | "fi";
 }>;
 
 // Source: sanity/lib/queries.ts
@@ -2153,7 +2155,7 @@ export type GetProjectQueryResult = {
 // Query: *[_type == 'project' && defined(slug.current)]{    "slug": slug.current,    "language": coalesce(language, "fi")  }
 export type AllProjectsQueryResult = Array<{
   slug: string;
-  language: "fi";
+  language: string | "fi";
 }>;
 
 // Source: sanity/lib/queries.ts

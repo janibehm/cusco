@@ -5051,6 +5051,13 @@
         },
         "optional": true
       },
+      "language": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "salesHeading": {
         "type": "objectAttribute",
         "value": {
@@ -5441,6 +5448,13 @@
         "optional": true
       },
       "subheading": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "language": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
