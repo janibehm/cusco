@@ -1,6 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {ImageIcon} from '@sanity/icons'
 
+import {isUniqueOtherThanLanguage} from '../../lib/isUniqueOtherThanLanguage'
+
 export const project = defineType({
   name: 'project',
   title: 'Project',
@@ -20,6 +22,8 @@ export const project = defineType({
       options: {
         source: 'title',
         maxLength: 96,
+        // Scope uniqueness to the language so FI/EN can share a slug.
+        isUnique: isUniqueOtherThanLanguage,
       },
       validation: (Rule) => Rule.required(),
     }),
