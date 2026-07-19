@@ -27,7 +27,7 @@ export default function ManifestoBlock({block}: ManifestoProps) {
             {block.quote && (
               <AnimatedQuote
                 text={block.quote}
-                className="text-[clamp(40px,4.6vw,76px)] leading-[1.04] font-normal tracking-[-0.025em] max-w-[980px]"
+                className="text-[clamp(34px,3.9vw,64px)] leading-[1.06] font-normal tracking-[-0.025em] max-w-[980px]"
               />
             )}
             {block.values && block.values.length > 0 && (
