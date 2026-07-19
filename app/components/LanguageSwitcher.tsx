@@ -28,7 +28,7 @@ export default function LanguageSwitcher({className = ''}: {className?: string})
             type="button"
             onClick={() => router.replace(localizePathname(pathname, locale, l), {locale: l})}
             aria-current={l === locale ? 'true' : undefined}
-            className={l === locale ? 'text-ink' : 'text-muted transition-colors hover:text-ink'}
+            className={l === locale ? 'text-klein' : 'text-muted transition-colors hover:text-ink'}
           >
             {l.toUpperCase()}
           </button>
