@@ -118,6 +118,13 @@ export const project = defineType({
       type: 'blockContent',
     }),
     defineField({
+      name: 'salesHeading',
+      title: 'Sales heading',
+      type: 'string',
+      description:
+        'Otsikko "Miten tämä kasvattaa myyntiä" -osiossa. Jätä tyhjäksi käyttääksesi oletustekstiä.',
+    }),
+    defineField({
       name: 'result',
       title: 'Result',
       type: 'blockContent',

@@ -211,7 +211,7 @@ export default async function ProjectPage({params}: Props) {
                 </div>
                 <div>
                   <h2 className="mb-8 max-w-[820px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-                    {t('salesHeading')}
+                    {project.salesHeading || t('salesHeading')}
                   </h2>
                   <CaseStudyBody value={project.result} />
                 </div>

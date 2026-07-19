@@ -42,6 +42,7 @@ const projectFields = /* groq */ `
   "previewVideoUrl": coalesce(previewVideo.asset->url, previewVideoUrl),
   tags,
   technologies,
+  salesHeading,
   coverImage,
   kleinAccent,
   brief[]{ ..., markDefs[]{ ..., ${linkReference} } },

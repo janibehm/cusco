@@ -5051,6 +5051,13 @@
         },
         "optional": true
       },
+      "salesHeading": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "result": {
         "type": "objectAttribute",
         "value": {
