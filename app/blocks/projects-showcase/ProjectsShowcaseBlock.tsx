@@ -1,11 +1,10 @@
-import {useLocale, useTranslations} from 'next-intl'
+import {useTranslations} from 'next-intl'
 
 import {Link} from '@/i18n/navigation'
-import {pagePath} from '@/i18n/pages'
-import type {Locale} from '@/i18n/routing'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SitePreview from '@/app/blocks/project-grid/SitePreview'
+import StartProjectCta from '@/app/components/StartProjectCta'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ProjectsShowcaseProps = {
@@ -16,8 +15,6 @@ type ProjectReference = NonNullable<ExtractPageBuilderType<'projectsShowcase'>['
 type ProjectItem = NonNullable<ProjectReference>
 
 export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
-  const t = useTranslations('ProjectsShowcase')
-  const locale = useLocale() as Locale
   const projects = (block.projects ?? []).filter((project): project is ProjectItem => Boolean(project))
   const hasVideo = Boolean(block.video?.asset?.url)
   const introPoles = block.introPoles ?? []
@@ -132,40 +129,7 @@ export default function ProjectsShowcaseBlock({block}: ProjectsShowcaseProps) {
       </section>
 
       {/* CTA */}
-      <section className="mt-[clamp(72px,10vh,120px)] pb-[clamp(80px,11vh,140px)]">
-        <BlockContainer>
-          <div className="border-t border-ink pt-[clamp(48px,7vh,72px)]">
-            <div className="flex flex-col items-center text-center">
-              <h2 className="max-w-[640px] font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
-                {block.ctaHeading || 'Aloita oma projekti.'}
-              </h2>
-              <div className="mt-9">
-              {block.ctaButton?.buttonText ? (
-                <ResolvedLink
-                  link={block.ctaButton.link ?? undefined}
-                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-klein bg-klein px-[38px] py-[22px] text-[17px] font-medium text-white tracking-[-0.01em] transition-colors hover:bg-ink hover:border-ink"
-                >
-                  {block.ctaButton.buttonText}
-                  <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </ResolvedLink>
-              ) : (
-                <Link
-                  href={pagePath('contact', locale)}
-                  className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-klein bg-klein px-[38px] py-[22px] text-[17px] font-medium text-white tracking-[-0.01em] transition-colors hover:bg-ink hover:border-ink"
-                >
-                  {t('startProject')}
-                  <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-              )}
-              </div>
-            </div>
-          </div>
-        </BlockContainer>
-      </section>
+      <StartProjectCta heading={block.ctaHeading} button={block.ctaButton} />
     </div>
   )
 }

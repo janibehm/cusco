@@ -6,6 +6,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server'
 import {Link} from '@/i18n/navigation'
 import CaseStudyBody from '@/app/components/CaseStudyBody'
 import SitePreview from '@/app/blocks/project-grid/SitePreview'
+import StartProjectCta from '@/app/components/StartProjectCta'
 import {allProjectsQuery, getProjectQuery, projectsNavQuery} from '@/sanity/lib/queries'
 import {client} from '@/sanity/lib/client'
 import {sanityFetch} from '@/sanity/lib/live'
@@ -285,31 +286,8 @@ export default async function ProjectPage({params}: Props) {
         </section>
       )}
 
-      {/* CTA BAND */}
-      <section className="bg-black py-[clamp(96px,18vh,160px)] text-white">
-        <div className="section-container text-center">
-          <div className="mb-9 font-mono text-[11.5px] uppercase tracking-[0.04em] text-white/50">
-            ─── {t('ctaEyebrow')} ───
-          </div>
-          <div className="font-semibold text-[clamp(64px,11vw,180px)] leading-[0.92] tracking-[-0.05em]">
-            {t('ctaLine1')}
-            <br />
-            <em className="font-normal italic">{t('ctaEmphasis')}</em> {t('ctaLine2')}
-            <span className="text-klein">.</span>
-          </div>
-          <div className="mt-14">
-            <Link
-              href={contactHref}
-              className="group inline-flex items-center gap-3.5 rounded-full border-[1.5px] border-white px-[38px] py-[22px] text-[17px] font-medium tracking-[-0.01em] transition-colors hover:border-klein hover:bg-klein"
-            >
-              {t('ctaButton')}
-              <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* CTA */}
+      <StartProjectCta />
     </div>
   )
 }

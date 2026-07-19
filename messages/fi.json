@@ -28,7 +28,8 @@
   "ProjectsShowcase": {
     "readCaseStudy": "Lue case study",
     "visitSite": "Vieraile sivustolla",
-    "startProject": "Aloita oma projekti"
+    "startProject": "Aloita oma projekti",
+    "ctaHeading": "Aloita oma projekti."
   },
   "ProjectDetail": {
     "backToProjects": "Kaikki projektit",
@@ -47,12 +48,7 @@
     "summaryQuestion": "Mietitkö, voisiko tämä lähestymistapa toimia myös teidän kohdallanne?",
     "contact": "Ota yhteyttä",
     "nextProject": "Seuraava projekti",
-    "readCase": "Lue case",
-    "ctaEyebrow": "Ota yhteyttä",
-    "ctaLine1": "Tehdään",
-    "ctaEmphasis": "jotain",
-    "ctaLine2": "yhdessä",
-    "ctaButton": "Aloita projekti"
+    "readCase": "Lue case"
   },
   "LanguageSwitcher": {
     "label": "Vaihda kieli"

@@ -28,7 +28,8 @@
   "ProjectsShowcase": {
     "readCaseStudy": "Read case study",
     "visitSite": "Visit the site",
-    "startProject": "Start your project"
+    "startProject": "Start your project",
+    "ctaHeading": "Start your own project."
   },
   "ProjectDetail": {
     "backToProjects": "All projects",
@@ -47,12 +48,7 @@
     "summaryQuestion": "Wondering whether this approach could work for you too?",
     "contact": "Contact",
     "nextProject": "Next project",
-    "readCase": "Read case",
-    "ctaEyebrow": "Contact",
-    "ctaLine1": "Let's make",
-    "ctaEmphasis": "something",
-    "ctaLine2": "together",
-    "ctaButton": "Start a project"
+    "readCase": "Read case"
   },
   "LanguageSwitcher": {
     "label": "Change language"
