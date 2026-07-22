@@ -12,6 +12,10 @@ type HomeHeroProps = {
 const SHAPE_SIZE = 88
 const SHAPE_GAP = 20
 
+// Solid-white 16:9 poster used when a hero video has no poster set.
+const WHITE_POSTER =
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='9'%3E%3Crect%20width='16'%20height='9'%20fill='%23ffffff'/%3E%3C/svg%3E"
+
 function HeroShapes({headingRef}: {headingRef: RefObject<HTMLHeadingElement | null>}) {
   const stripRef = useRef<HTMLDivElement>(null)
   const sphereRef = useRef<HTMLDivElement>(null)
@@ -145,14 +149,28 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
   const highResUrl = block.video?.asset?.url
   const lowResUrl = block.videoLow?.asset?.url
   const hasVideo = Boolean(highResUrl || lowResUrl)
+  // Fall back to a solid-white poster if none is set, so a video that can't
+  // autoplay (e.g. iOS Low Power Mode) shows white — matching the hero
+  // background — rather than a black frame.
   const posterUrl = block.posterUrl
     ? `${block.posterUrl}?w=1920&q=65&auto=format&fit=max`
-    : undefined
+    : WHITE_POSTER
 
   const lowResRef = useRef<HTMLVideoElement>(null)
   const highResRef = useRef<HTMLVideoElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const [highResReady, setHighResReady] = useState(false)
+
+  // React doesn't reliably set the `muted` DOM property before the browser
+  // evaluates autoplay, which makes some browsers block it and show a play
+  // button. Force muted and kick off playback imperatively.
+  useEffect(() => {
+    for (const video of [lowResRef.current, highResRef.current]) {
+      if (!video) continue
+      video.muted = true
+      video.play().catch(() => {})
+    }
+  }, [])
 
   // When the high-res video can play through, align its position with the
   // low-res one so the crossfade doesn't visibly jump, then reveal it.
