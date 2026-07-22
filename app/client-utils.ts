@@ -4,6 +4,11 @@ import {isCorsOriginError} from 'next-sanity/live'
 import {toast} from 'sonner'
 
 export function handleError(error: unknown) {
+  // Sanity Live errors are only useful to developers/editors. Log them, but
+  // never surface a visible toast to visitors in production.
+  console.error(error)
+  if (process.env.NODE_ENV === 'production') return
+
   if (isCorsOriginError(error)) {
     // If the error is a CORS origin error, let's display that specific error.
     const {addOriginUrl} = error
