@@ -172,7 +172,7 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/visit inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-klein"
+            className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein transition-colors hover:text-ink"
           >
             {t('visitSite')}
             <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
@@ -209,9 +209,15 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
         {caseHref && (
           <Link
             href={caseHref}
-            className="mt-4 inline-block font-mono text-[11.5px] uppercase tracking-[0.04em] text-ink transition-colors group-hover:text-klein"
+            className="mt-4 inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
           >
-            {t('readCaseStudy')} →
+            {t('readCaseStudy')}
+            <span
+              aria-hidden
+              className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </Link>
         )}
       </div>
