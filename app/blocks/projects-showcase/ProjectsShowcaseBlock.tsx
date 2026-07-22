@@ -172,7 +172,7 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein transition-colors hover:text-ink"
+            className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
           >
             {t('visitSite')}
             <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">

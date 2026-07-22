@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect, useRef, useState, type RefObject} from 'react'
+import {useEffect, useRef, type RefObject} from 'react'
 
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
@@ -146,9 +146,8 @@ function HeroShapes({headingRef}: {headingRef: RefObject<HTMLHeadingElement | nu
 }
 
 export default function HomeHeroBlock({block}: HomeHeroProps) {
-  const highResUrl = block.video?.asset?.url
-  const lowResUrl = block.videoLow?.asset?.url
-  const hasVideo = Boolean(highResUrl || lowResUrl)
+  const videoUrl = block.video?.asset?.url
+  const hasVideo = Boolean(videoUrl)
   // Fall back to a solid-white poster if none is set, so a video that can't
   // autoplay (e.g. iOS Low Power Mode) shows white — matching the hero
   // background — rather than a black frame.
@@ -156,27 +155,20 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
     ? `${block.posterUrl}?w=1920&q=65&auto=format&fit=max`
     : WHITE_POSTER
 
-  const lowResRef = useRef<HTMLVideoElement>(null)
-  const highResRef = useRef<HTMLVideoElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const [highResReady, setHighResReady] = useState(false)
-  // Keep each video (and the iOS play-button overlay) invisible until it is
-  // actually playing; the white background shows in the meantime.
-  const [lowPlaying, setLowPlaying] = useState(false)
-  const [highPlaying, setHighPlaying] = useState(false)
 
   // React doesn't reliably set the `muted` DOM property before the browser
   // evaluates autoplay, which makes some browsers block it and show a play
   // button. Force muted and kick off playback imperatively; if autoplay is
   // still blocked (e.g. iOS Low Power Mode) start it on the first user
-  // interaction instead.
+  // interaction instead. The poster shows until the video plays.
   useEffect(() => {
     const play = () => {
-      for (const video of [lowResRef.current, highResRef.current]) {
-        if (!video) continue
-        video.muted = true
-        video.play().catch(() => {})
-      }
+      const video = videoRef.current
+      if (!video) return
+      video.muted = true
+      video.play().catch(() => {})
     }
     play()
     const onInteract = () => {
@@ -195,56 +187,21 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
     }
   }, [])
 
-  // When the high-res video can play through, align its position with the
-  // low-res one so the crossfade doesn't visibly jump, then reveal it.
-  const handleHighResReady = () => {
-    const lowRes = lowResRef.current
-    const highRes = highResRef.current
-    if (highRes && lowRes && highRes.duration) {
-      highRes.currentTime = lowRes.currentTime % highRes.duration
-    }
-    setHighResReady(true)
-  }
-
-  // Show the high-res layer once it's ready, or immediately if there's no
-  // low-res placeholder to fall back to.
-  const showHighRes = highResReady || !lowResUrl
-
   return (
     <section className="relative flex min-h-[90svh] flex-col overflow-hidden py-20 md:min-h-[100svh] md:py-[120px]">
       {hasVideo && (
         <>
-          {lowResUrl && (
-            <video
-              ref={lowResRef}
-              className="hero-video absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-500"
-              style={{opacity: lowPlaying ? 1 : 0}}
-              src={lowResUrl}
-              poster={posterUrl}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              onPlaying={() => setLowPlaying(true)}
-            />
-          )}
-          {highResUrl && (
-            <video
-              ref={highResRef}
-              className="hero-video absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-700"
-              style={{opacity: showHighRes && highPlaying ? 1 : 0}}
-              src={highResUrl}
-              poster={lowResUrl ? undefined : posterUrl}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              onPlaying={() => setHighPlaying(true)}
-              onCanPlayThrough={handleHighResReady}
-            />
-          )}
+          <video
+            ref={videoRef}
+            className="hero-video absolute inset-0 -z-10 h-full w-full object-cover"
+            src={videoUrl}
+            poster={posterUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
           <div className="absolute inset-0 -z-10 bg-white/55" />
         </>
       )}

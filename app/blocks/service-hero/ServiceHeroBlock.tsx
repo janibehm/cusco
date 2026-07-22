@@ -31,6 +31,9 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
   )
 
   const hasVideo = Boolean(block.video?.asset?.url)
+  const posterUrl = block.posterUrl
+    ? `${block.posterUrl}?w=1920&q=65&auto=format&fit=max`
+    : undefined
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-[140px] pb-16 md:pb-[110px]">
@@ -39,6 +42,7 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
           <BackgroundVideo
             className="absolute inset-0 -z-10 h-full w-full object-cover"
             src={block.video!.asset!.url}
+            poster={posterUrl}
           />
           <div className="absolute inset-0 -z-10 bg-white/55" />
         </>

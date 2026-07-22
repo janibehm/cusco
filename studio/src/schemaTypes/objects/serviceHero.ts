@@ -40,6 +40,13 @@ export const serviceHero = defineType({
       description: 'Optional full-background video for the hero',
       options: {accept: 'video/*'},
     }),
+    defineField({
+      name: 'poster',
+      title: 'Video Poster',
+      type: 'image',
+      description:
+        'Still image shown instantly while the video loads (recommended — use a frame from the video).',
+    }),
   ],
   preview: {
     select: {previewTitle: 'previewTitle', title: 'heading'},

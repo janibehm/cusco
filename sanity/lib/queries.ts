@@ -113,17 +113,12 @@ export const getPageQuery = defineQuery(`
             url,
             mimeType
           }
-        }
+        },
+        "posterUrl": poster.asset->url
       },
       _type == "homeHero" => {
         ...,
         video {
-          asset->{
-            url,
-            mimeType
-          }
-        },
-        videoLow {
           asset->{
             url,
             mimeType

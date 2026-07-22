@@ -15,13 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: ../sanity.schema.json
-export type ContactSectionPerson = {
-  name?: string;
-  role?: string;
-  bio?: string;
-  image?: PersonImage;
-};
-
 export type SanityFileAssetReference = {
   _ref: string;
   _type: "reference";
@@ -69,20 +62,20 @@ export type MembersObjectImage = {
   _type: "image";
 };
 
+export type Image1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "services.object.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
 export type Icon = {
   asset?: SanityImageAssetReference;
   media?: unknown; // Unable to locate the referenced type "icon.media" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
-  _type: "image";
-};
-
-export type PersonImage = {
-  asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "person.image.media" in schema
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  alt?: string;
   _type: "image";
 };
 
@@ -93,7 +86,6 @@ export type ContactSection = {
   heading?: string;
   headingEmphasis?: string;
   body?: string;
-  person?: ContactSectionPerson;
   contactItems?: Array<{
     label?: string;
     value?: string;
@@ -197,6 +189,7 @@ export type ServiceDetail = {
     title?: string;
     subtitle?: string;
     heading?: string;
+    image?: Image1;
     description?: string;
     items?: Array<{
       label?: string;
@@ -232,14 +225,6 @@ export type TeamGrid = {
   heading?: string;
   headingEmphasis?: string;
   body?: string;
-  image?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
   members?: Array<{
     name?: string;
     role?: string;
@@ -386,6 +371,13 @@ export type ServiceHero = {
     media?: unknown;
     _type: "file";
   };
+  poster?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
 };
 
 export type AboutHero = {
@@ -443,11 +435,6 @@ export type HomeHero = {
   primaryButton?: Button;
   secondaryButton?: Button;
   video?: {
-    asset?: SanityFileAssetReference;
-    media?: unknown;
-    _type: "file";
-  };
-  videoLow?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
     _type: "file";
@@ -835,6 +822,8 @@ export type Project = {
   process?: BlockContent;
   design?: BlockContent;
   technology?: BlockContent;
+  language?: string;
+  salesHeading?: string;
   result?: BlockContent;
 };
 
@@ -903,6 +892,7 @@ export type Page = {
   slug: Slug;
   heading?: string;
   subheading?: string;
+  language?: string;
   metaTitle?: string;
   metaDescription?: string;
   pageBuilder?: Array<
@@ -1070,15 +1060,14 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | ContactSectionPerson
   | SanityFileAssetReference
   | PreviewVideo
   | SanityImageAssetReference
   | ObjectImage
   | ServicesObjectImage
   | MembersObjectImage
+  | Image1
   | Icon
-  | PersonImage
   | ContactSection
   | LocationMap
   | FaqSection
