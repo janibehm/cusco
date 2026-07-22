@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useRef} from 'react'
+import {useEffect, useRef, useState} from 'react'
 
 // Solid-white 16:9 poster shown when a video can't autoplay (e.g. iOS Low
 // Power Mode), so the area is white rather than a black frame.
@@ -22,6 +22,9 @@ type BackgroundVideoProps = {
  */
 export default function BackgroundVideo({src, className, poster}: BackgroundVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
+  // Keep the video (and therefore the iOS play-button overlay) invisible until
+  // it actually starts playing; the white background shows in the meantime.
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     const play = () => {
@@ -51,6 +54,7 @@ export default function BackgroundVideo({src, className, poster}: BackgroundVide
     <video
       ref={ref}
       className={className}
+      style={{opacity: playing ? 1 : 0, transition: 'opacity 0.5s ease'}}
       src={src}
       poster={poster ?? WHITE_POSTER}
       autoPlay
@@ -58,6 +62,7 @@ export default function BackgroundVideo({src, className, poster}: BackgroundVide
       loop
       playsInline
       preload="auto"
+      onPlaying={() => setPlaying(true)}
     />
   )
 }

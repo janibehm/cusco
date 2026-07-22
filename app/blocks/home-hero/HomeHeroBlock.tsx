@@ -160,6 +160,10 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
   const highResRef = useRef<HTMLVideoElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const [highResReady, setHighResReady] = useState(false)
+  // Keep each video (and the iOS play-button overlay) invisible until it is
+  // actually playing; the white background shows in the meantime.
+  const [lowPlaying, setLowPlaying] = useState(false)
+  const [highPlaying, setHighPlaying] = useState(false)
 
   // React doesn't reliably set the `muted` DOM property before the browser
   // evaluates autoplay, which makes some browsers block it and show a play
@@ -213,7 +217,8 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
           {lowResUrl && (
             <video
               ref={lowResRef}
-              className="hero-video absolute inset-0 -z-10 h-full w-full object-cover"
+              className="hero-video absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-500"
+              style={{opacity: lowPlaying ? 1 : 0}}
               src={lowResUrl}
               poster={posterUrl}
               autoPlay
@@ -221,13 +226,14 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
               loop
               playsInline
               preload="auto"
+              onPlaying={() => setLowPlaying(true)}
             />
           )}
           {highResUrl && (
             <video
               ref={highResRef}
               className="hero-video absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-700"
-              style={{opacity: showHighRes ? 1 : 0}}
+              style={{opacity: showHighRes && highPlaying ? 1 : 0}}
               src={highResUrl}
               poster={lowResUrl ? undefined : posterUrl}
               autoPlay
@@ -235,6 +241,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
               loop
               playsInline
               preload="auto"
+              onPlaying={() => setHighPlaying(true)}
               onCanPlayThrough={handleHighResReady}
             />
           )}
