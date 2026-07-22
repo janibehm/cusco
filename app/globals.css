@@ -332,3 +332,11 @@ section.bg-klein {
   background-size: cover;
   background-position: center;
 }
+/* Hide the iOS/Safari play-button overlay on autoplaying background videos so
+   a blocked autoplay shows the poster cleanly instead of a play button. */
+.hero-video::-webkit-media-controls-start-playback-button,
+.hero-video::-webkit-media-controls-play-button,
+.hero-video::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none;
+}

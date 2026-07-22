@@ -163,12 +163,31 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
 
   // React doesn't reliably set the `muted` DOM property before the browser
   // evaluates autoplay, which makes some browsers block it and show a play
-  // button. Force muted and kick off playback imperatively.
+  // button. Force muted and kick off playback imperatively; if autoplay is
+  // still blocked (e.g. iOS Low Power Mode) start it on the first user
+  // interaction instead.
   useEffect(() => {
-    for (const video of [lowResRef.current, highResRef.current]) {
-      if (!video) continue
-      video.muted = true
-      video.play().catch(() => {})
+    const play = () => {
+      for (const video of [lowResRef.current, highResRef.current]) {
+        if (!video) continue
+        video.muted = true
+        video.play().catch(() => {})
+      }
+    }
+    play()
+    const onInteract = () => {
+      play()
+      window.removeEventListener('pointerdown', onInteract)
+      window.removeEventListener('touchstart', onInteract)
+      window.removeEventListener('scroll', onInteract)
+    }
+    window.addEventListener('pointerdown', onInteract, {passive: true})
+    window.addEventListener('touchstart', onInteract, {passive: true})
+    window.addEventListener('scroll', onInteract, {passive: true})
+    return () => {
+      window.removeEventListener('pointerdown', onInteract)
+      window.removeEventListener('touchstart', onInteract)
+      window.removeEventListener('scroll', onInteract)
     }
   }, [])
 
@@ -194,7 +213,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
           {lowResUrl && (
             <video
               ref={lowResRef}
-              className="absolute inset-0 -z-10 h-full w-full object-cover"
+              className="hero-video absolute inset-0 -z-10 h-full w-full object-cover"
               src={lowResUrl}
               poster={posterUrl}
               autoPlay
@@ -207,7 +226,7 @@ export default function HomeHeroBlock({block}: HomeHeroProps) {
           {highResUrl && (
             <video
               ref={highResRef}
-              className="absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-700"
+              className="hero-video absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-700"
               style={{opacity: showHighRes ? 1 : 0}}
               src={highResUrl}
               poster={lowResUrl ? undefined : posterUrl}
