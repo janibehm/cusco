@@ -1,3 +1,4 @@
+import BackgroundVideo from '@/app/components/BackgroundVideo'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
@@ -35,13 +36,9 @@ export default function ServiceHeroBlock({block}: ServiceHeroProps) {
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-[140px] pb-16 md:pb-[110px]">
       {hasVideo && (
         <>
-          <video
+          <BackgroundVideo
             className="absolute inset-0 -z-10 h-full w-full object-cover"
             src={block.video!.asset!.url}
-            autoPlay
-            muted
-            loop
-            playsInline
           />
           <div className="absolute inset-0 -z-10 bg-white/55" />
         </>

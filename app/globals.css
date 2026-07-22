@@ -332,11 +332,18 @@ section.bg-klein {
   background-size: cover;
   background-position: center;
 }
-/* Hide the iOS/Safari play-button overlay on autoplaying background videos so
-   a blocked autoplay shows the poster cleanly instead of a play button. */
-.hero-video::-webkit-media-controls-start-playback-button,
-.hero-video::-webkit-media-controls-play-button,
-.hero-video::-webkit-media-controls {
+/* Hide the iOS/Safari play-button overlay on background videos so a blocked
+   autoplay (e.g. Low Power Mode) shows the poster instead of a play button.
+   All site videos are decorative background videos without controls. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-overlay-play-button {
   display: none !important;
-  -webkit-appearance: none;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
