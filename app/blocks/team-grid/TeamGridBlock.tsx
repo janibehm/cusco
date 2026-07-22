@@ -1,3 +1,5 @@
+import {useTranslations} from 'next-intl'
+
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import SanityImage from '@/app/components/SanityImage'
 import HelsinkiTime from '@/app/blocks/team-grid/HelsinkiTime'
@@ -8,6 +10,7 @@ type TeamGridProps = {
 }
 
 export default function TeamGridBlock({block}: TeamGridProps) {
+  const t = useTranslations('TeamGrid')
   return (
     <>
       {/* Klein (IKB texture) section — heading, statement, contact + time */}
@@ -80,7 +83,7 @@ export default function TeamGridBlock({block}: TeamGridProps) {
         <section className="bg-white py-[clamp(64px,9vh,120px)] text-ink">
           <BlockContainer>
             <div className="mb-10 font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-              Ydintiimi
+              {t('coreTeam')}
             </div>
             <div className="flex flex-col gap-12 sm:flex-row sm:gap-16">
               {block.members.map((member) => (

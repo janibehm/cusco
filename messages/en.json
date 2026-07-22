@@ -50,6 +50,9 @@
     "nextProject": "Next project",
     "readCase": "Read case"
   },
+  "TeamGrid": {
+    "coreTeam": "Core team"
+  },
   "LanguageSwitcher": {
     "label": "Change language"
   },

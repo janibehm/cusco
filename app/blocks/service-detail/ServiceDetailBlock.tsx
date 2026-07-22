@@ -117,7 +117,7 @@ function ServiceCard({service}: {service: ServiceItem}) {
   return (
     <div>
       {service.image?.asset && (
-        <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-paper md:hidden">
+        <div className="relative mb-8 aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden rounded-2xl bg-paper">
           <SanityImage
             id={service.image.asset._ref}
             alt={service.image.alt || service.title || ''}

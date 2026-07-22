@@ -50,6 +50,9 @@
     "nextProject": "Seuraava projekti",
     "readCase": "Lue case"
   },
+  "TeamGrid": {
+    "coreTeam": "Ydintiimi"
+  },
   "LanguageSwitcher": {
     "label": "Vaihda kieli"
   },
