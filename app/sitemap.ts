@@ -1,10 +1,10 @@
 import {MetadataRoute} from 'next'
 import {allPagesQuery, allProjectsQuery} from '@/sanity/lib/queries'
 import {client} from '@/sanity/lib/client'
-import {localePath} from '@/app/seo'
+import {localePath, siteBaseUrl} from '@/app/seo'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com'
+  const baseUrl = siteBaseUrl || 'https://example.com'
 
   const pages = await client.fetch(allPagesQuery)
   const projects = await client.fetch(allProjectsQuery)

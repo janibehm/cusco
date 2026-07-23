@@ -19,6 +19,7 @@ import {SanityLive} from '@/sanity/lib/live'
 import {client} from '@/sanity/lib/client'
 import {settingsQuery} from '@/sanity/lib/queries'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
+import {siteBaseUrl} from '@/app/seo'
 import {handleError} from '@/app/client-utils'
 import {routing} from '@/i18n/routing'
 
@@ -39,11 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImage = resolveOpenGraphImage(settings?.ogImage)
   let metadataBase: URL | undefined = undefined
   try {
-    metadataBase = process.env.NEXT_PUBLIC_SITE_URL
-      ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-      : settings?.ogImage?.metadataBase
-        ? new URL(settings.ogImage.metadataBase)
-        : undefined
+    const url = siteBaseUrl || settings?.ogImage?.metadataBase
+    metadataBase = url ? new URL(url) : undefined
   } catch {
     // ignore
   }
