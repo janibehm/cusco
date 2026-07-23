@@ -32,7 +32,11 @@ export default function StartProjectCta({heading, button}: StartProjectCtaProps)
             </h2>
             <div className="mt-9">
               {button?.buttonText ? (
-                <ResolvedLink link={button.link ?? undefined} className={buttonClasses}>
+                <ResolvedLink
+                  link={button.link ?? undefined}
+                  fallback={pagePath('contact', locale)}
+                  className={buttonClasses}
+                >
                   {button.buttonText}
                   <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
                     →

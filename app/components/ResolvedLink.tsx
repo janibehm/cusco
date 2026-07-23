@@ -3,6 +3,8 @@
 import {useLocale} from 'next-intl'
 
 import {Link} from '@/i18n/navigation'
+import {localizeKnownPath} from '@/i18n/pages'
+import type {Locale} from '@/i18n/routing'
 import {Link as SanityLink} from '@/sanity.types'
 import {linkResolver} from '@/sanity/lib/utils'
 import {DereferencedLink} from '@/sanity/lib/types'
@@ -12,16 +14,20 @@ type ResolvedLinkProps = {
   children: React.ReactNode
   className?: string
   style?: React.CSSProperties
+  /** Internal path used when the link has no resolvable target. */
+  fallback?: string
 }
 
-export default function ResolvedLink({link, children, className = '', style}: ResolvedLinkProps) {
-  const locale = useLocale()
-  let href = linkResolver(link)
+export default function ResolvedLink({link, children, className = '', style, fallback}: ResolvedLinkProps) {
+  const locale = useLocale() as Locale
+  let href = linkResolver(link) || fallback || null
 
-  // Case study links are stored as /projects/<slug>; show them under
-  // /projektit/<slug> in Finnish.
-  if (href && locale === 'fi' && /^\/projects\/[^/]+$/.test(href)) {
-    href = href.replace('/projects/', '/projektit/')
+  // CMS links may hardcode one locale's slug (e.g. the `contact` link type
+  // always yields /contact, page refs can point at the other language). Map any
+  // known internal path to the active locale so it lands on the right page —
+  // /contact → /yhteystiedot and /projects/<slug> → /projektit/<slug> in Finnish.
+  if (href && href.startsWith('/') && !href.startsWith('//')) {
+    href = localizeKnownPath(href, locale)
   }
 
   if (!href) {

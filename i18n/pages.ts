@@ -55,3 +55,30 @@ export function localizePathname(pathname: string, from: Locale, to: Locale): st
   }
   return pathname
 }
+
+/**
+ * Rewrites a known internal path to the active locale's equivalent, regardless
+ * of which locale's slug it was authored with.
+ *
+ * CMS-authored links often hardcode one locale's slug — e.g. the `contact`
+ * link type always resolves to `/contact`, and page references can point at the
+ * other language's document. Left as-is these 404 in the wrong locale
+ * (`/contact` has no Finnish page; the Finnish contact page is `/yhteystiedot`).
+ * Unlike `localizePathname`, this matches a slug in *either* language, so it can
+ * repair such links without knowing the source locale.
+ *
+ * Unknown paths (external URLs, deep paths, hashes) are returned unchanged.
+ */
+export function localizeKnownPath(path: string, to: Locale): string {
+  // Case study detail pages: /projects/<slug> ↔ /projektit/<slug>.
+  const caseMatch = path.match(/^\/(?:projektit|projects)\/(.+)$/)
+  if (caseMatch) return caseStudyPath(caseMatch[1], to)
+  const segment = path.replace(/^\//, '').replace(/\/$/, '')
+  for (const key of Object.keys(pageSlugs) as PageKey[]) {
+    const slugs = pageSlugs[key]
+    if (slugs.fi === segment || slugs.en === segment) {
+      return `/${slugs[to]}`
+    }
+  }
+  return path
+}
