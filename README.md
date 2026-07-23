@@ -1,6 +1,6 @@
-# Company Website
+# Cusco
 
-A Next.js + Sanity CMS website for Company Website with a block-based page builder system.
+A Next.js + Sanity CMS website for Cusco with a block-based page builder system.
 
 ## Features
 
