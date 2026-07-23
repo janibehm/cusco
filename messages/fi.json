@@ -32,6 +32,10 @@
     "startProject": "Aloita oma projekti",
     "ctaHeading": "Aloita oma projekti."
   },
+  "ProjectGrid": {
+    "readCaseStudy": "Lue case study",
+    "visitSite": "Vieraile sivustolla"
+  },
   "ProjectDetail": {
     "backToProjects": "Kaikki projektit",
     "visitSite": "Vieraile sivustolla",

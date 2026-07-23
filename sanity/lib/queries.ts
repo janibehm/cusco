@@ -154,6 +154,10 @@ export const getPageQuery = defineQuery(`
           ...,
           ${linkReference}
         },
+        ctaLink {
+          ...,
+          ${linkReference}
+        },
         projects[] {
           ...,
           ${linkFields},

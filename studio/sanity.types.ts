@@ -329,6 +329,9 @@ export type ProjectGrid = {
   yearRange?: string;
   allProjectsLabel?: string;
   allProjectsLink?: Link;
+  ctaTitle?: string;
+  ctaLabel?: string;
+  ctaLink?: Link;
   projects?: Array<{
     number?: string;
     name?: string;

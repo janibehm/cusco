@@ -32,6 +32,10 @@
     "startProject": "Start your project",
     "ctaHeading": "Start your own project."
   },
+  "ProjectGrid": {
+    "readCaseStudy": "Read case study",
+    "visitSite": "Visit the site"
+  },
   "ProjectDetail": {
     "backToProjects": "All projects",
     "visitSite": "Visit the site",

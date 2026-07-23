@@ -1,7 +1,10 @@
+import {useLocale, useTranslations} from 'next-intl'
+
+import {pagePath} from '@/i18n/pages'
+import type {Locale} from '@/i18n/routing'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import ResolvedLink from '@/app/components/ResolvedLink'
 import SitePreview from './SitePreview'
-import {linkResolver} from '@/sanity/lib/utils'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type ProjectGridProps = {
@@ -12,6 +15,10 @@ type ProjectItem = NonNullable<ExtractPageBuilderType<'projectGrid'>['projects']
 
 export default function ProjectGridBlock({block}: ProjectGridProps) {
   const projects = block.projects ?? []
+  // With a 2-column grid, an odd number of projects leaves an empty cell on the
+  // last row. When an editor has set CTA text in Sanity, fill that orphan with a
+  // CTA card so the row reads as intentional.
+  const showCta = projects.length % 2 === 1 && Boolean(block.ctaTitle)
 
   return (
     <section className="pt-[clamp(64px,9vh,110px)]">
@@ -32,99 +39,125 @@ export default function ProjectGridBlock({block}: ProjectGridProps) {
           )}
         </div>
 
-        {projects.map((project, index) => (
-          <div
-            key={project._key}
-            className={index < projects.length - 1 ? 'border-b border-hair' : ''}
-          >
-            <ProjectEntry project={project} reverse={index % 2 === 1} />
-          </div>
-        ))}
+        {/* Two-column grid: projects 1 & 2 fill the top row (half each); further
+            projects flow naturally. Each card is just the video preview, the
+            project name and its links — no supporting copy. */}
+        <div className="mt-[clamp(32px,5vh,64px)] grid grid-cols-1 gap-x-[clamp(24px,4vw,72px)] gap-y-[clamp(48px,7vh,96px)] md:grid-cols-2">
+          {projects.map((project) => (
+            <ProjectCard key={project._key} project={project} />
+          ))}
+          {showCta && (
+            <ProjectCtaCard
+              title={block.ctaTitle!}
+              label={block.ctaLabel ?? undefined}
+              link={block.ctaLink ?? undefined}
+            />
+          )}
+        </div>
       </BlockContainer>
     </section>
   )
 }
 
-function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolean}) {
-  // `url`, `previewVideoUrl` and `tagline` are optional fields on the project object;
+function ProjectCard({project}: {project: ProjectItem}) {
+  const t = useTranslations('ProjectGrid')
+  // `url` and `previewVideoUrl` are optional fields on the project object;
   // access them defensively so the block keeps compiling before Sanity typegen runs.
-  const {url, tagline, previewVideoUrl} = project as unknown as {
+  const {url, previewVideoUrl} = project as unknown as {
     url?: string
-    tagline?: string
     previewVideoUrl?: string
   }
   const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''
 
   return (
-    <div className="group grid grid-cols-1 items-center gap-[clamp(24px,4vw,72px)] py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div className={reverse ? 'lg:order-2' : 'lg:order-1'}>
-        <div className="mb-[22px] flex items-center gap-3.5">
-          {project.number && (
-            <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted">
-              {project.number}
-            </span>
-          )}
-          {project.category && (
-            <span className="rounded-full border border-hair px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
-              {project.category}
-            </span>
-          )}
-        </div>
-        <h3 className="mb-5 font-semibold text-[clamp(34px,4.4vw,68px)] leading-[0.98] tracking-[-0.035em]">
-          {project.name}
-        </h3>
-        {tagline && (
-          <p className="max-w-[460px] text-[clamp(18px,1.7vw,23px)] leading-[1.4] tracking-[-0.015em]">
-            {tagline}
-          </p>
-        )}
-        {url && (
-          <div className="mt-8 border-t border-hair pt-5">
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
-            >
-              Vieraile sivustolla
-              <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
-                ↗
-              </span>
-            </a>
-          </div>
-        )}
-      </div>
+    <div className="group">
+      <ResolvedLink
+        link={project.link ?? undefined}
+        className="block"
+        ariaLabel={project.name ? `${t('readCaseStudy')}: ${project.name}` : t('readCaseStudy')}
+      >
+        <SitePreview
+          url={url}
+          host={host}
+          videoUrl={previewVideoUrl}
+          imageId={project.image?.asset?._ref}
+          imageAlt={project.image?.alt ?? undefined}
+          name={project.name ?? undefined}
+        />
+      </ResolvedLink>
 
-      <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
+      <h3 className="mt-6 font-semibold text-[clamp(28px,3vw,44px)] leading-[1.0] tracking-[-0.03em]">
+        {project.name}
+      </h3>
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-2">
         <ResolvedLink
           link={project.link ?? undefined}
-          className="block"
-          ariaLabel={project.name ? `Lue case study: ${project.name}` : 'Lue case study'}
+          className="group/case inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
         >
-          <SitePreview
-            url={url}
-            host={host}
-            videoUrl={previewVideoUrl}
-            imageId={project.image?.asset?._ref}
-            imageAlt={project.image?.alt ?? undefined}
-            name={project.name ?? undefined}
-          />
-        </ResolvedLink>
-        <div className="mt-4">
-          <ResolvedLink
-            link={project.link ?? undefined}
-            className="group/case inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
+          {t('readCaseStudy')}
+          <span
+            aria-hidden
+            className="inline-block transition-transform duration-200 group-hover/case:translate-x-1"
           >
-            Lue case study
+            →
+          </span>
+        </ResolvedLink>
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
+          >
+            {t('visitSite')}
             <span
               aria-hidden
-              className="inline-block transition-transform duration-200 group-hover/case:translate-x-1"
+              className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5"
             >
-              →
+              ↗
             </span>
-          </ResolvedLink>
-        </div>
+          </a>
+        )}
       </div>
     </div>
+  )
+}
+
+type CtaCardProps = {
+  title: string
+  label?: string
+  link?: React.ComponentProps<typeof ResolvedLink>['link']
+}
+
+/** Fills the empty last-row cell when there's an odd number of projects. Content
+ *  is editable in Sanity; the link defaults to the contact page when unset. */
+function ProjectCtaCard({title, label, link}: CtaCardProps) {
+  const locale = useLocale() as Locale
+
+  return (
+    <ResolvedLink
+      link={link ?? null}
+      fallback={pagePath('contact', locale)}
+      // The project preview sits inside a browser frame whose chrome bar is ~32px
+      // tall (border + py-2.5 + a 10px dot row). Offset the CTA down by that much
+      // and give it the video's 16/10 ratio so it lines up with the video area,
+      // not the frame.
+      className="group mt-[32px] flex aspect-[16/10] flex-col justify-end self-start bg-klein p-[clamp(24px,2.4vw,40px)] text-white"
+    >
+      <span>
+        <span className="block max-w-[16ch] font-semibold text-[clamp(28px,3vw,44px)] leading-[1.0] tracking-[-0.03em]">
+          {title}
+        </span>
+        {label && (
+          <span className="mt-6 inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em]">
+            {label}
+            <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
+              →
+            </span>
+          </span>
+        )}
+      </span>
+    </ResolvedLink>
   )
 }

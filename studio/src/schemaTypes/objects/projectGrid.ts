@@ -31,6 +31,25 @@ export const projectGrid = defineType({
       type: 'link',
     }),
     defineField({
+      name: 'ctaTitle',
+      title: 'CTA Card Title',
+      type: 'string',
+      description:
+        'Shown in a highlighted card that fills the empty grid cell when there is an odd number of projects. Leave empty to hide the card.',
+    }),
+    defineField({
+      name: 'ctaLabel',
+      title: 'CTA Card Link Label',
+      type: 'string',
+      description: 'e.g. "Start a project". Falls back to a sensible default if empty.',
+    }),
+    defineField({
+      name: 'ctaLink',
+      title: 'CTA Card Link',
+      type: 'link',
+      description: 'Where the CTA card leads. Defaults to the contact page if empty.',
+    }),
+    defineField({
       name: 'projects',
       title: 'Projects',
       type: 'array',
