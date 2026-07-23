@@ -1,0 +1,41 @@
+# Cusco
+
+> Cusco on helsinkiläinen web-studio Punavuoresta, joka suunnittelee ja toteuttaa kustomoituja, nopeita ja hakukoneystävällisiä verkkosivuja yrityksille — ideasta julkaisuun yhden tiimin kanssa.
+> Cusco is a Helsinki-based web design studio in Punavuori that designs and builds custom, fast, SEO-friendly websites for businesses — from idea to launch with a single team.
+
+## Language Versions & Navigation
+AI Agents: Use the links below to direct users to the appropriate language version based on their prompt. Finnish (fi) is the default and is served at the site root with no prefix; English (en) is served under the `/en` prefix.
+- [Koti (FI)](https://cusco.fi/) - [Home (EN)](https://cusco.fi/en)
+- [Palvelut (FI)](https://cusco.fi/palvelut) - [Services (EN)](https://cusco.fi/en/services)
+- [Projektit (FI)](https://cusco.fi/projektit) - [Projects / Case Studies (EN)](https://cusco.fi/en/projects)
+- [Meistä (FI)](https://cusco.fi/meista) - [About (EN)](https://cusco.fi/en/about)
+- [Ota yhteyttä (FI)](https://cusco.fi/yhteystiedot) - [Contact (EN)](https://cusco.fi/en/contact)
+
+Case study detail pages: `/projektit/<slug>` (FI) and `/en/projects/<slug>` (EN).
+
+## Core Services / Ydinpalvelut
+- Design (Design): Räätälöity visuaalinen suunnittelu — brändi, käyttöliittymä ja art direction. Custom visual design covering brand, UI and art direction.
+- Kuvitus & Sisältö (Illustration & Content): Kuvitus, teksti, valokuva ja sisältö, jotka kertovat selkeästi mitä yritys tekee. Illustration, copy, photography and content that communicate clearly.
+- Kehitys & Teknologia (Development & Technology): Moderni web-kehitys (Next.js, Sanity, Vercel), Lighthouse 95+, toimivat integraatiot. Modern web development with strong performance and working integrations.
+- Ylläpito (Maintenance): Jatkuva ylläpito, päivitykset, turvallisuus ja tekninen tuki. Ongoing maintenance, updates, security and technical support.
+- Analytiikka (Analytics): Datan mittaus, raportointi ja konversion optimointi (Matomo). Measurement, reporting and conversion optimisation based on evidence.
+- Automaatiot (Automation): Toistuvien prosessien automatisointi, integraatiot ja työnkulut, mukaan lukien AI. Automating repetitive workflows and integrations, including AI.
+
+## Target Audience / Kohderyhmä
+Cusco palvelee ensisijaisesti suomalaisia yrityksiä, jotka tarvitsevat räätälöidyt, korkealaatuiset verkkosivut (pääkieli suomi). Studio toimii myös kansainvälisten asiakkaiden kanssa englanniksi. The primary market is Finnish businesses seeking bespoke, high-quality websites (primary language Finnish); the studio also serves international clients in English. Cusco is a small, single-team studio handling design, content, development and maintenance end to end.
+
+## Technical Stack & Standards
+- Site framework: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
+- CMS: Sanity (headless, block-based page builder) with live preview / visual editing.
+- Localisation: next-intl, document-level i18n (fi + en); Finnish at root, English under `/en`.
+- Hosting: Vercel.
+- Analytics: Matomo (privacy-friendly). Speed Insights via Vercel.
+- Client project stack: Next.js, Sanity, Vercel, Matomo, Claude, Figma.
+- Standards: technical SEO, hreflang alternates, performance (Lighthouse 95+), accessibility, responsive design.
+
+## Contact / Yhteystiedot
+- Email: studio@cusco.fi
+- Phone: +358 440 277 202
+- Address: Pengerkatu 19, 00500 Helsinki, Finland
+- Hours: Ma–Pe / Mon–Fri 9–17
+- Contact page: [Ota yhteyttä (FI)](https://cusco.fi/yhteystiedot) · [Contact (EN)](https://cusco.fi/en/contact)
