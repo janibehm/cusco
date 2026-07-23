@@ -26,6 +26,15 @@ export function pagePath(key: PageKey, locale: Locale): string {
 }
 
 /**
+ * Path to a case study detail page. The detail route folder is `projects`, so
+ * English uses `/projects/<slug>`; Finnish is served at `/projektit/<slug>`
+ * (see the rewrite in `proxy.ts`). The slug itself is the same across locales.
+ */
+export function caseStudyPath(slug: string, locale: string): string {
+  return locale === 'fi' ? `/projektit/${slug}` : `/projects/${slug}`
+}
+
+/**
  * Translates an unprefixed pathname from one locale to another by swapping a
  * known localized slug for its counterpart (e.g. `/services` → `/palvelut`).
  *
@@ -35,6 +44,9 @@ export function pagePath(key: PageKey, locale: Locale): string {
  */
 export function localizePathname(pathname: string, from: Locale, to: Locale): string {
   if (pathname === '/') return '/'
+  // Case study detail pages: /projektit/<slug> (fi) ↔ /projects/<slug> (en).
+  const caseMatch = pathname.match(/^\/(?:projektit|projects)\/(.+)$/)
+  if (caseMatch) return caseStudyPath(caseMatch[1], to)
   const segment = pathname.replace(/^\//, '')
   for (const key of Object.keys(pageSlugs) as PageKey[]) {
     if (pageSlugs[key][from] === segment) {

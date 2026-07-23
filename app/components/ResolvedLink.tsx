@@ -1,5 +1,7 @@
 'use client'
 
+import {useLocale} from 'next-intl'
+
 import {Link} from '@/i18n/navigation'
 import {Link as SanityLink} from '@/sanity.types'
 import {linkResolver} from '@/sanity/lib/utils'
@@ -13,7 +15,14 @@ type ResolvedLinkProps = {
 }
 
 export default function ResolvedLink({link, children, className = '', style}: ResolvedLinkProps) {
-  const href = linkResolver(link)
+  const locale = useLocale()
+  let href = linkResolver(link)
+
+  // Case study links are stored as /projects/<slug>; show them under
+  // /projektit/<slug> in Finnish.
+  if (href && locale === 'fi' && /^\/projects\/[^/]+$/.test(href)) {
+    href = href.replace('/projects/', '/projektit/')
+  }
 
   if (!href) {
     return <span className={className} style={style}>{children}</span>
