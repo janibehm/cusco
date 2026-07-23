@@ -209,12 +209,12 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
         {caseHref && (
           <Link
             href={caseHref}
-            className="mt-4 inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
+            className="group/case mt-4 inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
           >
             {t('readCaseStudy')}
             <span
               aria-hidden
-              className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+              className="inline-block transition-transform duration-200 group-hover/case:translate-x-1"
             >
               →
             </span>

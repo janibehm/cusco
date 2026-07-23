@@ -109,12 +109,12 @@ function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolea
         <div className="mt-4">
           <ResolvedLink
             link={project.link ?? undefined}
-            className="inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
+            className="group/case inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
           >
             Lue case study
             <span
               aria-hidden
-              className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+              className="inline-block transition-transform duration-200 group-hover/case:translate-x-1"
             >
               →
             </span>
