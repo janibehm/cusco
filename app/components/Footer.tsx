@@ -49,9 +49,6 @@ export default function Footer() {
               </Link>
             ))}
           </nav>
-          <div className="text-[14px] text-white/50">
-            Y-tunnus: 3579747-8
-          </div>
         </div>
 
         <div className="h-px bg-white/10" />
