@@ -16,9 +16,11 @@ type ResolvedLinkProps = {
   style?: React.CSSProperties
   /** Internal path used when the link has no resolvable target. */
   fallback?: string
+  /** Accessible name, needed when the link's children are non-textual (e.g. an image/preview). */
+  ariaLabel?: string
 }
 
-export default function ResolvedLink({link, children, className = '', style, fallback}: ResolvedLinkProps) {
+export default function ResolvedLink({link, children, className = '', style, fallback, ariaLabel}: ResolvedLinkProps) {
   const locale = useLocale() as Locale
   let href = linkResolver(link) || fallback || null
 
@@ -45,6 +47,7 @@ export default function ResolvedLink({link, children, className = '', style, fal
         rel="noopener noreferrer"
         className={className}
         style={style}
+        aria-label={ariaLabel}
       >
         {children}
       </a>
@@ -52,7 +55,7 @@ export default function ResolvedLink({link, children, className = '', style, fal
   }
 
   return (
-    <Link href={href} className={className} style={style}>
+    <Link href={href} className={className} style={style} aria-label={ariaLabel}>
       {children}
     </Link>
   )

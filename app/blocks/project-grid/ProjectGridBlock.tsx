@@ -96,7 +96,11 @@ function ProjectEntry({project, reverse}: {project: ProjectItem; reverse: boolea
       </div>
 
       <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
-        <ResolvedLink link={project.link ?? undefined} className="block">
+        <ResolvedLink
+          link={project.link ?? undefined}
+          className="block"
+          ariaLabel={project.name ? `Lue case study: ${project.name}` : 'Lue case study'}
+        >
           <SitePreview
             url={url}
             host={host}
