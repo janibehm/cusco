@@ -56,7 +56,7 @@ export default function Footer() {
 
         <div className="h-px bg-white/10" />
 
-        <div className="flex flex-col gap-3 py-6 font-mono text-[11px] tracking-[0.06em] uppercase text-white/40 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 py-6 font-mono text-[11px] tracking-[0.06em] uppercase text-white/55 md:flex-row md:items-center md:justify-between">
           <span>© {year} Cusco</span>
           <span>
             HELSINKI <HelsinkiClock />
