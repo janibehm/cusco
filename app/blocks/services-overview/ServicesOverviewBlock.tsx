@@ -34,7 +34,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
             <Link
               key={service._key}
               href={service.number ? `${servicesPath}#palvelu-${service.number}` : servicesPath}
-              className="group/service block h-full"
+              className="block h-full"
             >
               <div
                 className={`cursor-pointer px-0 py-8 md:px-8 md:py-10 flex flex-col h-full ${
@@ -71,7 +71,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
                   {service.description}
                 </div>
                 <div className="mt-auto pt-6">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein">
+                  <span className="group/service inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein">
                     LUE LISÄÄ
                     <span
                       aria-hidden
