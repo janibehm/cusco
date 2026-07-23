@@ -73,5 +73,5 @@ studio/
 - `npm run start` — Start production server
 - `npm run lint` — Run ESLint
 - `npm run sanity:typegen` — Generate Sanity TypeScript types
-# company-website
-# company-website
+# cusco
+
