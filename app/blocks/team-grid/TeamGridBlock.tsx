@@ -1,5 +1,6 @@
 import {useTranslations} from 'next-intl'
 
+import {AnimatedQuote} from '@/app/blocks/manifesto/AnimatedQuote'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
 import SanityImage from '@/app/components/SanityImage'
 import HelsinkiTime from '@/app/blocks/team-grid/HelsinkiTime'
@@ -39,9 +40,10 @@ export default function TeamGridBlock({block}: TeamGridProps) {
           {/* Two columns — wide statement + narrow contact info & time */}
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
             {block.body && (
-              <p className="whitespace-pre-line font-medium text-[clamp(26px,3.2vw,42px)] leading-[1.14] tracking-[-0.02em] text-white">
-                {block.body}
-              </p>
+              <AnimatedQuote
+                text={block.body}
+                className="whitespace-pre-line font-medium text-[clamp(26px,3.2vw,42px)] leading-[1.14] tracking-[-0.02em] text-white"
+              />
             )}
 
             <div>
