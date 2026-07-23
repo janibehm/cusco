@@ -6,15 +6,11 @@ import {routing} from '@/i18n/routing'
 
 /**
  * Absolute site origin used for canonical + hreflang URLs. Prefer an explicit
- * `NEXT_PUBLIC_SITE_URL` (e.g. a custom domain); otherwise fall back to Vercel's
- * auto-provided production domain so the deployed site always has absolute URLs
- * without any manual env setup. Empty only in local dev.
+ * `NEXT_PUBLIC_SITE_URL` override; otherwise default to the production domain so
+ * canonical/hreflang always point at cusco.fi — even when the page is served
+ * from a *.vercel.app URL, which is the correct SEO setup.
  */
-export const siteBaseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : '')
+export const siteBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cusco.fi'
 
 const base = siteBaseUrl
 
