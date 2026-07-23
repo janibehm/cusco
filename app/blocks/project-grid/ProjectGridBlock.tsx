@@ -143,7 +143,10 @@ function ProjectCtaCard({title, label, link}: CtaCardProps) {
       // tall (border + py-2.5 + a 10px dot row). Offset the CTA down by that much
       // and give it the video's 16/10 ratio so it lines up with the video area,
       // not the frame.
-      className="group mt-[32px] flex aspect-[16/10] flex-col justify-end self-start bg-klein p-[clamp(24px,2.4vw,40px)] text-white"
+      // IKB texture layered over the klein background — the solid blue stays
+      // visible as a fallback if the image fails to load.
+      className="group mt-[32px] flex aspect-[16/10] flex-col justify-end self-start bg-klein bg-cover bg-center p-[clamp(24px,2.4vw,40px)] text-white"
+      style={{backgroundImage: "url('/IKB_texture.webp')"}}
     >
       <span>
         <span className="block max-w-[16ch] font-semibold text-[clamp(28px,3vw,44px)] leading-[1.0] tracking-[-0.03em]">
