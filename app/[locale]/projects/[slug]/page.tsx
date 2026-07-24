@@ -12,7 +12,7 @@ import {client} from '@/sanity/lib/client'
 import {sanityFetch} from '@/sanity/lib/live'
 import {hreflangAlternates} from '@/app/seo'
 import {routing, type Locale} from '@/i18n/routing'
-import {pagePath} from '@/i18n/pages'
+import {caseStudyPath, pagePath} from '@/i18n/pages'
 
 type Props = {
   params: Promise<{slug: string; locale: string}>
@@ -255,7 +255,7 @@ export default async function ProjectPage({params}: Props) {
               {t('nextProject')}
             </div>
             <Link
-              href={`/projects/${next.slug}`}
+              href={next.slug ? caseStudyPath(next.slug, locale as Locale) : projectsHref}
               className="group grid grid-cols-1 items-center gap-[clamp(24px,4vw,72px)] lg:grid-cols-[1fr_minmax(0,1.1fr)]"
             >
               <div>
