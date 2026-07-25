@@ -167,19 +167,35 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
           </p>
         )}
         {lead && <p className="mb-8 max-w-[440px] text-[15px] leading-[1.55] text-muted">{lead}</p>}
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
-          >
-            {t('visitSite')}
-            <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
-              ↗
-            </span>
-          </a>
-        )}
+        <div className="flex flex-col items-start gap-3">
+          {url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/visit inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
+            >
+              {t('visitSite')}
+              <span aria-hidden className="inline-block transition-transform group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5">
+                ↗
+              </span>
+            </a>
+          )}
+          {caseHref && (
+            <Link
+              href={caseHref}
+              className="group/case inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
+            >
+              {t('readCaseStudy')}
+              <span
+                aria-hidden
+                className="inline-block transition-transform duration-200 group-hover/case:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
+          )}
+        </div>
       </div>
 
       <div className={reverse ? 'lg:order-1' : 'lg:order-2'}>
@@ -205,20 +221,6 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
             name={project.title ?? undefined}
             frame={false}
           />
-        )}
-        {caseHref && (
-          <Link
-            href={caseHref}
-            className="group/case mt-4 inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-klein"
-          >
-            {t('readCaseStudy')}
-            <span
-              aria-hidden
-              className="inline-block transition-transform duration-200 group-hover/case:translate-x-1"
-            >
-              →
-            </span>
-          </Link>
         )}
       </div>
     </div>
