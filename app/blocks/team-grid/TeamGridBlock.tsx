@@ -91,13 +91,13 @@ export default function TeamGridBlock({block}: TeamGridProps) {
               {block.members.map((member) => (
                 <div key={member._key} className="sm:max-w-[320px]">
                   <div className="flex items-center gap-4">
-                    <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-full bg-[#0d0d0d]">
+                    <div className="relative h-[72px] w-[72px] shrink-0 isolate overflow-hidden rounded-full bg-[#0d0d0d]">
                       {member.image?.asset ? (
                         <SanityImage
                           id={member.image.asset._ref}
                           alt={member.image.alt || member.name || ''}
                           mode="cover"
-                          className="absolute inset-0 h-full w-full object-cover"
+                          className="absolute inset-0 h-full w-full rounded-full object-cover"
                         />
                       ) : (
                         <div
