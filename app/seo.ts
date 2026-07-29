@@ -31,8 +31,12 @@ type AlternatesArgs = {
   docId?: string
   /** Current document's language + slug. */
   current: {language: string; slug: string}
-  /** Maps a slug to its path within a locale, e.g. (s) => `/projects/${s}`. */
-  toPath: (slug: string) => string
+  /**
+   * Maps a slug to its path within a locale. Receives the target `language` too,
+   * so paths whose segment differs per locale (e.g. `/projektit` vs `/projects`)
+   * resolve correctly for each hreflang entry.
+   */
+  toPath: (slug: string, language: string) => string
 }
 
 /**
@@ -46,14 +50,14 @@ export async function hreflangAlternates({
   toPath,
 }: AlternatesArgs): Promise<Metadata['alternates']> {
   const languages: Record<string, string> = {
-    [current.language]: `${base}${localePath(current.language, toPath(current.slug))}`,
+    [current.language]: `${base}${localePath(current.language, toPath(current.slug, current.language))}`,
   }
 
   if (docId) {
     const data = await client.fetch(translationsQuery, {id: docId})
     for (const t of data?.translations ?? []) {
       if (t?.language && t?.slug && t.language !== current.language) {
-        languages[t.language] = `${base}${localePath(t.language, toPath(t.slug))}`
+        languages[t.language] = `${base}${localePath(t.language, toPath(t.slug, t.language))}`
       }
     }
   }

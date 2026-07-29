@@ -198,7 +198,8 @@ export const getPageQuery = defineQuery(`
 export const allPagesQuery = defineQuery(`
   *[_type == 'page' && defined(slug.current)]{
     "slug": slug.current,
-    "language": coalesce(language, "fi")
+    "language": coalesce(language, "fi"),
+    _updatedAt
   }
 `)
 
@@ -211,7 +212,8 @@ export const getProjectQuery = defineQuery(`
 export const allProjectsQuery = defineQuery(`
   *[_type == 'project' && defined(slug.current)]{
     "slug": slug.current,
-    "language": coalesce(language, "fi")
+    "language": coalesce(language, "fi"),
+    _updatedAt
   }
 `)
 

@@ -40,7 +40,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     alternates: await hreflangAlternates({
       docId: project._id,
       current: {language: locale, slug},
-      toPath: (s) => `/projects/${s}`,
+      toPath: (s, language) => caseStudyPath(s, language),
     }),
   }
 }
