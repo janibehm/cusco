@@ -102,10 +102,14 @@ export default async function RootLayout({
                 <DraftModeToast />
                 {/*  Enable Visual Editing, only to be rendered when Draft Mode is enabled */}
                 <VisualEditing />
+                {/* <SanityLive> keeps sanityFetch calls live. Only render it in
+                    Draft Mode (editor preview) — in production it would open a
+                    browser connection to Sanity's Live Content API, which fails
+                    CORS from cusco.fi and isn't needed (content updates on
+                    rebuild). */}
+                <SanityLive onError={handleError} />
               </>
             )}
-            {/* The <SanityLive> component is responsible for making all sanityFetch calls in your application live, so should always be rendered. */}
-            <SanityLive onError={handleError} />
             <Header />
             <main className="relative z-0">{children}</main>
             <Footer />
