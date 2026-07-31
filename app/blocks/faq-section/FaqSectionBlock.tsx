@@ -1,7 +1,9 @@
 'use client'
 
 import {useState} from 'react'
+import type {PortableTextBlock} from 'next-sanity'
 import {BlockContainer} from '@/app/blocks/BlockLayout'
+import CaseStudyBody from '@/app/components/CaseStudyBody'
 import {ExtractPageBuilderType} from '@/sanity/lib/types'
 
 type FaqSectionProps = {
@@ -61,11 +63,9 @@ export default function FaqSectionBlock({block}: FaqSectionProps) {
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
-                  {isOpen && item.answer && (
-                    <div className="pb-8 pl-[72px] max-w-[780px]">
-                      <p className="text-[clamp(17px,1.25vw,19px)] leading-[1.5] tracking-[-0.005em] text-muted">
-                        {item.answer}
-                      </p>
+                  {isOpen && item.answer && item.answer.length > 0 && (
+                    <div className="pb-8 pl-[72px] max-w-[780px] text-muted">
+                      <CaseStudyBody value={item.answer as unknown as PortableTextBlock[]} />
                     </div>
                   )}
                 </div>

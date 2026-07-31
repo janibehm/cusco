@@ -34,7 +34,12 @@ export const faqSection = defineType({
           type: 'object',
           fields: [
             defineField({name: 'question', type: 'string', title: 'Question'}),
-            defineField({name: 'answer', type: 'text', title: 'Answer', rows: 4}),
+            defineField({
+              name: 'answer',
+              type: 'blockContentTextOnly',
+              title: 'Answer',
+              description: 'Supports formatting: bullet/numbered lists, bold, italic, headings.',
+            }),
           ],
           preview: {
             select: {title: 'question'},

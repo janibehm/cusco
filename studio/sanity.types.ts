@@ -130,7 +130,7 @@ export type FaqSection = {
   body?: string;
   items?: Array<{
     question?: string;
-    answer?: string;
+    answer?: BlockContentTextOnly;
     _key: string;
   }>;
 };
