@@ -13,4 +13,9 @@ export const {sanityFetch, SanityLive} = defineLive({
   serverToken: token,
   // Required for stand-alone live previews, the token is only shared to the browser if it's a valid Next.js Draft Mode session
   browserToken: token,
+  // In production sanityFetch caches indefinitely and relies on <SanityLive> (a
+  // browser connection) to revalidate. Add time-based revalidation so published
+  // content also refreshes automatically within ~60s without a redeploy, even
+  // when no one has the site open.
+  fetchOptions: {revalidate: 60},
 })

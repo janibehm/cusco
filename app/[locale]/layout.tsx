@@ -23,6 +23,11 @@ import {siteBaseUrl} from '@/app/seo'
 import {handleError} from '@/app/client-utils'
 import {routing} from '@/i18n/routing'
 
+// Re-generate pages at most every 60s (ISR) so published Sanity content — incl.
+// the plain client.fetch calls for settings/metadata — refreshes automatically
+// without a redeploy. sanityFetch content is handled by defineLive's fetchOptions.
+export const revalidate = 60
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}))
 }
