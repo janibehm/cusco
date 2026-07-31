@@ -102,14 +102,13 @@ export default async function RootLayout({
                 <DraftModeToast />
                 {/*  Enable Visual Editing, only to be rendered when Draft Mode is enabled */}
                 <VisualEditing />
-                {/* <SanityLive> keeps sanityFetch calls live. Only render it in
-                    Draft Mode (editor preview) — in production it would open a
-                    browser connection to Sanity's Live Content API, which fails
-                    CORS from cusco.fi and isn't needed (content updates on
-                    rebuild). */}
-                <SanityLive onError={handleError} />
               </>
             )}
+            {/* <SanityLive> keeps sanityFetch content live and, on publish,
+                revalidates the statically-cached public pages — so it must run in
+                production, not only in Draft Mode. Requires cusco.fi + www to be
+                added to the Sanity project's CORS origins. */}
+            <SanityLive onError={handleError} />
             <Header />
             <main className="relative z-0">{children}</main>
             <Footer />
