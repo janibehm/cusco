@@ -21,6 +21,12 @@ export const servicesOverview = defineType({
       rows: 3,
     }),
     defineField({
+      name: 'readMoreLabel',
+      title: 'Read More Label',
+      type: 'string',
+      description: 'Link label shown on each service card, e.g. "Lue lisää" / "Read more".',
+    }),
+    defineField({
       name: 'services',
       title: 'Services',
       type: 'array',

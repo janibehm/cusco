@@ -1613,6 +1613,13 @@
           },
           "optional": true
         },
+        "readMoreLabel": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
         "services": {
           "type": "objectAttribute",
           "value": {

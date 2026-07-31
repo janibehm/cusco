@@ -72,7 +72,7 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
                 </div>
                 <div className="mt-auto pt-6">
                   <span className="group/service inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.04em] text-klein">
-                    LUE LISÄÄ
+                    {block.readMoreLabel || 'Lue lisää'}
                     <span
                       aria-hidden
                       className="inline-block transition-transform duration-200 group-hover/service:translate-x-1"

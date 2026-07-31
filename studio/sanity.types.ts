@@ -275,6 +275,7 @@ export type ServicesOverview = {
   previewTitle?: string;
   heading?: string;
   body?: string;
+  readMoreLabel?: string;
   services?: Array<{
     number?: string;
     title?: string;
