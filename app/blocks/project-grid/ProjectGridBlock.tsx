@@ -73,7 +73,7 @@ function ProjectRow({
       }`}
     >
       <div className={reverse ? 'lg:order-2' : 'lg:order-1'}>
-        <h3 className="mb-6 font-normal text-[clamp(40px,5.2vw,80px)] leading-[0.96] tracking-[-0.04em]">
+        <h3 className="mb-6 font-medium text-[clamp(40px,5.2vw,80px)] leading-[0.96] tracking-[-0.04em]">
           {project.name}
         </h3>
         <div className="flex flex-col items-start gap-3">
