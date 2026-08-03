@@ -16,12 +16,12 @@ export default function ProjectGridBlock({block}: ProjectGridProps) {
   if (!projects.length) return null
 
   return (
-    <section className="pt-[clamp(64px,9vh,110px)]">
+    <section className="pt-[clamp(64px,9vh,110px)] pb-[100px]">
       <BlockContainer>
         {(block.heading || block.allProjectsLabel) && (
-          <div className="flex items-baseline justify-between border-b border-ink pb-2">
+          <div className="flex items-baseline justify-between mb-14">
             {block.heading && (
-              <h2 className="font-medium text-[clamp(28px,3.2vw,48px)] leading-[1.04] tracking-[-0.025em]">
+              <h2 className="font-semibold text-[clamp(40px,5.5vw,88px)] leading-[0.96] tracking-[-0.035em]">
                 {block.heading}
               </h2>
             )}
@@ -36,22 +36,30 @@ export default function ProjectGridBlock({block}: ProjectGridProps) {
           </div>
         )}
 
-        <div>
-          {projects.map((project, index) => (
-            <div
-              key={project._key}
-              className={index < projects.length - 1 ? 'border-b border-hair' : ''}
-            >
-              <ProjectRow project={project} reverse={index % 2 === 1} />
-            </div>
-          ))}
+        <div className="border-t border-ink">
+          {projects.map((project, index) => {
+            const isLast = index === projects.length - 1
+            return (
+              <div key={project._key} className={isLast ? '' : 'border-b border-hair'}>
+                <ProjectRow project={project} reverse={index % 2 === 1} last={isLast} />
+              </div>
+            )
+          })}
         </div>
       </BlockContainer>
     </section>
   )
 }
 
-function ProjectRow({project, reverse}: {project: Project; reverse: boolean}) {
+function ProjectRow({
+  project,
+  reverse,
+  last,
+}: {
+  project: Project
+  reverse: boolean
+  last: boolean
+}) {
   const t = useTranslations('ProjectGrid')
   // `url` and `previewVideoUrl` are optional fields; access them defensively so
   // the block keeps compiling before Sanity typegen runs.
@@ -59,9 +67,13 @@ function ProjectRow({project, reverse}: {project: Project; reverse: boolean}) {
   const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''
 
   return (
-    <div className="grid grid-cols-1 items-center gap-[clamp(24px,4vw,72px)] py-[clamp(48px,7vh,80px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+    <div
+      className={`grid grid-cols-1 items-center gap-[clamp(24px,4vw,72px)] pt-[clamp(48px,7vh,80px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] ${
+        last ? '' : 'pb-[clamp(48px,7vh,80px)]'
+      }`}
+    >
       <div className={reverse ? 'lg:order-2' : 'lg:order-1'}>
-        <h3 className="mb-6 font-semibold text-[clamp(40px,5.2vw,80px)] leading-[0.96] tracking-[-0.04em]">
+        <h3 className="mb-6 font-normal text-[clamp(40px,5.2vw,80px)] leading-[0.96] tracking-[-0.04em]">
           {project.name}
         </h3>
         <div className="flex flex-col items-start gap-3">

@@ -158,7 +158,7 @@ function ProjectRow({project, reverse}: {project: ProjectItem; reverse: boolean}
             </span>
           )}
         </div>
-        <h3 className="mb-5 font-semibold text-[clamp(40px,5.2vw,80px)] leading-[0.96] tracking-[-0.04em]">
+        <h3 className="mb-5 font-normal text-[clamp(40px,5.2vw,80px)] leading-[0.96] tracking-[-0.04em]">
           {project.title}
         </h3>
         {tagline && (
