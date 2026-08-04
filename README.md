@@ -74,4 +74,3 @@ studio/
 - `npm run lint` — Run ESLint
 - `npm run sanity:typegen` — Generate Sanity TypeScript types
 # cusco - company website
-
