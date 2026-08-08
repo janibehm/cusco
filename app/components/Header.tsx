@@ -5,7 +5,7 @@ import {useLocale, useTranslations} from 'next-intl'
 
 import {Link, usePathname, useRouter} from '@/i18n/navigation'
 import LanguageSwitcher from '@/app/components/LanguageSwitcher'
-import {pagePath} from '@/i18n/pages'
+import {navHref, navOrder} from '@/i18n/pages'
 import type {Locale} from '@/i18n/routing'
 
 export default function Header() {
@@ -15,13 +15,7 @@ export default function Header() {
   const t = useTranslations('Nav')
   const locale = useLocale() as Locale
 
-  const navLinks = [
-    {label: t('home'), href: '/'},
-    {label: t('projects'), href: pagePath('projects', locale)},
-    {label: t('services'), href: pagePath('services', locale)},
-    {label: t('about'), href: pagePath('about', locale)},
-    {label: t('contact'), href: pagePath('contact', locale)},
-  ]
+  const navLinks = navOrder.map((key) => ({label: t(key), href: navHref(key, locale)}))
 
   const isActiveLink = (href: string) => {
     if (href === '/') return pathname === '/'

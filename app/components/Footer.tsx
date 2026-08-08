@@ -2,7 +2,7 @@ import {useLocale, useTranslations} from 'next-intl'
 
 import HelsinkiClock from '@/app/components/HelsinkiClock'
 import {Link} from '@/i18n/navigation'
-import {pagePath} from '@/i18n/pages'
+import {navHref, navOrder, pagePath} from '@/i18n/pages'
 import type {Locale} from '@/i18n/routing'
 
 export default function Footer() {
@@ -10,12 +10,7 @@ export default function Footer() {
   const locale = useLocale() as Locale
   const year = new Date().getFullYear()
 
-  const siteLinks = [
-    {label: t('home'), href: '/'},
-    {label: t('about'), href: pagePath('about', locale)},
-    {label: t('services'), href: pagePath('services', locale)},
-    {label: t('contact'), href: pagePath('contact', locale)},
-  ]
+  const siteLinks = navOrder.map((key) => ({label: t(key), href: navHref(key, locale)}))
   return (
     <footer className="bg-ink text-white">
       <div className="section-container">

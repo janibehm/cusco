@@ -26,6 +26,21 @@ export function pagePath(key: PageKey, locale: Locale): string {
 }
 
 /**
+ * Primary navigation, in display order. The header and the footer both render
+ * this list, so the two can't drift out of sync — add or reorder entries here
+ * and both follow. Every key must exist in the `Nav` and `Footer` message
+ * namespaces.
+ */
+export const navOrder = ['home', 'projects', 'services', 'about', 'contact'] as const
+
+export type NavKey = (typeof navOrder)[number]
+
+/** Path for a nav entry. `home` is the locale root; the rest are marketing pages. */
+export function navHref(key: NavKey, locale: Locale): string {
+  return key === 'home' ? '/' : pagePath(key, locale)
+}
+
+/**
  * Path to a case study detail page. The detail route folder is `projects`, so
  * English uses `/projects/<slug>`; Finnish is served at `/projektit/<slug>`
  * (see the rewrite in `proxy.ts`). The slug itself is the same across locales.
