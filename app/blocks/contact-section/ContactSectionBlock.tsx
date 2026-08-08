@@ -14,6 +14,30 @@ type ContactSectionProps = {
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
+// Contact items are free-text label/value pairs in Sanity — an address, a phone
+// number, an email — so there is no dedicated email field to key off. Detect
+// addresses in the text instead. The capture group makes `split` keep the
+// matches, so surrounding text and line breaks survive intact.
+const EMAIL_SOURCE = String.raw`[\w.+-]+@[\w-]+\.[\w.-]*\w`
+const emailSplitPattern = new RegExp(`(${EMAIL_SOURCE})`, 'g')
+const emailExactPattern = new RegExp(`^${EMAIL_SOURCE}$`)
+
+function linkifyEmails(value: string) {
+  return value.split(emailSplitPattern).map((part, index) =>
+    emailExactPattern.test(part) ? (
+      <a
+        key={index}
+        href={`mailto:${part}`}
+        className="underline underline-offset-4 decoration-hair transition-colors hover:decoration-current"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}
+
 export default function ContactSectionBlock({block}: ContactSectionProps) {
   const t = useTranslations('ContactForm')
   const [status, setStatus] = useState<FormStatus>('idle')
@@ -75,7 +99,7 @@ export default function ContactSectionBlock({block}: ContactSectionProps) {
                     item.highlighted ? 'text-klein' : 'text-ink'
                   }`}
                 >
-                  {item.value}
+                  {item.value ? linkifyEmails(item.value) : null}
                 </div>
               </div>
             ))}
