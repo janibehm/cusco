@@ -37,8 +37,11 @@ export default function ServicesOverviewBlock({block}: ServicesOverviewProps) {
               className="block h-full"
             >
               <div
-                className={`cursor-pointer px-0 py-8 md:px-8 md:py-10 flex flex-col h-full ${
-                  i < (block.services?.length ?? 0) - 1 ? 'border-b md:border-b-0 md:border-r border-hair' : ''
+                className={`cursor-pointer px-0 py-8 md:px-8 md:py-10 flex flex-col h-full border-hair ${
+                  i < (block.services?.length ?? 0) - 1 ? 'border-b md:border-b-0' : ''
+                } ${
+                  // No divider on the last column — it would sit on the grid's right edge.
+                  i < (block.services?.length ?? 0) - 1 && i % 3 !== 2 ? 'md:border-r' : ''
                 }`}
               >
                 <div className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-muted mb-4">
