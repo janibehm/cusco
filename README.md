@@ -2,6 +2,7 @@
 
 A Next.js + Sanity CMS website for Cusco with a block-based page builder system.
 
+
 ## Features
 
 - **Next.js 16** with App Router
