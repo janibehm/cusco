@@ -12,6 +12,9 @@ export const pageSlugs = {
   services: {fi: 'palvelut', en: 'services'},
   about: {fi: 'meista', en: 'about'},
   contact: {fi: 'yhteystiedot', en: 'contact'},
+  // Juridinen sivu: staattinen reitti, ei Sanity-dokumentti. Ei kuulu
+  // paanavigaatioon (navOrder), vain footerin alariville.
+  privacy: {fi: 'tietosuoja', en: 'privacy'},
 } satisfies Record<string, Record<Locale, string>>
 
 export type PageKey = keyof typeof pageSlugs
