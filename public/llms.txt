@@ -16,8 +16,8 @@ Case study detail pages: `/projektit/<slug>` (FI) and `/en/projects/<slug>` (EN)
 ## Core Services / Ydinpalvelut
 - Design (Design): Räätälöity visuaalinen suunnittelu — brändi, käyttöliittymä ja art direction. Custom visual design covering brand, UI and art direction.
 - Kuvitus & Sisältö (Illustration & Content): Kuvitus, teksti, valokuva ja sisältö, jotka kertovat selkeästi mitä yritys tekee. Illustration, copy, photography and content that communicate clearly.
-- Kehitys & Teknologia (Development & Technology): Moderni web-kehitys (Next.js, Sanity, Vercel), Lighthouse 95+, toimivat integraatiot. Modern web development with strong performance and working integrations.
-- Ylläpito (Maintenance): Jatkuva ylläpito, päivitykset, turvallisuus ja tekninen tuki. Ongoing maintenance, updates, security and technical support.
+- Kehitys & Teknologia (Development & Technology): Moderni web-kehitys (Next.js, Sanity, Vercel) sekä WordPress-kehitys, Lighthouse 95+, toimivat integraatiot. Modern web development (Next.js, Sanity, Vercel) and WordPress development with strong performance and working integrations.
+- Ylläpito (Maintenance): Jatkuva ylläpito, päivitykset, turvallisuus ja tekninen tuki, myös WordPress-sivustoille. Ongoing maintenance, updates, security and technical support, including WordPress sites.
 - Analytiikka (Analytics): Datan mittaus, raportointi ja konversion optimointi (Matomo). Measurement, reporting and conversion optimisation based on evidence.
 - Automaatiot (Automation): Toistuvien prosessien automatisointi, integraatiot ja työnkulut, mukaan lukien AI. Automating repetitive workflows and integrations, including AI.
 
@@ -30,7 +30,7 @@ Cusco palvelee ensisijaisesti suomalaisia yrityksiä, jotka tarvitsevat räätä
 - Localisation: next-intl, document-level i18n (fi + en); Finnish at root, English under `/en`.
 - Hosting: Vercel.
 - Analytics: Matomo (privacy-friendly). Speed Insights via Vercel.
-- Client project stack: Next.js, Sanity, Vercel, Matomo, Claude, Figma.
+- Client project stack: Next.js, Sanity, WordPress, Vercel, Matomo, Claude, Figma.
 - Standards: technical SEO, hreflang alternates, performance (Lighthouse 95+), accessibility, responsive design.
 
 ## Contact / Yhteystiedot

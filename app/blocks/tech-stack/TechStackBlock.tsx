@@ -28,7 +28,11 @@ export default function TechStackBlock({block}: TechStackProps) {
           )}
         </div>
         {block.technologies && block.technologies.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-ink border-b border-b-ink">
+          <div
+            className={`grid grid-cols-2 md:grid-cols-3 ${
+              block.technologies.length === 7 ? 'lg:grid-cols-7' : 'lg:grid-cols-6'
+            } border-t border-ink border-b border-b-ink`}
+          >
             {block.technologies.map((tech, i) => (
               <div
                 key={tech._key}
