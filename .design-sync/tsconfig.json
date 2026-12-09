@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "baseUrl": "..",
+    "jsx": "react-jsx",
+    "paths": {
+      "@/i18n/navigation": ["./.design-sync/shims/i18n-navigation.tsx"],
+      "@/sanity/lib/api": ["./.design-sync/shims/sanity-api.ts"],
+      "next-sanity": ["./.design-sync/shims/next-sanity.ts"],
+      "@/*": ["./*"]
+    }
+  }
+}

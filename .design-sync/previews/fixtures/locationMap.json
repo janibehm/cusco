@@ -1,0 +1,16 @@
+{
+  "_key": "contactLocation",
+  "_type": "locationMap",
+  "address": "Pengerkatu 19 · 00500 Helsinki",
+  "coordinates": "60.184° N, 24.956 E",
+  "eyebrow": "⌖ STUDIO",
+  "heading": "Kallio, Helsinki.",
+  "mapImage": {
+    "_type": "image",
+    "alt": "lokaatio kartta",
+    "asset": {
+      "_ref": "image-f02e02dc4916903ce432401f7fc9d8812a37cbb2-336x370-svg",
+      "_type": "reference"
+    }
+  }
+}

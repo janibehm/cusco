@@ -1,0 +1,39 @@
+{
+  "_key": "contactSection",
+  "_type": "contactSection",
+  "availabilityDescription": "2 projects, summer 2026",
+  "availabilityTitle": "● AVAILABILITY",
+  "body": "We usually reply by the next day. All fields except company are required.",
+  "budgetOptions": [
+    "5 000 €",
+    "5—12 000 €",
+    "12—25 000 €",
+    "25 000 € +",
+    "Not sure yet"
+  ],
+  "contactItems": [
+    {
+      "_key": "c1",
+      "_type": "object",
+      "highlighted": true,
+      "label": "Email",
+      "value": "studio@cusco.fi"
+    },
+    {
+      "_key": "c2",
+      "_type": "object",
+      "highlighted": false,
+      "label": "Phone",
+      "value": "+358 45 4914 168"
+    }
+  ],
+  "heading": "Tell us about",
+  "headingEmphasis": "your project.",
+  "serviceOptions": [
+    "Design & Development",
+    "Illustration & Content",
+    "Maintenance",
+    "Analytics",
+    "Automation"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "projectId": "f4406b81-2293-48b6-94f3-ef506f67f53d",
+  "shape": "package",
+  "pkg": "company-website",
+  "globalName": "CuscoBlocks",
+  "entry": "./.design-sync/entry.ts",
+  "tsconfig": ".design-sync/tsconfig.json",
+  "buildCmd": "node .design-sync/build-css.mjs",
+  "cssEntry": ".design-sync/.cache/site.css",
+  "extraFonts": [
+    ".design-sync/fonts/fonts.css"
+  ],
+  "provider": {
+    "component": "NextIntlClientProvider",
+    "props": {
+      "locale": "en",
+      "timeZone": "Europe/Helsinki",
+      "messages": {
+        "$ref": "messagesEn"
+      }
+    }
+  },
+  "componentSrcMap": {
+    "AboutHeroBlock": "app/blocks/about-hero/AboutHeroBlock.tsx",
+    "ContactHeroBlock": "app/blocks/contact-hero/ContactHeroBlock.tsx",
+    "ContactSectionBlock": "app/blocks/contact-section/ContactSectionBlock.tsx",
+    "CtaBandBlock": "app/blocks/cta-band/CtaBandBlock.tsx",
+    "FaqSectionBlock": "app/blocks/faq-section/FaqSectionBlock.tsx",
+    "FeatureColumnsBlock": "app/blocks/feature-columns/FeatureColumnsBlock.tsx",
+    "HomeHeroBlock": "app/blocks/home-hero/HomeHeroBlock.tsx",
+    "InfoBandBlock": "app/blocks/info-band/InfoBandBlock.tsx",
+    "LocationMapBlock": "app/blocks/location-map/LocationMapBlock.tsx",
+    "ManifestoBlock": "app/blocks/manifesto/ManifestoBlock.tsx",
+    "PageHeroBlock": "app/blocks/page-hero/PageHeroBlock.tsx",
+    "PrinciplesListBlock": "app/blocks/principles-list/PrinciplesListBlock.tsx",
+    "ProcessGridBlock": "app/blocks/process-grid/ProcessGridBlock.tsx",
+    "ProjectGridBlock": "app/blocks/project-grid/ProjectGridBlock.tsx",
+    "ProjectsShowcaseBlock": "app/blocks/projects-showcase/ProjectsShowcaseBlock.tsx",
+    "RectangleCarouselBandBlock": "app/blocks/rectangle-carousel-band/RectangleCarouselBandBlock.tsx",
+    "ServiceDetailBlock": "app/blocks/service-detail/ServiceDetailBlock.tsx",
+    "ServiceHeroBlock": "app/blocks/service-hero/ServiceHeroBlock.tsx",
+    "ServicesOverviewBlock": "app/blocks/services-overview/ServicesOverviewBlock.tsx",
+    "TeamGridBlock": "app/blocks/team-grid/TeamGridBlock.tsx",
+    "TechStackBlock": "app/blocks/tech-stack/TechStackBlock.tsx"
+  },
+  "dtsPropsFor": {
+    "AboutHeroBlock": "block: {\n  _key: string;\n  _type: \"aboutHero\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading: string;\n  headingEmphasis?: string;\n  body?: string;\n  video: null | ({\n    asset: null | ({\n      url: string;\n      mimeType: string;\n    });\n  });\n  enableAnimation?: boolean;\n};",
+    "ContactHeroBlock": "block: {\n  _key: string;\n  _type: \"contactHero\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading: string;\n  headingEmphasis?: string;\n  body?: string;\n  video: null | ({\n    asset: null | ({\n      url: string;\n      mimeType: string;\n    });\n  });\n  enableAnimation?: boolean;\n};",
+    "ContactSectionBlock": "block: {\n  _key: string;\n  _type: \"contactSection\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  headingEmphasis?: string;\n  body?: string;\n  contactItems?: Array<{\n    label?: string;\n    value?: string;\n    highlighted?: boolean;\n    _key: string;\n  }>;\n  socialLinks?: Array<{\n    label?: string;\n    url?: string;\n    _key: string;\n  }>;\n  availabilityTitle?: string;\n  availabilityDescription?: string;\n  availabilityDetail?: string;\n  serviceOptions?: string[];\n  budgetOptions?: string[];\n};",
+    "CtaBandBlock": "block: {\n  _key: string;\n  _type: \"ctaBand\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading: string;\n  headingEmphasis?: string;\n  button: null | ({\n    _type: \"button\";\n    buttonText?: string;\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n  });\n};",
+    "FaqSectionBlock": "block: {\n  _key: string;\n  _type: \"faqSection\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  body?: string;\n  items?: Array<{\n    question?: string;\n    answer?: Array<{\n      children?: unknown[];\n      style?: \"normal\" | \"h2\" | \"h3\" | \"h4\" | \"blockquote\";\n      listItem?: \"number\" | \"bullet\";\n      markDefs?: null;\n      level?: number;\n      _type: \"block\";\n      _key: string;\n    }>;\n    _key: string;\n  }>;\n};",
+    "FeatureColumnsBlock": "block: {\n  _key: string;\n  _type: \"featureColumns\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  headingAccent?: string;\n  body?: string;\n  features?: Array<{\n    title?: string;\n    description?: string;\n    _key: string;\n  }>;\n  price?: string;\n  ctaText?: string;\n  button: null | ({\n    _type: \"button\";\n    buttonText?: string;\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n  });\n  buttonNote?: string;\n};",
+    "HomeHeroBlock": "block: {\n  _key: string;\n  _type: \"homeHero\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading: string;\n  headingEmphasis?: string;\n  body?: string;\n  primaryButton: null | ({\n    _type: \"button\";\n    buttonText?: string;\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n  });\n  secondaryButton: null | ({\n    _type: \"button\";\n    buttonText?: string;\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n  });\n  video: null | ({\n    asset: null | ({\n      url: string;\n      mimeType: string;\n    });\n  });\n  poster?: {\n    asset?: {\n      _ref: string;\n      _type: \"reference\";\n      _weak?: boolean;\n    };\n    media?: unknown;\n    hotspot?: {\n      _type: \"sanity.imageHotspot\";\n      x: number;\n      y: number;\n      height: number;\n      width: number;\n    };\n    crop?: {\n      _type: \"sanity.imageCrop\";\n      top: number;\n      bottom: number;\n      left: number;\n      right: number;\n    };\n    _type: \"image\";\n  };\n  stats?: Array<{\n    code?: string;\n    label?: string;\n    value?: string;\n    _key: string;\n  }>;\n  posterUrl: null | string;\n};",
+    "LocationMapBlock": "block: {\n  _key: string;\n  _type: \"locationMap\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  address?: string;\n  details?: string;\n  coordinates?: string;\n  mapImage?: {\n    asset?: {\n      _ref: string;\n      _type: \"reference\";\n      _weak?: boolean;\n    };\n    media?: unknown;\n    hotspot?: {\n      _type: \"sanity.imageHotspot\";\n      x: number;\n      y: number;\n      height: number;\n      width: number;\n    };\n    crop?: {\n      _type: \"sanity.imageCrop\";\n      top: number;\n      bottom: number;\n      left: number;\n      right: number;\n    };\n    alt?: string;\n    _type: \"image\";\n  };\n};",
+    "ManifestoBlock": "block: {\n  _key: string;\n  _type: \"manifesto\";\n  previewTitle?: string;\n  eyebrow?: string;\n  note?: string;\n  quote: string;\n  values?: Array<{\n    title?: string;\n    description?: string;\n    _key: string;\n  }>;\n};",
+    "PageHeroBlock": "block: {\n  _key: string;\n  _type: \"pageHero\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading: string;\n  headingEmphasis?: string;\n  body?: string;\n  video: null | ({\n    asset: null | ({\n      url: string;\n      mimeType: string;\n    });\n  });\n  enableAnimation?: boolean;\n};",
+    "PrinciplesListBlock": "block: {\n  _key: string;\n  _type: \"principlesList\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  headingEmphasis?: string;\n  principles?: Array<{\n    number?: string;\n    title?: string;\n    description?: string;\n    _key: string;\n  }>;\n};",
+    "ProcessGridBlock": "block: {\n  _key: string;\n  _type: \"processGrid\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  headingEmphasis?: string;\n  steps?: Array<{\n    number?: string;\n    duration?: string;\n    title?: string;\n    description?: string;\n    highlighted?: boolean;\n    _key: string;\n  }>;\n};",
+    "ProjectGridBlock": "block: {\n  _key: string;\n  _type: \"projectGrid\";\n  previewTitle?: string;\n  heading?: string;\n  yearRange?: string;\n  allProjectsLabel?: string;\n  allProjectsLink: null | ({\n    _type: \"link\";\n    linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n    href?: string;\n    page: null | string;\n    post: null | string;\n    openInNewTab?: boolean;\n  });\n  ctaTitle?: string;\n  ctaLabel?: string;\n  ctaLink: null | ({\n    _type: \"link\";\n    linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n    href?: string;\n    page: null | string;\n    post: null | string;\n    openInNewTab?: boolean;\n  });\n  projects: null | (Array<{\n    number?: string;\n    name?: string;\n    tagline?: string;\n    category?: string;\n    year?: string;\n    tag?: string;\n    url?: string;\n    previewVideo?: {\n      asset?: {\n        _ref: string;\n        _type: \"reference\";\n        _weak?: unknown;\n      };\n      media?: unknown;\n      _type: \"file\";\n    };\n    previewVideoUrl: null | string;\n    featured?: boolean;\n    image?: {\n      asset?: {\n        _ref: string;\n        _type: \"reference\";\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: \"sanity.imageHotspot\";\n        x: number;\n        y: number;\n        height: number;\n        width: number;\n      };\n      crop?: {\n        _type: \"sanity.imageCrop\";\n        top: number;\n        bottom: number;\n        left: number;\n        right: number;\n      };\n      alt?: string;\n      _type: \"image\";\n    };\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n    _key: string;\n  }>);\n};",
+    "ProjectsShowcaseBlock": "block: {\n  _key: string;\n  _type: \"projectsShowcase\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading: string;\n  headingEmphasis?: string;\n  body?: string;\n  video: null | ({\n    asset: null | ({\n      url: string;\n      mimeType: string;\n    });\n  });\n  button: null | ({\n    _type: \"button\";\n    buttonText?: string;\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n  });\n  ctaHeading?: string;\n  ctaButton: null | ({\n    _type: \"button\";\n    buttonText?: string;\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n  });\n  introPoles?: Array<{\n    label?: string;\n    body?: string;\n    _key: string;\n  }>;\n  introConclusion?: string;\n  indexHeading?: string;\n  indexBody?: string;\n  projects: Array<{\n    _id: string;\n    _type: \"project\";\n    title: string;\n    slug: string;\n    number: null | string;\n    category: null | string;\n    year: null | string;\n    description: string;\n    websiteUrl: null | string;\n    websiteLinkText: null | string;\n    previewVideoUrl: null | string;\n    tags: null | string[];\n    technologies: null | string[];\n    salesHeading: null | string;\n    coverImage: null | ({\n      asset?: {\n        _ref: string;\n        _type: \"reference\";\n        _weak?: boolean;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: \"sanity.imageHotspot\";\n        x: number;\n        y: number;\n        height: number;\n        width: number;\n      };\n      crop?: {\n        _type: \"sanity.imageCrop\";\n        top: number;\n        bottom: number;\n        left: number;\n        right: number;\n      };\n      alt?: string;\n      _type: \"image\";\n    });\n    kleinAccent: null | boolean;\n    brief: null | (Array<({\n      children?: unknown[];\n      style?: \"normal\" | \"h2\" | \"h3\" | \"h4\" | \"blockquote\" | \"h1\" | \"h5\" | \"h6\";\n      listItem?: \"number\" | \"bullet\";\n      markDefs: null | unknown[];\n      level?: number;\n      _type: \"block\";\n      _key: string;\n    }) | ({\n      asset?: {\n        _ref: unknown;\n        _type: unknown;\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: unknown;\n        x: unknown;\n        y: unknown;\n        height: unknown;\n        width: unknown;\n      };\n      crop?: {\n        _type: unknown;\n        top: unknown;\n        bottom: unknown;\n        left: unknown;\n        right: unknown;\n      };\n      alt?: string;\n      caption?: string;\n      _type: \"image\";\n      _key: string;\n      markDefs: null;\n    })>);\n    process: null | (Array<({\n      children?: unknown[];\n      style?: \"normal\" | \"h2\" | \"h3\" | \"h4\" | \"blockquote\" | \"h1\" | \"h5\" | \"h6\";\n      listItem?: \"number\" | \"bullet\";\n      markDefs: null | unknown[];\n      level?: number;\n      _type: \"block\";\n      _key: string;\n    }) | ({\n      asset?: {\n        _ref: unknown;\n        _type: unknown;\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: unknown;\n        x: unknown;\n        y: unknown;\n        height: unknown;\n        width: unknown;\n      };\n      crop?: {\n        _type: unknown;\n        top: unknown;\n        bottom: unknown;\n        left: unknown;\n        right: unknown;\n      };\n      alt?: string;\n      caption?: string;\n      _type: \"image\";\n      _key: string;\n      markDefs: null;\n    })>);\n    design: null | (Array<({\n      children?: unknown[];\n      style?: \"normal\" | \"h2\" | \"h3\" | \"h4\" | \"blockquote\" | \"h1\" | \"h5\" | \"h6\";\n      listItem?: \"number\" | \"bullet\";\n      markDefs: null | unknown[];\n      level?: number;\n      _type: \"block\";\n      _key: string;\n    }) | ({\n      asset?: {\n        _ref: unknown;\n        _type: unknown;\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: unknown;\n        x: unknown;\n        y: unknown;\n        height: unknown;\n        width: unknown;\n      };\n      crop?: {\n        _type: unknown;\n        top: unknown;\n        bottom: unknown;\n        left: unknown;\n        right: unknown;\n      };\n      alt?: string;\n      caption?: string;\n      _type: \"image\";\n      _key: string;\n      markDefs: null;\n    })>);\n    technology: null | (Array<({\n      children?: unknown[];\n      style?: \"normal\" | \"h2\" | \"h3\" | \"h4\" | \"blockquote\" | \"h1\" | \"h5\" | \"h6\";\n      listItem?: \"number\" | \"bullet\";\n      markDefs: null | unknown[];\n      level?: number;\n      _type: \"block\";\n      _key: string;\n    }) | ({\n      asset?: {\n        _ref: unknown;\n        _type: unknown;\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: unknown;\n        x: unknown;\n        y: unknown;\n        height: unknown;\n        width: unknown;\n      };\n      crop?: {\n        _type: unknown;\n        top: unknown;\n        bottom: unknown;\n        left: unknown;\n        right: unknown;\n      };\n      alt?: string;\n      caption?: string;\n      _type: \"image\";\n      _key: string;\n      markDefs: null;\n    })>);\n    result: null | (Array<({\n      children?: unknown[];\n      style?: \"normal\" | \"h2\" | \"h3\" | \"h4\" | \"blockquote\" | \"h1\" | \"h5\" | \"h6\";\n      listItem?: \"number\" | \"bullet\";\n      markDefs: null | unknown[];\n      level?: number;\n      _type: \"block\";\n      _key: string;\n    }) | ({\n      asset?: {\n        _ref: unknown;\n        _type: unknown;\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: unknown;\n        x: unknown;\n        y: unknown;\n        height: unknown;\n        width: unknown;\n      };\n      crop?: {\n        _type: unknown;\n        top: unknown;\n        bottom: unknown;\n        left: unknown;\n        right: unknown;\n      };\n      alt?: string;\n      caption?: string;\n      _type: \"image\";\n      _key: string;\n      markDefs: null;\n    })>);\n  }>;\n};",
+    "ServiceDetailBlock": "block: {\n  _key: string;\n  _type: \"serviceDetail\";\n  previewTitle?: string;\n  eyebrow?: string;\n  services?: Array<{\n    number?: string;\n    title?: string;\n    subtitle?: string;\n    heading?: string;\n    image?: {\n      asset?: {\n        _ref: string;\n        _type: \"reference\";\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: \"sanity.imageHotspot\";\n        x: number;\n        y: number;\n        height: number;\n        width: number;\n      };\n      crop?: {\n        _type: \"sanity.imageCrop\";\n        top: number;\n        bottom: number;\n        left: number;\n        right: number;\n      };\n      alt?: string;\n      _type: \"image\";\n    };\n    description?: string;\n    items?: Array<{\n      label?: string;\n      description?: string;\n      _key: string;\n    }>;\n    _key: string;\n  }>;\n};",
+    "ServiceHeroBlock": "block: {\n  _key: string;\n  _type: \"serviceHero\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading: string;\n  headingEmphasis?: string;\n  body?: string;\n  video: null | ({\n    asset: null | ({\n      url: string;\n      mimeType: string;\n    });\n  });\n  poster?: {\n    asset?: {\n      _ref: string;\n      _type: \"reference\";\n      _weak?: boolean;\n    };\n    media?: unknown;\n    hotspot?: {\n      _type: \"sanity.imageHotspot\";\n      x: number;\n      y: number;\n      height: number;\n      width: number;\n    };\n    crop?: {\n      _type: \"sanity.imageCrop\";\n      top: number;\n      bottom: number;\n      left: number;\n      right: number;\n    };\n    _type: \"image\";\n  };\n  posterUrl: null | string;\n};",
+    "ServicesOverviewBlock": "block: {\n  _key: string;\n  _type: \"servicesOverview\";\n  previewTitle?: string;\n  heading?: string;\n  body?: string;\n  readMoreLabel?: string;\n  services: null | (Array<{\n    number?: string;\n    title?: string;\n    description?: string;\n    image?: {\n      asset?: {\n        _ref: string;\n        _type: \"reference\";\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: \"sanity.imageHotspot\";\n        x: number;\n        y: number;\n        height: number;\n        width: number;\n      };\n      crop?: {\n        _type: \"sanity.imageCrop\";\n        top: number;\n        bottom: number;\n        left: number;\n        right: number;\n      };\n      alt?: string;\n      _type: \"image\";\n    };\n    link: null | ({\n      _type: \"link\";\n      linkType?: \"contact\" | \"href\" | \"page\" | \"post\";\n      href?: string;\n      page: null | string;\n      post: null | string;\n      openInNewTab?: boolean;\n    });\n    _key: string;\n  }>);\n};",
+    "TeamGridBlock": "block: {\n  _key: string;\n  _type: \"teamGrid\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  headingEmphasis?: string;\n  body?: string;\n  members?: Array<{\n    name?: string;\n    role?: string;\n    since?: string;\n    bio?: string;\n    featured?: boolean;\n    image?: {\n      asset?: {\n        _ref: string;\n        _type: \"reference\";\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: \"sanity.imageHotspot\";\n        x: number;\n        y: number;\n        height: number;\n        width: number;\n      };\n      crop?: {\n        _type: \"sanity.imageCrop\";\n        top: number;\n        bottom: number;\n        left: number;\n        right: number;\n      };\n      alt?: string;\n      _type: \"image\";\n    };\n    _key: string;\n  }>;\n  email?: string;\n  phone?: string;\n  address?: string;\n};",
+    "TechStackBlock": "block: {\n  _key: string;\n  _type: \"techStack\";\n  previewTitle?: string;\n  eyebrow?: string;\n  heading?: string;\n  body?: string;\n  technologies?: Array<{\n    name?: string;\n    description?: string;\n    highlighted?: boolean;\n    icon?: {\n      asset?: {\n        _ref: string;\n        _type: \"reference\";\n        _weak?: unknown;\n      };\n      media?: unknown;\n      hotspot?: {\n        _type: \"sanity.imageHotspot\";\n        x: number;\n        y: number;\n        height: number;\n        width: number;\n      };\n      crop?: {\n        _type: \"sanity.imageCrop\";\n        top: number;\n        bottom: number;\n        left: number;\n        right: number;\n      };\n      _type: \"image\";\n    };\n    _key: string;\n  }>;\n};"
+  },
+  "docsDir": ".design-sync/docs",
+  "overrides": {
+    "AboutHeroBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ContactHeroBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ContactSectionBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "CtaBandBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "FaqSectionBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "FeatureColumnsBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "HomeHeroBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "InfoBandBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "LocationMapBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ManifestoBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "PageHeroBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "PrinciplesListBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ProcessGridBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ProjectGridBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ProjectsShowcaseBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "RectangleCarouselBandBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ServiceDetailBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ServiceHeroBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "ServicesOverviewBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "TeamGridBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    },
+    "TechStackBlock": {
+      "cardMode": "column",
+      "viewport": "1440x900"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

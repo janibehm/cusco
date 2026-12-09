@@ -1,0 +1,39 @@
+{
+  "_key": "aboutTeam",
+  "_type": "teamGrid",
+  "body": "We build custom websites and digital solutions. We work with a small core team, drawing on a trusted network of digital specialists when a project calls for it. We combine strategy, visual design and modern technology into working solutions for companies across industries.",
+  "email": "studio@cusco.fi",
+  "members": [
+    {
+      "_key": "core1",
+      "_type": "object",
+      "bio": "I'm responsible for the technical implementation of projects, project management and client collaboration.",
+      "image": {
+        "_type": "image",
+        "alt": "Jani Behm",
+        "asset": {
+          "_ref": "image-a919aed032d7f159f913ea2fd516c903634f3039-800x800-jpg",
+          "_type": "reference"
+        }
+      },
+      "name": "Jani Behm",
+      "role": "Development / Project Lead"
+    },
+    {
+      "_key": "core2",
+      "_type": "object",
+      "bio": "I lead the visual design of projects from the initial concepts to the final design.",
+      "image": {
+        "_type": "image",
+        "alt": "Teo Tornberg",
+        "asset": {
+          "_ref": "image-830eb5dfab3a2d943d5edc7befb0240335f2e75d-828x828-jpg",
+          "_type": "reference"
+        }
+      },
+      "name": "Teo Tornberg",
+      "role": "Design / Project Planning"
+    }
+  ],
+  "phone": "+358 45 4914 168"
+}

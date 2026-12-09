@@ -1,0 +1,104 @@
+{
+  "_key": "162cf6c714de",
+  "_type": "servicesOverview",
+  "heading": "Services",
+  "readMoreLabel": "Read more",
+  "services": [
+    {
+      "_key": "8e134958fef7",
+      "_type": "object",
+      "description": "Well-crafted visual execution is the best way to stand out.",
+      "image": {
+        "_type": "image",
+        "alt": "Design",
+        "asset": {
+          "_ref": "image-21cbb9602465e89101efafb552532495699dae66-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "link": null,
+      "number": "01",
+      "title": "Design"
+    },
+    {
+      "_key": "2583103c8d31",
+      "_type": "object",
+      "description": "Considered illustration and content give customers a clear sense of your services and build trust.",
+      "image": {
+        "_type": "image",
+        "alt": "Illustration & Content",
+        "asset": {
+          "_ref": "image-a484eb39691e909a72cd899ef3f11ae64006566b-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "link": null,
+      "number": "02",
+      "title": "Illustration & Content"
+    },
+    {
+      "_key": "7240224e5db5",
+      "_type": "object",
+      "description": "Fast, secure and easy to maintain. Lighthouse 95+, integrations that work.",
+      "image": {
+        "_type": "image",
+        "alt": "Development",
+        "asset": {
+          "_ref": "image-4df6b69436a03080749914057dd2a4a3aa9d219d-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "link": null,
+      "number": "03",
+      "title": "Development"
+    },
+    {
+      "_key": "49e170a4249c",
+      "_type": "object",
+      "description": "Ongoing maintenance, updates and technical support that keep your site secure and up to date.",
+      "image": {
+        "_type": "image",
+        "alt": "Maintenance",
+        "asset": {
+          "_ref": "image-4e4820ed845b18e85656f32f2aff8482b04595a8-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "link": null,
+      "number": "04",
+      "title": "Maintenance"
+    },
+    {
+      "_key": "e6e51481fcd7",
+      "_type": "object",
+      "description": "We measure, report and interpret data so decisions are based on evidence, not guesswork.",
+      "image": {
+        "_type": "image",
+        "alt": "Analytics",
+        "asset": {
+          "_ref": "image-57142278993eb5eec8a89fe703aa95e40af0101a-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "link": null,
+      "number": "05",
+      "title": "Analytics"
+    },
+    {
+      "_key": "44c5b4fa3fea",
+      "_type": "object",
+      "description": "We automate repetitive processes and integrations that save time and reduce errors.",
+      "image": {
+        "_type": "image",
+        "alt": "Automation",
+        "asset": {
+          "_ref": "image-bbc551abc92be7faa9e68e3aaf3dff7d4a9b2312-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "link": null,
+      "number": "06",
+      "title": "Automation"
+    }
+  ]
+}

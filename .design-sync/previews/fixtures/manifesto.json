@@ -1,0 +1,28 @@
+{
+  "_key": "662e5e26630e",
+  "_type": "manifesto",
+  "eyebrow": "⬢ №002FA7 · International Klein Blue",
+  "note": "\"Blue has no dimensions.\" — Yves Klein, 1959\nIKB is the accent colour of our site.",
+  "previewTitle": "Intro Section",
+  "quote": "We build websites where every design decision is grounded in purpose, clear hierarchy and a seamless user experience.",
+  "values": [
+    {
+      "_key": "8b5470075510",
+      "_type": "object",
+      "description": "Every decision serves the user and supports your business goals.",
+      "title": "Purpose"
+    },
+    {
+      "_key": "0f85efdd996b",
+      "_type": "object",
+      "description": "A clear structure directs attention to what matters and makes content easy to absorb.",
+      "title": "Clarity"
+    },
+    {
+      "_key": "a7079bbb1743",
+      "_type": "object",
+      "description": "Performance that matches the standard of top-tier brand websites.",
+      "title": "Speed"
+    }
+  ]
+}

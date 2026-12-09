@@ -1,0 +1,281 @@
+{
+  "_key": "servicesDetail",
+  "_type": "serviceDetail",
+  "eyebrow": "Services / 01",
+  "services": [
+    {
+      "_key": "s1",
+      "_type": "object",
+      "description": "People form an impression of a company within seconds. We design websites that bring out your strengths and present your work as convincingly as possible.",
+      "heading": "Communication that makes an impact",
+      "image": {
+        "_type": "image",
+        "alt": "Design",
+        "asset": {
+          "_ref": "image-21cbb9602465e89101efafb552532495699dae66-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "items": [
+        {
+          "_key": "8ba56b0f920d",
+          "_type": "object",
+          "description": "We build a recognisable visual identity that sets you apart from competitors, and choose a colour palette and typography that match your brand.",
+          "label": "Visual identity"
+        },
+        {
+          "_key": "33cb26654f2f",
+          "_type": "object",
+          "description": "We design the site structure so visitors find what they're looking for and move toward getting in touch.",
+          "label": "Site structure design"
+        },
+        {
+          "_key": "2ce159a0d6c9",
+          "_type": "object",
+          "description": "Websites are designed with the target audience in mind, so the visual look and user experience serve the right people.",
+          "label": "Personas & target audience"
+        }
+      ],
+      "number": "01",
+      "subtitle": "Brand · UI · Art Direction",
+      "title": "Design"
+    },
+    {
+      "_key": "s2",
+      "_type": "object",
+      "description": "The most important job of a website is to say quickly what your company does. We help build content that is clear, informative and easy to read.",
+      "heading": "Clear content helps the customer understand",
+      "image": {
+        "_type": "image",
+        "alt": "Kuvitus & Sisältö",
+        "asset": {
+          "_ref": "image-a484eb39691e909a72cd899ef3f11ae64006566b-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "items": [
+        {
+          "_key": "880535a00625",
+          "_type": "object",
+          "description": "We design custom illustrations and graphics that give the brand personality.",
+          "label": "Illustrations and graphic elements"
+        },
+        {
+          "_key": "a5e6700874ae",
+          "_type": "object",
+          "description": "We distil your services into a clear story the customer understands immediately.",
+          "label": "Presenting your services"
+        },
+        {
+          "_key": "4b7827096cb5",
+          "_type": "object",
+          "description": "We present your work as convincing case stories that build trust.",
+          "label": "Projects and references"
+        },
+        {
+          "_key": "9dbb42ca703c",
+          "description": "We build sites technically ready for multiple languages, making expansion into new markets effortless.",
+          "label": "Language versions"
+        }
+      ],
+      "number": "02",
+      "subtitle": "Copy · Photo · Illustration",
+      "title": "Illustration & Content"
+    },
+    {
+      "_key": "s3",
+      "_type": "object",
+      "description": "A good website isn't only visual. We build sites with modern tools that deliver excellent performance.",
+      "heading": "Fast and reliable technology",
+      "image": {
+        "_type": "image",
+        "alt": "Kehitys & Teknologia",
+        "asset": {
+          "_ref": "image-4df6b69436a03080749914057dd2a4a3aa9d219d-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "items": [
+        {
+          "_key": "51b3b9913078",
+          "_type": "object",
+          "description": "We handle technical SEO as part of development, so the site has the best possible conditions to rank in search engines.",
+          "label": "Technical search engine optimisation (SEO)"
+        },
+        {
+          "_key": "b048cb78a1d6",
+          "description": "A responsive build guarantees an excellent experience on phone, tablet and desktop.",
+          "label": "Responsive implementation"
+        },
+        {
+          "_key": "68a72aca2fc2",
+          "_type": "object",
+          "description": "You get easy-to-use content management for updating the site yourself without coding.",
+          "label": "Sanity & content management"
+        },
+        {
+          "_key": "49d31d60321e",
+          "_type": "object",
+          "description": "We build the site with modern Next.js and React technology — fast, secure and scalable.",
+          "label": "Next.js + React development"
+        },
+        {
+          "_key": "e8ee0381c62d",
+          "_type": "object",
+          "description": "We publish the site on the ultra-fast Vercel platform with automatic deployments.",
+          "label": "Vercel hosting & deploy"
+        },
+        {
+          "_key": "6b03db2c90a9",
+          "_type": "object",
+          "description": "We build forms that capture leads and route messages straight to the right place.",
+          "label": "Contact forms"
+        },
+        {
+          "_key": "a5a9b47e7c1b",
+          "_type": "object",
+          "description": "We integrate analytics, chatbots and your CRM so data and customer communication flow seamlessly.",
+          "label": "Analytics, chatbots, CRM"
+        }
+      ],
+      "number": "03",
+      "subtitle": "Next.js · Sanity · Vercel",
+      "title": "Development & Technology"
+    },
+    {
+      "_key": "s4",
+      "_type": "object",
+      "description": "A website isn't a one-off project but a living tool. We keep your site fast, secure and up to date so you can focus on your business.",
+      "heading": "A finished site is only the beginning",
+      "image": {
+        "_type": "image",
+        "alt": "Ylläpito",
+        "asset": {
+          "_ref": "image-4e4820ed845b18e85656f32f2aff8482b04595a8-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "items": [
+        {
+          "_key": "f53223757c0a",
+          "_type": "object",
+          "description": "We keep the site up to date and fix any issues quickly.",
+          "label": "Ongoing updates & fixes"
+        },
+        {
+          "_key": "257402e4b27d",
+          "_type": "object",
+          "description": "We look after the site's security so it stays protected and reliable.",
+          "label": "Security"
+        },
+        {
+          "_key": "2182b923d11a",
+          "_type": "object",
+          "description": "We monitor the site's speed and stability continuously and act on anomalies immediately.",
+          "label": "Performance monitoring"
+        },
+        {
+          "_key": "9c460f3bfd4e",
+          "_type": "object",
+          "description": "We make content changes for you whenever you need help (hourly rate).\n(You can also update images or text yourself easily through Sanity — we always provide guidance on using it.)",
+          "label": "Content updates on request"
+        },
+        {
+          "_key": "09f3ae46903e",
+          "_type": "object",
+          "description": "You get fast technical support whenever questions or problems come up.",
+          "label": "Fast technical support"
+        }
+      ],
+      "number": "04",
+      "subtitle": "Updates · Security · Support",
+      "title": "Maintenance"
+    },
+    {
+      "_key": "s5",
+      "_type": "object",
+      "description": "Guessing is expensive. We track how visitors behave on your site and turn the data into concrete improvements that increase conversion.",
+      "heading": "Know what works and why",
+      "image": {
+        "_type": "image",
+        "alt": "Analytiikka",
+        "asset": {
+          "_ref": "image-57142278993eb5eec8a89fe703aa95e40af0101a-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "items": [
+        {
+          "_key": "2ba835771a9c",
+          "_type": "object",
+          "description": "We track how visitors behave on the site and report the relevant findings clearly.",
+          "label": "Visitor tracking & reporting"
+        },
+        {
+          "_key": "5327fdef12a4",
+          "_type": "object",
+          "description": "We deliver clear monthly reports that show progress at a glance.",
+          "label": "Clear monthly reports"
+        },
+        {
+          "_key": "98f1494d52bd",
+          "_type": "object",
+          "description": "We test different versions and pick the best performer based on data.",
+          "label": "A/B testing"
+        }
+      ],
+      "number": "05",
+      "subtitle": "Data · Metrics · Conversion",
+      "title": "Analytics"
+    },
+    {
+      "_key": "s6",
+      "_type": "object",
+      "description": "Manual work takes time and produces errors. We automate repetitive tasks and connect your systems so information moves without manual effort.",
+      "heading": "Let routines take care of themselves",
+      "image": {
+        "_type": "image",
+        "alt": "Automaatiot",
+        "asset": {
+          "_ref": "image-bbc551abc92be7faa9e68e3aaf3dff7d4a9b2312-3680x2760-png",
+          "_type": "reference"
+        }
+      },
+      "items": [
+        {
+          "_key": "d07473584372",
+          "_type": "object",
+          "description": "We connect the site to your CRM and email systems so information moves automatically.",
+          "label": "CRM & email integrations"
+        },
+        {
+          "_key": "7c002ca84e35",
+          "_type": "object",
+          "description": "We automate lead handling so no enquiry goes unnoticed.",
+          "label": "Form & lead automation"
+        },
+        {
+          "_key": "08f0a5a06b8e",
+          "_type": "object",
+          "description": "We build AI chatbots that serve customers around the clock.",
+          "label": "AI-powered chatbots"
+        },
+        {
+          "_key": "78a207ad4e79",
+          "_type": "object",
+          "description": "Collect feedback at the right moment and automate customer surveys. You get valuable insight for developing your service without manual work.",
+          "label": "Automating customer surveys and feedback"
+        },
+        {
+          "_key": "cceab5a0b5dc",
+          "_type": "object",
+          "description": "We connect booking directly to your calendar, so reservations, confirmations and reminders happen automatically.",
+          "label": "Booking and calendar automation"
+        }
+      ],
+      "number": "06",
+      "subtitle": "Integrations · Workflows · AI",
+      "title": "Automation"
+    }
+  ]
+}

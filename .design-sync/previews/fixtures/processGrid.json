@@ -1,0 +1,63 @@
+{
+  "_key": "servicesProcess",
+  "_type": "processGrid",
+  "eyebrow": "PROCESS / 02",
+  "heading": "From vision ",
+  "headingEmphasis": "to launch.",
+  "steps": [
+    {
+      "_key": "st1",
+      "_type": "object",
+      "description": "Conversation, goals, budget.",
+      "duration": "1 wk",
+      "highlighted": false,
+      "number": "01",
+      "title": "Brief"
+    },
+    {
+      "_key": "st2",
+      "_type": "object",
+      "description": "Content structure, sitemap, visual direction",
+      "duration": "1 wk",
+      "highlighted": false,
+      "number": "02",
+      "title": "Strategy"
+    },
+    {
+      "_key": "st3",
+      "_type": "object",
+      "description": "Visual design, prototype, iterations.",
+      "duration": "2—3 wks",
+      "highlighted": false,
+      "number": "03",
+      "title": "Design"
+    },
+    {
+      "_key": "st4",
+      "_type": "object",
+      "description": "Next.js + CMS build.",
+      "duration": "2—3 wks",
+      "highlighted": false,
+      "number": "04",
+      "title": "Development"
+    },
+    {
+      "_key": "st5",
+      "_type": "object",
+      "description": "Performance check, SEO optimisation.",
+      "duration": "1 wk",
+      "highlighted": false,
+      "number": "05",
+      "title": "Launch"
+    },
+    {
+      "_key": "st6",
+      "_type": "object",
+      "description": "Hosting, updates, monthly report.",
+      "duration": "∞",
+      "highlighted": true,
+      "number": "06",
+      "title": "Maintenance"
+    }
+  ]
+}

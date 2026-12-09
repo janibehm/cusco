@@ -1,0 +1,20 @@
+{
+  "_key": "0478192e0c1d",
+  "_type": "serviceHero",
+  "heading": "Let's turn attention to your business",
+  "headingEmphasis": "online.",
+  "poster": {
+    "_type": "image",
+    "asset": {
+      "_ref": "image-83e52a47993f631a91a71c19462c9fc044cc4c59-1920x1080-jpg",
+      "_type": "reference"
+    }
+  },
+  "posterUrl": "https://cdn.sanity.io/images/pne9p7u3/production/83e52a47993f631a91a71c19462c9fc044cc4c59-1920x1080.jpg",
+  "video": {
+    "asset": {
+      "mimeType": "video/mp4",
+      "url": "https://cdn.sanity.io/files/pne9p7u3/production/be8fe949407d846b4f7f3500701c372ba208de08.mp4"
+    }
+  }
+}

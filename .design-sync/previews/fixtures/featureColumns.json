@@ -1,0 +1,41 @@
+{
+  "_key": "servicesFeatures",
+  "_type": "featureColumns",
+  "body": "We keep your site's engine running and the doors locked. From €199 / month.",
+  "button": {
+    "_type": "button",
+    "buttonText": "Get in touch",
+    "link": {
+      "_type": "link",
+      "linkType": "page",
+      "openInNewTab": false,
+      "page": "contact",
+      "post": null
+    }
+  },
+  "ctaText": "Start your project today.",
+  "eyebrow": "MAINTENANCE & SUPPORT / 04",
+  "features": [
+    {
+      "_key": "f1",
+      "_type": "object",
+      "description": "Launch is only the beginning. We take care of security, software updates and technical maintenance, so the site stays secure, fast and compatible in the future too.",
+      "title": "Hosting costs, security, updates and maintenance"
+    },
+    {
+      "_key": "f2",
+      "_type": "object",
+      "description": "A clear report by email: \"400 visitors, +5% growth.\" The report covers the key figures, such as visitor numbers.",
+      "title": "Monthly analytics"
+    },
+    {
+      "_key": "f3",
+      "_type": "object",
+      "description": "2,000 messages per month, automatic replies and effective spam filtering. A reliable form solution ensures customer messages arrive safely.",
+      "title": "Contact form"
+    }
+  ],
+  "heading": "Managed hosting",
+  "headingAccent": "& security.",
+  "internalPricing": "YLLÄPITOPAKETTI — 199 € / kk\n\nSisältää:\n- Hosting\n- Tietoturva\n- Ohjelmistopäivitykset\n- Tekninen ylläpito\n- Suorituskyvyn valvonta\n- Yhteydenottolomakkeet (2 000 viestiä / kk)\n- Roskapostisuoja\n- Kävijäanalytiikka\n- Kuukausiraportti sähköpostitse\n- Tekninen tuki\n- Kuvitukset"
+}

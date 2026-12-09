@@ -1,0 +1,93 @@
+{
+  "_key": "servicesTech",
+  "_type": "techStack",
+  "body": "We use reliable, modern technologies in every project to guarantee the best outcome.",
+  "eyebrow": "TECHNOLOGIES / 03",
+  "heading": "A stack we know inside out.",
+  "technologies": [
+    {
+      "_key": "t1",
+      "_type": "object",
+      "description": "React framework",
+      "highlighted": false,
+      "icon": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-40fb451fbc17b9891d1815a9eafcd3fddf8ef0b8-800x800-svg",
+          "_type": "reference"
+        }
+      },
+      "name": "Next.js"
+    },
+    {
+      "_key": "t2",
+      "_type": "object",
+      "description": "Headless CMS",
+      "highlighted": true,
+      "icon": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-09fd39518d8ee19f0999d6dd85166e3ebf905b35-12x12-svg",
+          "_type": "reference"
+        }
+      },
+      "name": "Sanity"
+    },
+    {
+      "_key": "t3",
+      "_type": "object",
+      "description": "Edge hosting",
+      "highlighted": false,
+      "icon": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-7d3588f0769833cb92310f1473a9c918db775823-800x800-svg",
+          "_type": "reference"
+        }
+      },
+      "name": "Vercel"
+    },
+    {
+      "_key": "t4",
+      "_type": "object",
+      "description": "Privacy analytics",
+      "highlighted": false,
+      "icon": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-495fbbc667298a7491b86a9cdc8a90b9b457da0a-512x512-svg",
+          "_type": "reference"
+        }
+      },
+      "name": "Matomo"
+    },
+    {
+      "_key": "t5",
+      "_type": "object",
+      "description": "Claude Code & Design",
+      "highlighted": false,
+      "icon": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-c01363e8c27c3038df647c6be1cf7ab2ff74f3a9-12x12-svg",
+          "_type": "reference"
+        }
+      },
+      "name": "Claude"
+    },
+    {
+      "_key": "t6",
+      "_type": "object",
+      "description": "Design",
+      "highlighted": false,
+      "icon": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-70f15af6db00c31a040a00eaaabfc16a8cc69c5c-250x375-png",
+          "_type": "reference"
+        }
+      },
+      "name": "Figma"
+    }
+  ]
+}

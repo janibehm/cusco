@@ -1,0 +1,92 @@
+{
+  "_key": "5321785a4dfa",
+  "_type": "projectGrid",
+  "allProjectsLink": {
+    "_type": "link",
+    "linkType": "page",
+    "page": "projects",
+    "post": null
+  },
+  "ctaLink": null,
+  "heading": "Projects",
+  "projects": [
+    {
+      "_key": "case-noetic",
+      "_type": "object",
+      "featured": true,
+      "image": {
+        "_type": "image",
+        "alt": "noetic video",
+        "asset": {
+          "_ref": "image-a536f10095c34d72ac210bfae738463a38af10fa-1920x1080-png",
+          "_type": "reference"
+        }
+      },
+      "link": {
+        "_type": "link",
+        "href": "/projects/noetic",
+        "linkType": "href",
+        "openInNewTab": false,
+        "page": null,
+        "post": null
+      },
+      "name": "Noetic",
+      "previewVideo": {
+        "_type": "file",
+        "asset": {
+          "_ref": "file-e65ebdb7f860bf9817fd8e29f9188641274afd40-mp4",
+          "_type": "reference"
+        }
+      },
+      "previewVideoUrl": "https://cdn.sanity.io/files/pne9p7u3/production/e65ebdb7f860bf9817fd8e29f9188641274afd40.mp4",
+      "url": "https://noetic-chi.vercel.app/"
+    },
+    {
+      "_key": "case-lumina",
+      "_type": "object",
+      "featured": false,
+      "link": {
+        "_type": "link",
+        "href": "/projects/lumina",
+        "linkType": "href",
+        "openInNewTab": false,
+        "page": null,
+        "post": null
+      },
+      "name": "Lumina",
+      "previewVideo": {
+        "_type": "file",
+        "asset": {
+          "_ref": "file-1e2c513f25781bc677ba434b1b7057a9a94063b2-mp4",
+          "_type": "reference"
+        }
+      },
+      "previewVideoUrl": "https://cdn.sanity.io/files/pne9p7u3/production/1e2c513f25781bc677ba434b1b7057a9a94063b2.mp4",
+      "url": "https://lumina-theta-amber.vercel.app/"
+    },
+    {
+      "_key": "case-meridian",
+      "_type": "object",
+      "featured": false,
+      "link": {
+        "_type": "link",
+        "href": "/projects/meridian",
+        "linkType": "href",
+        "openInNewTab": false,
+        "page": null,
+        "post": null
+      },
+      "name": "Meridian",
+      "previewVideo": {
+        "_type": "file",
+        "asset": {
+          "_ref": "file-1075d3f9523a1ca1b09b445b94b5609853b27a17-mp4",
+          "_type": "reference"
+        }
+      },
+      "previewVideoUrl": "https://cdn.sanity.io/files/pne9p7u3/production/1075d3f9523a1ca1b09b445b94b5609853b27a17.mp4",
+      "url": "https://meridian-plum-six.vercel.app/"
+    }
+  ],
+  "yearRange": "2024 — 2026"
+}

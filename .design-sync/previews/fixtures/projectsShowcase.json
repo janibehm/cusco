@@ -1,0 +1,1200 @@
+{
+  "_key": "projectsShowcaseMain",
+  "_type": "projectsShowcase",
+  "body": "We take on only a few projects at a time, so you get our undivided attention from brief to launch.",
+  "button": {
+    "_type": "button",
+    "buttonText": "Start here",
+    "link": {
+      "_type": "link",
+      "linkType": "contact",
+      "openInNewTab": false,
+      "page": null,
+      "post": null
+    }
+  },
+  "ctaButton": {
+    "_type": "button",
+    "buttonText": "Get in touch",
+    "link": null
+  },
+  "ctaHeading": "Start your own project.",
+  "heading": "Selected",
+  "headingEmphasis": "work.",
+  "introConclusion": "Most projects don't rest on visuals or text alone; they sit somewhere on the continuum between the two. The sample projects on this page illustrate that in practice. What matters is recognising which way a project's centre of gravity leans, and making the choices that support that emphasis deliberately.",
+  "introPoles": [
+    {
+      "_key": "c761b20a5775",
+      "body": "An architecture practice almost always wants to lead with image and video. Its entire value lies in buildings, spaces and light — things that have to be seen, not read. For a client like this we design a site where large images and video take the space, text stays short and atmospheric, and navigation guides the visitor from project to project as if through an exhibition. The same applies to a restaurant, a fashion brand or an interiors store: their selling point is sensory, so imagery decides.",
+      "label": "Image-led"
+    },
+    {
+      "_key": "549cff4321b1",
+      "body": "A technology startup, by contrast, often sells something you can't photograph — software, an API, a service. Its credibility comes not from images but from how clearly and convincingly the case is made. For a client like this we build a site where carefully considered copy, a structured interface and restrained, message-supporting animation do the heavy lifting. The same logic suits many expert firms — a consultancy, a law firm, a B2B service — whose product is expertise, not an object.",
+      "label": "Text- & UI-led"
+    }
+  ],
+  "previewTitle": "Projektit",
+  "projects": [
+    {
+      "_id": "project-noetic-en",
+      "_type": "project",
+      "brief": [
+        {
+          "_key": "nb0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nb0s",
+              "_type": "span",
+              "marks": [],
+              "text": "Selling complex software has one classic pitfall: the product does so much that the visitor understands none of it. Feature lists pile up, the value proposition gets buried, and the perfect prospect leaves without ever grasping what the tool actually does for them."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nb1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nb1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The goal was a site that does three things at once. It has to make a multi-feature platform instantly understandable, so a marketer, a designer and a product manager each see their own use case within seconds. It has to guide qualified visitors toward one high-value action — booking a demo. And it has to withstand the scrutiny of an enterprise buyer, where security, governance and licensing decide whether a deal is possible at all."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "category": "Enterprise SaaS",
+      "coverImage": {
+        "_type": "image",
+        "alt": "noetic video",
+        "asset": {
+          "_ref": "image-a536f10095c34d72ac210bfae738463a38af10fa-1920x1080-png",
+          "_type": "reference"
+        }
+      },
+      "description": "A product site that presents a technical solution through imagery and video.",
+      "design": [
+        {
+          "_key": "nd0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd0s",
+              "_type": "span",
+              "marks": [],
+              "text": "A live, motion-led demonstration"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "nd1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The site leads with the product in motion. A hero video and embedded clips show real generations happening, so the visitor sees the outcome before reading a single feature. Interactive surfaces invite exploration — hovering brings them to life — turning passive reading into active doing. That engagement isn't decoration: time spent with a product preview correlates directly with purchase intent."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nd2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd2s",
+              "_type": "span",
+              "marks": [],
+              "text": "A three-step clarity structure"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "nd3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd3s",
+              "_type": "span",
+              "marks": [],
+              "text": "The path from idea to finished asset is condensed into three clearly numbered stages — describe, generate, export. This is a deliberate UX choice: it turns an abstract, intimidating tool into a process the visitor can picture themselves completing. Lowering the perceived effort of getting started is one of the most direct levers on conversion."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nd4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd4s",
+              "_type": "span",
+              "marks": [],
+              "text": "Editorial rhythm and visual hierarchy"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "nd5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Typography and generous white space do real work here. Large, confident headings create hierarchy, so the eye always knows where to go next, and the spaciousness gives heavy media room to breathe. The result reads less like a feature page and more like a considered product story — which in itself signals that the company behind it is serious and well resourced. That is a subtle but powerful trust signal for an enterprise buyer."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nd6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Social proof placed where doubt appears"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "nd7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Customer logos and a named testimonial sit exactly where a sceptical visitor starts asking \"but does anyone real actually use this?\". Placing proof at the moment of doubt — instead of burying it on a separate page — keeps momentum toward the demo and stops hesitation from ending the visit."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nd8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd8s",
+              "_type": "span",
+              "marks": [],
+              "text": "Content as part of the experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "nd9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nd9s",
+              "_type": "span",
+              "marks": [],
+              "text": "A dedicated Lab and resources section makes the site more than a sales page. Articles and product stories give visitors a low-commitment way to engage, feed organic search visibility, and let the brand demonstrate expertise. This content is woven into the navigation and the home page, so exploration and conversion live side by side rather than in separate silos."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "kleinAccent": true,
+      "number": "01",
+      "previewVideoUrl": "https://cdn.sanity.io/files/pne9p7u3/production/e65ebdb7f860bf9817fd8e29f9188641274afd40.mp4",
+      "process": [
+        {
+          "_key": "np0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "np0s",
+              "_type": "span",
+              "marks": [],
+              "text": "The design core: show the product, don't describe it."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "np1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "np1s",
+              "_type": "span",
+              "marks": [],
+              "text": "For a product like this, the most important UX principle is easy to say and hard to execute: show, don't tell. A visitor believes what they see working far more than any marketing sentence. Every interface decision was built around showing the product rather than describing it."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "result": [
+        {
+          "_key": "nr0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nr0s",
+              "_type": "span",
+              "marks": [],
+              "text": "Good UX/UI on a B2B product site isn't an aesthetic cost — it's the top of the sales funnel. A project like this affects revenue through several routes:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nr1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nr1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Faster understanding raises conversion. The sooner a visitor grasps the product and pictures themselves using it, the more of them reach a demo request. Showing the product in action instead of describing it shortens that comprehension curve considerably."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nr2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nr2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Social proof reduces perceived purchase risk. Recognisable logos and credible testimonials lower the leap of faith required to commit, which directly improves conversion among already-interested visitors."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nr3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nr3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Content builds a compounding inbound channel. The Lab and resource library attract organic search traffic and give visitors a reason to return. Over time this becomes a self-reinforcing source of qualified visitors that doesn't depend on a constant ad budget."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nr4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nr4s",
+              "_type": "span",
+              "marks": [],
+              "text": "Independent content management lets marketing iterate on what works. When the team can edit messaging, publish campaign pages and test new positioning without a developer, it can respond to what the market rewards — and a faster iteration cycle on messaging is a faster route to a better-converting site."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "salesHeading": "Design that pays for itself.",
+      "slug": "noetic",
+      "tags": [
+        "Concept",
+        "UX/UI design",
+        "Content strategy",
+        "Technical implementation"
+      ],
+      "technologies": [
+        "Next.js",
+        "Sanity (headless CMS)",
+        "Block-based page builder",
+        "Vercel"
+      ],
+      "technology": [
+        {
+          "_key": "nt0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nt0s",
+              "_type": "span",
+              "marks": [],
+              "text": "The site was built with Next.js and Sanity as a headless CMS. A block-based page builder lets the marketing team assemble and edit pages, publish campaign pages and test new positioning without a developer."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "nt1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "nt1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Vercel handles deployments and performance, and media is optimised for fast load times even with heavy video and imagery — so more of the traffic you earn actually converts instead of leaving before the page loads."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "title": "Noetic",
+      "websiteLinkText": null,
+      "websiteUrl": "https://noetic-chi.vercel.app/",
+      "year": "2026"
+    },
+    {
+      "_id": "project-lumina-en",
+      "_type": "project",
+      "brief": [
+        {
+          "_key": "lb0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lb0s",
+              "_type": "span",
+              "marks": [],
+              "text": "Payment infrastructure is hard to sell because you can't see it. The product is an API — a line of code that moves money, and you can't photograph that."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lb1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lb1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The goal was a site that does three things at once. It has to make an abstract product concrete and memorable, so the visitor actually feels the speed and precision of money moving. It has to convince developers — a critical, hard-to-influence audience — with both technical credibility and ease of use. And it has to withstand the scrutiny of a fintech buyer, where licensing, security and stability decide trust."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "category": "Fintech infrastructure (B2B SaaS)",
+      "coverImage": null,
+      "description": "Making payment infrastructure visible through 3D and interactivity.",
+      "design": [
+        {
+          "_key": "ld0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld0s",
+              "_type": "span",
+              "marks": [],
+              "text": "Animation & illustration"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ld1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The visual heart of the site is real-time 3D in the cover sections, built with Three.js on top of WebGL."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ld2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld2s",
+              "_type": "span",
+              "marks": [],
+              "text": "A unified visual world"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ld3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld3s",
+              "_type": "span",
+              "marks": [],
+              "text": "We designed the site's illustrations to support the product's core concepts seamlessly. Each image was created specifically to match the content of its section, so the visuals both unify the site's look and explain complex processes. A consistent style ensures every section speaks to the others and forms a coherent, professional whole."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ld4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld4s",
+              "_type": "span",
+              "marks": [],
+              "text": "The transaction lifecycle visualised"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ld5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld5s",
+              "_type": "span",
+              "marks": [],
+              "text": "The core of an abstract product — a single payment from start to finish — is explained not with a feature list but as a narrative path. The visitor follows one charge through five stages (created, authorised, routed, settled, reconciled), and each stage gets its own visual and its own precise figure. This progressive structure turns a complex system into a story the visitor can follow to the end — and following it to the end means moving toward conversion."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ld6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Developer experience first"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ld7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld7s",
+              "_type": "span",
+              "marks": [],
+              "text": "A developer does not believe marketing sentences — they believe code. So the site shows real code: typed SDKs, an install command, an example charge in a few lines and the promise of \"ready in an afternoon\". This is a UX choice that speaks the audience's own language and lowers the barrier to trying it. For this audience, showing code is the most convincing social proof there is."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ld8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld8s",
+              "_type": "span",
+              "marks": [],
+              "text": "Real-time data and motion"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ld9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld9s",
+              "_type": "span",
+              "marks": [],
+              "text": "Scrolling transaction tickers and a payment-method strip bring the page to life and subtly signal volume and speed — response times in milliseconds, currencies, approved payments. The motion isn't random: it reinforces the brand's core message that money moves, and moves fast."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ld10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Trust on the fintech buyer's terms"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ld11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld11s",
+              "_type": "span",
+              "marks": [],
+              "text": "In a product that moves money, trust is a precondition for the deal, not an added feature. The site surfaces exactly the signals a fintech buyer looks for — independent audit, GDPR readiness, EU data residency, licensing — clearly and scannably. Making these visible early removes doubt before it reaches the sales call."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ld12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld12s",
+              "_type": "span",
+              "marks": [],
+              "text": "Two clear paths"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "ld13",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ld13s",
+              "_type": "span",
+              "marks": [],
+              "text": "The audience splits in two: the developer wants to start building, the buyer wants to talk to sales. So the site consistently offers two parallel calls to action — \"start building\" and \"talk to sales\" — so both audiences find their own natural next step without friction."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "kleinAccent": false,
+      "number": "02",
+      "previewVideoUrl": "https://cdn.sanity.io/files/pne9p7u3/production/1e2c513f25781bc677ba434b1b7057a9a94063b2.mp4",
+      "process": [
+        {
+          "_key": "lp0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lp0s",
+              "_type": "span",
+              "marks": [],
+              "text": "The design core: make the invisible tangible."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lp1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lp1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The whole site's design principle comes down to one idea: when a product can't be photographed, it has to be built. Instead of describing the movement of money in words, it was modelled, lit and animated so the visitor sees a transaction come alive."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "result": [
+        {
+          "_key": "lr0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr0s",
+              "_type": "span",
+              "marks": [],
+              "text": "Good UX/UI and distinctive 3D aren't an aesthetic cost — they're the top of the sales funnel. A project like this affects revenue through several routes:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lr1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Distinctive 3D makes the brand memorable. When almost every competitor looks the same, an original, real-time 3D identity sticks in the mind and extends time spent on the site. Memorability and engagement correlate directly with how many visitors return and move toward contact."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lr2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr2s",
+              "_type": "span",
+              "marks": [],
+              "text": "The level of craft convinces a developer audience. A technical audience judges credibility partly by the quality of the execution. Polished, performant 3D and real code signal engineering ability, which builds trust with exactly the group that makes or blocks the adoption decision."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lr3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Faster understanding raises conversion. The sooner a visitor grasps what an invisible product does and how it benefits them, the more of them move on to a trial or a demo. Visualising the abstract shortens that comprehension curve decisively."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lr4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr4s",
+              "_type": "span",
+              "marks": [],
+              "text": "Two qualifying paths produce a better pipeline. When developers are routed to building and buyers to sales, each lead lands in the right funnel with the right priority — which raises close rates and shortens the sales cycle."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lr5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Trust signals unblock deals. In fintech, deals die in compliance and security reviews. Surfacing licensing, audits and data residency up front removes the obstacles before they become deal killers."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lr6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Performance protects every conversion. Disciplined 3D optimisation keeps load times fast despite heavy graphics, which reduces bounce and improves search visibility — so more of the traffic you earn actually converts."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "lr7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lr7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Independent content management lets the team iterate. When marketing can publish blogs, changelogs and campaign pages themselves, messaging stays current and responsive to the market — and faster iteration is a faster route to a better-converting site."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "salesHeading": "Design that pays for itself.",
+      "slug": "lumina",
+      "tags": [
+        "Concept",
+        "UX/UI design",
+        "3D and motion design",
+        "Content strategy",
+        "Technical implementation"
+      ],
+      "technologies": [
+        "Next.js",
+        "Three.js / WebGL",
+        "Sanity (headless CMS)",
+        "Block-based page builder",
+        "Vercel"
+      ],
+      "technology": [
+        {
+          "_key": "lt0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "lt0s",
+              "_type": "span",
+              "marks": [],
+              "text": "The site was built with Next.js, with real-time 3D in Three.js on top of WebGL. Content is managed in Sanity as a headless CMS, where a block-based page builder lets the team assemble and edit pages themselves, and Vercel handles deployments."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "title": "Lumina",
+      "websiteLinkText": null,
+      "websiteUrl": "https://lumina-theta-amber.vercel.app/",
+      "year": "2025"
+    },
+    {
+      "_id": "project-meridian-en",
+      "_type": "project",
+      "brief": [
+        {
+          "_key": "mb0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mb0s",
+              "_type": "span",
+              "marks": [],
+              "text": "In speciality coffee you rarely compete on the lowest price — you compete on story, quality and trust. In that context a website isn't a cost item but a sales channel: it's where a visitor either becomes convinced of the value of the craft and pays for it, or leaves to compare prices elsewhere."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mb1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mb1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The goal was a site that does three things at once. It has to convey the level of craft so convincingly that the premium price feels justified. It has to guide the visitor naturally toward an order, a sample order or getting in touch. And it has to stay alive editorially, because the range, the batches and the seasonal products change constantly."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "category": "Speciality coffee roastery (B2C and B2B)",
+      "coverImage": null,
+      "description": "A modern website for a speciality coffee brand, highlighting product quality and brand identity.",
+      "design": [
+        {
+          "_key": "md0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md0s",
+              "_type": "span",
+              "marks": [],
+              "text": "An editorial approach and typographic hierarchy"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "md1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md1s",
+              "_type": "span",
+              "marks": [],
+              "text": "A generic shop template would have eaten the brand's credibility, so the site was designed more like a magazine than an online store. Large, confident typography carries the look and creates a clear hierarchy: at a glance the visitor always knows what matters most and where to look next. Generous white space lets the content breathe and signals quality in itself — an unhurried, careful feel is visible in the layout alone."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "md2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Scroll-driven storytelling"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "md3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Instead of dumping all the information on the visitor at once, the pages are built as a narrative path. The home page opens with a moving hero video that sets the mood in seconds, then takes the visitor step by step through the roasting process, the roastery's story and the subscription model. The process page breaks the craft into numbered stages (I–IV) — reading the green coffee, roasting, cupping, dialling in the home recipe — so each scroll reveals one new piece. This progressive reveal keeps the visitor moving and engaged, which connects directly to how far toward a purchase they get."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "md4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md4s",
+              "_type": "span",
+              "marks": [],
+              "text": "Scannability and information rhythm"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "md5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Long content only works online if it can also be skimmed. So the information is broken up: a scrolling text ribbon repeats the brand promises rhythmically, number sections condense quality into measurable figures, and a tasting table opens up every batch from process to cupping score and tasting notes. Small technical markers (roast level, density, water activity, for example) double as proof of expertise — texture that convinces the knowledgeable buyer."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "md6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Motion and data as part of the message"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "md7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Video, animation and data visualisations aren't decoration but arguments. When transparency is a central brand promise, concrete figures and process imagery make it provable rather than mere marketing talk. Motion brings the page to life and extends time on site, which in turn correlates with conversion."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "md8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md8s",
+              "_type": "span",
+              "marks": [],
+              "text": "Organising products around the user"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "md9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md9s",
+              "_type": "span",
+              "marks": [],
+              "text": "The range is organised by brewing method — filter, espresso, cold brew, decaf — each with its own recipe and bean catalogue. This is a UX choice with a direct sales effect: the visitor quickly finds the product that suits them, which reduces choice paralysis, improves accuracy of fit and raises satisfaction after purchase."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "md10",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md10s",
+              "_type": "span",
+              "marks": [],
+              "text": "Clear, repeating conversion paths"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_key": "md11",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "md11s",
+              "_type": "span",
+              "marks": [],
+              "text": "Every section ends in a natural next step: browse the range, start a subscription, request a sample, get in touch about wholesale. Calls to action are visible and consistent throughout the site, so the visitor never has to hunt for how to proceed. The mobile experience is built with the same care, because a significant share of traffic arrives on a phone."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "kleinAccent": false,
+      "number": "03",
+      "previewVideoUrl": "https://cdn.sanity.io/files/pne9p7u3/production/c436429a413187891d3a90bf0cc70fa1b36236d8.mp4",
+      "process": [
+        {
+          "_key": "mp0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mp0s",
+              "_type": "span",
+              "marks": [],
+              "text": "The design core: an experience that builds trust."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mp1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mp1s",
+              "_type": "span",
+              "marks": [],
+              "text": "The most important job of a brand site is to remove doubt. A speciality coffee buyer is subconsciously asking the same question anyone asks in front of a premium product: is this higher price actually justified? The entire UX was built to answer that question — not by saying \"trust us\", but by showing the work behind the product."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "result": [
+        {
+          "_key": "mr0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr0s",
+              "_type": "span",
+              "marks": [],
+              "text": "Good UX/UI isn't an aesthetic question but a commercial one. A site project like this affects sales through several routes:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mr1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Premium positioning supports a higher price. When the site looks and feels like craft, the visitor is willing to pay for craft. Visual quality transfers directly into perceived product value, which improves margin without changing the product itself."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mr2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr2s",
+              "_type": "span",
+              "marks": [],
+              "text": "Story and transparency remove barriers to buying. Trust is the bottleneck in premium sales. When the process, the origin and even the pricing are shown openly, hesitation decreases and conversion rises."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mr3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr3s",
+              "_type": "span",
+              "marks": [],
+              "text": "Clear conversion paths raise conversion. Less friction in the funnel means more completed purchases, sample orders and enquiries. Every unnecessary click or unclear next step is lost sales."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mr4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr4s",
+              "_type": "span",
+              "marks": [],
+              "text": "The subscription model brings recurring revenue. When subscription is surfaced prominently as part of the story, a one-off buyer becomes a subscriber. Recurring revenue is predictable and more valuable than individual purchases, and it increases customer lifetime value."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mr5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr5s",
+              "_type": "span",
+              "marks": [],
+              "text": "Sample orders produce high-quality B2B leads. Requesting wholesale and samples is made easy, which brings cafés and resellers straight into the sales pipeline — often more valuable and longer-lasting accounts than individual consumer purchases."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mr6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr6s",
+              "_type": "span",
+              "marks": [],
+              "text": "Speed and technical quality improve both conversion and visibility. Fast load times reduce bounce and improve search visibility, which brings more organic, purchase-ready traffic without constant ad spend."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mr7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mr7s",
+              "_type": "span",
+              "marks": [],
+              "text": "Independent content management speeds up campaigns. When marketing can publish new products, landing pages and seasonal campaigns themselves, seasonal demand and offers can be acted on quickly. Faster response means more sales opportunities captured."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "salesHeading": "Design that pays for itself.",
+      "slug": "meridian",
+      "tags": [
+        "Concept",
+        "UX/UI design",
+        "Content strategy",
+        "Technical implementation"
+      ],
+      "technologies": [
+        "Next.js",
+        "Sanity (headless CMS)",
+        "Block-based page builder",
+        "Vercel"
+      ],
+      "technology": [
+        {
+          "_key": "mt0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mt0s",
+              "_type": "span",
+              "marks": [],
+              "text": "The site was built with Next.js and Sanity as a headless CMS. A block-based page builder lets the roastery's team assemble and edit pages, and publish new products, landing pages and seasonal campaigns themselves — without a developer. Vercel handles deployments and performance."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "mt1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "mt1s",
+              "_type": "span",
+              "marks": [],
+              "text": "Media and video are optimised for fast load times even on content-rich, image-heavy pages, and the mobile experience is built as carefully as the desktop one, because a significant share of traffic arrives on a phone."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "title": "Meridian",
+      "websiteLinkText": null,
+      "websiteUrl": "https://meridian-plum-six.vercel.app/",
+      "year": "2025"
+    }
+  ],
+  "video": null
+}

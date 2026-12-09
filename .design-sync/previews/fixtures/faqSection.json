@@ -1,0 +1,139 @@
+{
+  "_key": "3a2cbe2c7d4d",
+  "_type": "faqSection",
+  "heading": "Frequently asked questions.",
+  "items": [
+    {
+      "_key": "d21254a2b6b8",
+      "_type": "object",
+      "answer": [
+        {
+          "_key": "77af185577a4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "fcf0e413de8c",
+              "_type": "span",
+              "marks": [],
+              "text": "A typical website project takes 2–4 weeks from brief to launch. Larger builds with many pages take 4–8 weeks. The exact schedule is agreed during the strategy phase."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "question": "How long does a project take?"
+    },
+    {
+      "_key": "8535ee7f8c07",
+      "_type": "object",
+      "answer": [
+        {
+          "_key": "a3663656745e",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "d39d0c80ed41",
+              "_type": "span",
+              "marks": [],
+              "text": "Landing pages from €3,000\n"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "740fa48c27f4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "d39d0c80ed41",
+              "_type": "span",
+              "marks": [],
+              "text": "Typical 5–8 page website projects from €5,000\n"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "925a4f4fb4a1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "d39d0c80ed41",
+              "_type": "span",
+              "marks": [],
+              "text": "Larger Sanity-powered websites from €8,000–15,000"
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "65b3db308af7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "329894016cf1",
+              "_type": "span",
+              "marks": [],
+              "text": "Final pricing depends on the scope, objectives, and services included in the project. Every proposal is tailored to the client's brief and project requirements."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "question": "What does a project cost?"
+    },
+    {
+      "_key": "bc7fa2d466d3",
+      "_type": "object",
+      "answer": [
+        {
+          "_key": "af0badb34fe0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "95f8636f7776",
+              "_type": "span",
+              "marks": [],
+              "text": "Every project includes both design and technical implementation. We don't do design or development alone — we build each project as a whole from start to finish."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "question": "Do you only do design, or development too?"
+    },
+    {
+      "_key": "b26b2ef2bd06",
+      "_type": "object",
+      "answer": [
+        {
+          "_key": "671e74369429",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "27fe9fa913b5",
+              "_type": "span",
+              "marks": [],
+              "text": "Small and medium-sized companies for whom the website is an important part of the business. The industry doesn't decide — every project is designed and built around your company's goals."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "question": "What kind of clients are a good fit?"
+    }
+  ]
+}

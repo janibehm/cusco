@@ -1,0 +1,75 @@
+{
+  "_key": "f8c4e49d64a2",
+  "_type": "homeHero",
+  "body": "We're a small studio in Punavuori, Helsinki. We build custom websites where aesthetics meet functionality — from idea to launch with one team.",
+  "eyebrow": "Digital experiences",
+  "heading": "Cusco",
+  "headingEmphasis": "design & development",
+  "poster": {
+    "_type": "image",
+    "asset": {
+      "_ref": "image-592ea145a1bee46b87b00f0473f5ce14aa9a2ee0-1920x1080-jpg",
+      "_type": "reference"
+    }
+  },
+  "posterUrl": "https://cdn.sanity.io/images/pne9p7u3/production/592ea145a1bee46b87b00f0473f5ce14aa9a2ee0-1920x1080.jpg",
+  "previewTitle": "Home Hero",
+  "primaryButton": {
+    "_type": "button",
+    "buttonText": "Start a project",
+    "link": {
+      "_type": "link",
+      "linkType": "contact",
+      "openInNewTab": false,
+      "page": null,
+      "post": null
+    }
+  },
+  "secondaryButton": {
+    "_type": "button",
+    "buttonText": "Services",
+    "link": {
+      "_type": "link",
+      "linkType": "page",
+      "openInNewTab": false,
+      "page": "services",
+      "post": null
+    }
+  },
+  "stats": [
+    {
+      "_key": "63fed7739f0e",
+      "_type": "object",
+      "code": "001",
+      "label": "STUDIO",
+      "value": "Helsinki, FI"
+    },
+    {
+      "_key": "fffaeed13139",
+      "_type": "object",
+      "code": "002",
+      "label": "TEAM",
+      "value": "3 people"
+    },
+    {
+      "_key": "9a28e4435b88",
+      "_type": "object",
+      "code": "003",
+      "label": "FOUNDED",
+      "value": "2024"
+    },
+    {
+      "_key": "896af533f124",
+      "_type": "object",
+      "code": "004",
+      "label": "STATUS",
+      "value": "Taking 2 projects for spring 2026"
+    }
+  ],
+  "video": {
+    "asset": {
+      "mimeType": "video/mp4",
+      "url": "https://cdn.sanity.io/files/pne9p7u3/production/78cd25658e9b097bacc0453956022257b6c6d260.mp4"
+    }
+  }
+}
